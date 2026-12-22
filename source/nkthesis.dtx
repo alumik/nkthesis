@@ -83,6 +83,7 @@
 %     \cftchappagefont, \cftdotfill, \cftdotsep, \cftfigfont, \cftfigindent,
 %     \cftfignumwidth, \cftfigpresnum, \cftsecfont, \cftsecindent,
 %     \cftsecpagefont, \cftsubsecfont, \cftsubsecindent, \cftsubsecpagefont,
+%     \cftpnumalign,
 %     \cfttabfont, \cfttabindent, \cfttabnumwidth, \cfttabpresnum, \chapter,
 %     \char_generate:nn, \checkmark, \chinese, \cleardoublepage, \clearpage,
 %     \clist_const:Nn, \clist_gput_right:Nn, \clist_map_inline:Nn,
@@ -92,8 +93,9 @@
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
 %     \crefrangeformat, \crefrangemultiformat, \cs_generate_variant:Nn,
 %     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_set:Npn,
-%     \cs_set_protected:Npn, \csname, \ctexset, \dim_eval:n, \dim_new:N,
-%     \dim_set:Nn, \draw, \end, \endcsname, \ensuremath, \fancyfoot,
+%     \cs_set_protected:Npn, \cs_set_protected:cpn, \csname, \ctexset,
+%     \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn, \draw, \end,
+%     \endcsname, \ensuremath, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
@@ -107,7 +109,7 @@
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
-%     \newunicodechar, \noindent, \nouppercase, \null, \pagenumbering,
+%     \newunicodechar, \nobreak, \noindent, \nouppercase, \null, \pagenumbering,
 %     \pagestyle, \paperwidth, \par, \parbox, \parindent, \parskip,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_item:Ne, \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
@@ -124,7 +126,7 @@
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
 %     \thefigure, \thepage, \thesubfigure, \thetable, \thispagestyle,
 %     \tl_if_empty:eTF, \tl_if_empty:nTF, \tocloftpagestyle, \underline, \use:c,
-%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \zihao, \ziju,
+%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
 % }
@@ -2388,6 +2390,26 @@
 \cs_set_protected:Npn \cfttabfont { \mslinespread { 1 } \songti \zihao { -4 } }
 \cs_set:Npn \cftfigpresnum { \figurename }
 \cs_set:Npn \cfttabpresnum { \tablename  }
+%    \end{macrocode}
+%
+% \changes{v2026b.1}{2026/12/22}{自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。}
+%
+% 自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。
+%
+%    \begin{macrocode}
+\clist_map_inline:nn { chap, sec, subsec, fig, tab }
+    {
+        \cs_set_protected:cpn { cft #1 fillnum } ##1
+            {
+                { \use:c { cft #1 leader } } \nobreak
+                \makebox
+                    [ \dim_max:nn { \use:c { @pnumwidth } } { \width + 0.35em } ]
+                    [ \cftpnumalign ]
+                    { \use:c { cft #1 pagefont } ##1 }
+                \use:c { cft #1 afterpnum }
+                \par
+            }
+    }
 %    \end{macrocode}
 %
 % \changes{v2026b.1}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}

@@ -1,0 +1,14 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+chap/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
+chap/XIV: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+chap/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+chap/188: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+sec/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
+sec/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+subsec/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
+subsec/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+fig/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
+fig/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+tab/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
+tab/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true

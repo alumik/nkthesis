@@ -1,0 +1,59 @@
+% Regression test (log-based): adaptive TOC/LOF/LOT page-number box width.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass[lang=en]{nkthesis}
+\begin{document}
+\ExplSyntaxOn
+\box_new:N \l_test_pnum_box
+\box_new:N \l_test_nat_box
+\cs_new_protected:Nn \test_check:nn
+    {
+        \hbox_set:Nn \l_test_pnum_box
+            {
+                \cs_set:cpn { cft #1 leader } { }
+                \cs_set:Npn \par { }
+                \use:c { cft #1 fillnum } {#2}
+            }
+        \hbox_set:Nn \l_test_nat_box { \use:c { cft #1 pagefont } #2 }
+        \TYPE
+            {
+                #1/#2:~
+                ge-pnumwidth =
+                    \dim_compare:nNnTF
+                        { \box_wd:N \l_test_pnum_box }
+                        <
+                        { \use:c { @pnumwidth } }
+                        { false } { true },~
+                eq-pnumwidth =
+                    \dim_compare:nNnTF
+                        { \box_wd:N \l_test_pnum_box }
+                        =
+                        { \use:c { @pnumwidth } }
+                        { true } { false },~
+                has-margin =
+                    \dim_compare:nNnTF
+                        { \box_wd:N \l_test_pnum_box }
+                        <
+                        { \box_wd:N \l_test_nat_box + 0.35em }
+                        { false } { true }
+            }
+    }
+\ExplSyntaxOff
+\setbox0=\hbox{$x$\zihao{4}x\zihao{-4}x\zihao{5}x}
+\START
+\ExplSyntaxOn
+\test_check:nn { chap   } { 1     }
+\test_check:nn { chap   } { XIV   }
+\test_check:nn { chap   } { XVIII }
+\test_check:nn { chap   } { 188   }
+\test_check:nn { sec    } { 1     }
+\test_check:nn { sec    } { XVIII }
+\test_check:nn { subsec } { 1     }
+\test_check:nn { subsec } { XVIII }
+\test_check:nn { fig    } { 1     }
+\test_check:nn { fig    } { XVIII }
+\test_check:nn { tab    } { 1     }
+\test_check:nn { tab    } { XVIII }
+\ExplSyntaxOff
+\END
+\end{document}
