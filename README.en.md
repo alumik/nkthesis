@@ -1,6 +1,6 @@
 # nkthesis: Nankai University Master's and Doctoral Thesis LaTeX Template (2026)
 
-![version 2026b.0.0](https://img.shields.io/badge/version-2026b.0.0-blue)
+![version 2026b.1.0](https://img.shields.io/badge/version-2026b.1.0-blue)
 ![license-LPPL-1.3c](https://img.shields.io/badge/license-LPPL--1.3c-orange)
 
 [中文](README.md) | English
@@ -145,6 +145,7 @@ This template provides the following options, which can be passed as arguments t
 | `uppercasehead` | `false` | When this option is present or set to true, page headers are converted to all uppercase. Otherwise, the original capitalization is preserved. |
 | `openright` | `false` | When this option is present or set to true, chapters are forced to start on a right-hand page (in line with duplex printing standards). Otherwise, chapters may start on a left-hand page. |
 | `frontmatterintoc` | `false` | When this option is present or set to true, the front matter (such as the abstract, preface, etc.) is added to the table of contents. Otherwise, the front matter does not appear in the table of contents. |
+| `anonymous` | `false` | When this option is present or set to true, enables anonymous review mode. |
 | `lang` | `zh` | Thesis language. Available codes: `zh` (Chinese), `en` (English). `language` is an equivalent alias. |
 
 ## Detailed Usage Instructions

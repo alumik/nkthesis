@@ -1,0 +1,31 @@
+% Regression test (log-based): anonymous class option.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass[anonymous, lang=en]{nkthesis}
+\nktset{
+    论文题目（中文） = Anonymous Thesis Title,
+    学生姓名 = Secret Author,
+}
+\begin{document}
+\setbox0=\hbox{\heiti\bfseries\zihao{3}x\fangsong\zihao{-4}x\songti\zihao{5}x}
+\START
+\makeatletter
+\TYPE{pdftitle: \@pdftitle}
+\TYPE{pdfauthor: \@pdfauthor}
+\makeatother
+\maintitlepage
+\declarationpage
+\authorizationpage
+\begin{acknowledgments}
+Thanks.
+\end{acknowledgments}
+\begin{acknowledgements}
+Thanks again.
+\end{acknowledgements}
+\begin{resume}
+Achievements.
+\end{resume}
+\clearpage
+\TYPE{resume-mark: \leftmark}
+\END
+\end{document}

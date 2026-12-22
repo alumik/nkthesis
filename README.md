@@ -1,6 +1,6 @@
 # nkthesis：南开大学硕士博士毕业论文 LaTeX 模板（2026年9月修订版）
 
-![version 2026b.0.0](https://img.shields.io/badge/version-2026b.0.0-blue)
+![version 2026b.1.0](https://img.shields.io/badge/version-2026b.1.0-blue)
 ![license-LPPL-1.3c](https://img.shields.io/badge/license-LPPL--1.3c-orange)
 
 中文 | [English](README.en.md)
@@ -145,6 +145,7 @@ Package fontspec Error:
 | `uppercasehead` | `false` | 当该选项存在或设置为真时，将页眉转换为全大写。否则，保留原始大小写。 |
 | `openright` | `false` | 当该选项存在或设置为真时，强制章节从右页开始（符合双面打印规范）。否则，允许章节从左页开始。 |
 | `frontmatterintoc` | `false` | 当该选项存在或设置为真时，前置部分（如摘要、前言等）会被添加到目录中。否则，前置部分不会出现在目录中。 |
+| `anonymous` | `false` | 当该选项存在或设置为真时，启用匿名评阅模式。 |
 | `lang` | `zh` | 论文语言。可选代码：`zh`（中文）、`en`（英文）。`language` 为等价别名。 |
 
 ## 详细使用说明

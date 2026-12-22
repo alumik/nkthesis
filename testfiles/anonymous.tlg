@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+pdftitle: \376\377\000A\000n\000o\000n\000y\000m\000o\000u\000s\000\040\000T\000h\000e\000s\000i\000s\000\040\000T\000i\000t\000l\000e
+pdfauthor: 
+! Package nkthesis Error: '\maintitlepage' cannot be used in anonymous mode. Use '\anonymoustitlepage' instead or disable the 'anonymous' option.
+Type <return> to continue.
+ ...                                              
+l. ...\maintitlepage
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package nkthesis Error: '\declarationpage' cannot be used in anonymous mode. Remove it or disable the 'anonymous' option.
+Type <return> to continue.
+ ...                                              
+l. ...\declarationpage
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package nkthesis Error: '\authorizationpage' cannot be used in anonymous mode. Remove it or disable the 'anonymous' option.
+Type <return> to continue.
+ ...                                              
+l. ...\authorizationpage
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package nkthesis Warning: Environment 'acknowledgments' may expose personal information in anonymous mode.
+Package nkthesis Warning: Environment 'acknowledgements' may expose personal information in anonymous mode.
+[1
+] [2
+] [3
+]
+resume-mark: \MakeUppercase    []{Academic Achievements}

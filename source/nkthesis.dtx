@@ -19,8 +19,8 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/11/04}
-%<class>    {v2026b.0.0}
+%<class>    {2026/12/22}
+%<class>    {v2026b.1.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
 %<*driver>
@@ -69,13 +69,14 @@
 %     \ , \\, \AddToHook, \AtBeginBibliography, \CJKfamily, \CTEXifname,
 %     \DeclareCaptionFont, \DeclareCaptionLabelFormat,
 %     \DeclareCaptionLabelSeparator, \LoadClass, \MakeUppercase,
-%     \NewDocumentCommand, \NewDocumentEnvironment, \NewEnvironmentCopy,
+%     \NewDocumentCommand, \NewDocumentEnvironment,
 %     \NewExpandableDocumentCommand, \PassOptionsToClass,
 %     \PassOptionsToPackage, \ProcessKeyOptions, \RenewDocumentCommand,
 %     \RequirePackage, \abstractname, \addcontentsline, \arabic,
 %     \arraybackslash, \arraystretch, \baselineskip, \begin, \bfseries,
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
-%     \bool_new:N, \box_new:N, \box_wd:N, \c_max_dim, \captionsetup,
+%     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str, \c_max_dim,
+%     \captionsetup,
 %     \ccwd, \centering,
 %     \cftbeforechapskip, \cftbeforefigskip, \cftbeforesecskip,
 %     \cftbeforesubsecskip, \cftbeforetabskip, \cftchapfont, \cftchapleader,
@@ -101,8 +102,9 @@
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
 %     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
 %     \leftmark, \leq, \linespread, \linewidth, \listfigurename, \listtablename,
-%     \makebox, \markboth, \mbox, \msg_expandable_error:nnn, \msg_fatal:nn,
-%     \msg_fatal:nnn, \msg_new:nnn, \multicolumn, \newfontfamily,
+%     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
+%     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
+%     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
 %     \newunicodechar, \noindent, \nouppercase, \null, \pagenumbering,
 %     \pagestyle, \paperwidth, \par, \parbox, \parindent, \parskip,
@@ -140,7 +142,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/11/04\qquad v2026b.0.0}
+% \date{2026/12/22\qquad v2026b.1.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -285,6 +287,20 @@
 %     \end{syntax}
 %     当该选项存在时，或设置为真时，前置部分（如摘要、前言等）会被添加到目录中。
 %     否则，前置部分不会出现在目录中。
+% \end{function}
+%
+% \begin{function}{anonymous}
+%     \begin{syntax}
+%         anonymous[ = <true|(false)> ]
+%     \end{syntax}
+%     当该选项存在时，或设置为真时，启用匿名评阅模式：
+%     \begin{itemize}
+%         \item 清空 PDF 文档的作者元信息；
+%         \item 禁止使用 \cs{maintitlepage}、\cs{declarationpage}、\cs{authorizationpage} 等包含个人信息的页面命令；
+%         \item 使用 \env{acknowledgments} 或 \env{acknowledgements} 环境时发出警告；
+%         \item \env{resume} 环境使用匿名版标题（\cs{anonymousresumename}）。
+%     \end{itemize}
+%     正文及其他自定义文本中的个人信息仍需用户自行检查。
 % \end{function}
 %
 % \begin{function}[added=2026/09/17]{lang, language}
@@ -883,9 +899,7 @@
 % \noindent\DescribeEnv{resume}
 % 个人简历、在学期间发表的学术论文及研究成果。
 % 个人简历包括出生年月日、获得学士、硕士学位的学校、时间等；学术论文研究成果按发表的时间顺序列出（已发表的列在前面，已接收待发表的放在后面）；研究成果可以是在学期间参加的研究项目、申请的专利或获奖等。
-%
-% \noindent\DescribeEnv{resume*}
-% 在学期间发表的学术论文及研究成果（用于匿名评阅版论文）。
+% 启用 |anonymous| 文档类选项时，本环境将使用匿名版标题（\cs{anonymousresumename}）。
 %
 % \section{排版格式设定}
 %
@@ -1387,6 +1401,12 @@
 %    \end{macrocode}
 % \end{variable}
 %
+% \begin{variable}{\l_@@_anonymous_bool}
+%    \begin{macrocode}
+\bool_new:N \l_@@_anonymous_bool
+%    \end{macrocode}
+% \end{variable}
+%
 % \begin{variable}{\g_@@_lang_str}
 %
 % 当前语言的内部代码。
@@ -1476,6 +1496,18 @@
 %    \begin{macrocode}
         frontmatterintoc .bool_set:N = \l_@@_frontmatterintoc_bool,
         frontmatterintoc .initial:n  = false,
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{options/anonymous}
+%
+% \changes{v2026b.1}{2026/12/22}{增加 \texttt{anonymous} 选项以控制是否要启用匿名评阅模式。}
+%
+% 若存在 |anonymous| 选项，或选项设置为真，启用匿名评阅模式。
+%
+%    \begin{macrocode}
+        anonymous .bool_set:N = \l_@@_anonymous_bool,
+        anonymous .initial:n  = false,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1787,13 +1819,26 @@
 % \changes{v2026.7}{2026/09/14}{自动添加作者和标题等 PDF 元信息。}
 %
 %    \begin{macrocode}
+\msg_new:nnn { nkthesis } { anonymous-forbidden }
+    {
+        '\c_backslash_str #1'~cannot~be~used~in~anonymous~mode.~
+        \tl_if_empty:nTF {#2}
+            { Remove~it~or~disable~the~'anonymous'~option. }
+            {
+                Use~'\c_backslash_str #2'~instead~or~
+                disable~the~'anonymous'~option.
+            }
+    }
+\msg_new:nnn { nkthesis } { anonymous-warning }
+    {
+        Environment~'#1'~may~expose~personal~information~in~anonymous~mode.
+    }
 \AddToHook { begindocument } [ nkthesis ]
     {
-        \hypersetup
-            {
-                pdftitle  = \nktget{ 论文题目（中文） },
-                pdfauthor = \nktget{ 学生姓名         },
-            }
+        \hypersetup { pdftitle = \nktget { 论文题目（中文） } }
+        \bool_if:NTF \l_@@_anonymous_bool
+            { \hypersetup { pdfauthor = { } } }
+            { \hypersetup { pdfauthor = \nktget { 学生姓名 } } }
     }
 %    \end{macrocode}
 %
@@ -2716,14 +2761,12 @@
 %
 % \changes{v2.2}{2025/05/23}{让页眉符合 \texttt{uppercasehead} 设置。}
 %
-% \begin{environment}{acknowledgments, acknowledgements}
-%
-% \changes{v2026.0}{2026/03/03}{将致谢页字体改为仿宋。}
-% \changes{v2026.4}{2026/05/15}{同时支持 acknowledgments 和 acknowledgements 两种拼写。}
-%
+% \begin{macro}{\@@_acknowledgments:n}
 %    \begin{macrocode}
-\NewDocumentEnvironment { acknowledgments } { }
+\cs_new_protected:Nn \@@_acknowledgments:n
     {
+        \bool_if:NT \l_@@_anonymous_bool
+            { \msg_warning:nnn { nkthesis } { anonymous-warning } {#1} }
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \acknowledgmentsname }
@@ -2733,8 +2776,21 @@
         \zihao { -4 }
         \ignorespaces
     }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{environment}{acknowledgments, acknowledgements}
+%
+% \changes{v2026.0}{2026/03/03}{将致谢页字体改为仿宋。}
+% \changes{v2026.4}{2026/05/15}{同时支持 acknowledgments 和 acknowledgements 两种拼写。}
+%
+%    \begin{macrocode}
+\NewDocumentEnvironment { acknowledgments } { }
+    { \@@_acknowledgments:n { acknowledgments } }
     { \par }
-\NewEnvironmentCopy { acknowledgements } { acknowledgments }
+\NewDocumentEnvironment { acknowledgements } { }
+    { \@@_acknowledgments:n { acknowledgements } }
+    { \par }
 %    \end{macrocode}
 % \end{environment}
 %
@@ -2762,15 +2818,11 @@
 % \begin{environment}{resume}
 %    \begin{macrocode}
 \NewDocumentEnvironment { resume } { }
-    { \@@_resume:n { \resumename } }
-    { \par }
-%    \end{macrocode}
-% \end{environment}
-%
-% \begin{environment}{resume*}
-%    \begin{macrocode}
-\NewDocumentEnvironment { resume* } { }
-    { \@@_resume:n { \anonymousresumename } }
+    {
+        \bool_if:NTF \l_@@_anonymous_bool
+            { \@@_resume:n { \anonymousresumename } }
+            { \@@_resume:n { \resumename } }
+    }
     { \par }
 %    \end{macrocode}
 % \end{environment}
@@ -2794,7 +2846,7 @@
 % \changes{v2026b.0}{2026/11/04}{题名页信息表按学位类型显示不同字段。}
 %
 %    \begin{macrocode}
-\NewDocumentCommand \maintitlepage { }
+\cs_new_protected:Nn \@@_maintitlepage:
     {
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
@@ -2957,6 +3009,15 @@
         \end { center }
         \group_end:
     }
+\NewDocumentCommand \maintitlepage { }
+    {
+        \bool_if:NTF \l_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { maintitlepage } { anonymoustitlepage }
+            }
+            { \@@_maintitlepage: }
+    }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3081,7 +3142,7 @@
 % \changes{v2026.4}{2026/05/31}{添加《南开大学学位论文原创性声明》中的电子签名设置。}
 %
 %    \begin{macrocode}
-\NewDocumentCommand \declarationpage { }
+\cs_new_protected:Nn \@@_declarationpage:
     {
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
@@ -3270,6 +3331,15 @@
         }
         \group_end:
     }
+\NewDocumentCommand \declarationpage { }
+    {
+        \bool_if:NTF \l_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { declarationpage } { }
+            }
+            { \@@_declarationpage: }
+    }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3294,7 +3364,7 @@
 % \changes{v2026b.0}{2026/11/04}{在《南开大学学位论文使用授权书》中作者签字行下方新增“导师（亲笔）签字”一行及其电子签名设置。}
 %
 %    \begin{macrocode}
-\NewDocumentCommand \authorizationpage { }
+\cs_new_protected:Nn \@@_authorizationpage:
     {
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
@@ -3546,6 +3616,15 @@
         }
         \group_end:
         \group_end:
+    }
+\NewDocumentCommand \authorizationpage { }
+    {
+        \bool_if:NTF \l_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { authorizationpage } { }
+            }
+            { \@@_authorizationpage: }
     }
 %    \end{macrocode}
 % \end{macro}
