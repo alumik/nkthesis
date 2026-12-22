@@ -101,7 +101,8 @@
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics, \int_compare:nNnT,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
 %     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
-%     \leftmark, \leq, \linespread, \linewidth, \listfigurename, \listtablename,
+%     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
+%     \linespread, \linewidth, \listfigurename, \listtablename,
 %     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
@@ -2200,6 +2201,7 @@
 % \changes{v2.4}{2026/01/06}{使用大写字母作为封面页和声明页的页码编号，避免正文中产生重复页码对象。}
 % \changes{v2026.7}{2026/08/13}{通过 \pkg{hyperref} 的 \texttt{hypertexnames=false} 消除重复页码对象，封面页码不再需要使用 \texttt{Alph} 编号。}
 % \changes{v2026.7}{2026/09/17}{封面页码的设置时机从文档开始迁移至类加载结束。}
+% \changes{v2026b.1}{2026/12/22}{恢复此前遗漏的 \cls{book} 和 \cls{ctexbook} 使用的 \cs[no-index]{if@mainmatter} 状态。}
 %
 % 封面页和声明页的页码需要与正文分开，否则 \pkg{hyperref} 会产生重复的页码对象。
 % \pkg{hyperref} 默认以 \cs[no-index]{thepage} 的值命名页面锚点（|page.\meta{页码}|），
@@ -2226,6 +2228,7 @@
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
+        \legacy_if_set_false:n { @mainmatter }
         \pagenumbering { Roman }
         \pagestyle { fancy }
         \@@_chapter_format:n { \heiti \zihao { 3 } \bfseries }
@@ -2240,6 +2243,7 @@
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
+        \legacy_if_set_true:n { @mainmatter }
         \pagenumbering { arabic }
         \pagestyle { fancy }
         \int_compare:nNnT \l_@@_headingmode_int = 1
@@ -2265,6 +2269,7 @@
         \bool_if:NTF \l_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
+        \legacy_if_set_false:n { @mainmatter }
         \pagestyle { fancy }
         \@@_chapter_format:n { \heiti \zihao { 3 } \bfseries }
     }
@@ -2385,7 +2390,7 @@
 \cs_set:Npn \cfttabpresnum { \tablename  }
 %    \end{macrocode}
 %
-% \changes{v2026b.1.0}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}
+% \changes{v2026b.1}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}
 %
 % 根据模板参数决定是否要把前置部分的条目添加至目录中。
 %
@@ -2667,6 +2672,7 @@
 %    \begin{macrocode}
 \hook_gput_code:nnn { cmd/appendix/after } { @@ }
     {
+        \legacy_if_set_true:n { @mainmatter }
         \cs_set:Npn \thefigure   { \thechapter \arabic { figure   } }
         \cs_set:Npn \thetable    { \thechapter \arabic { table    } }
         \cs_set:Npn \theequation { \thechapter \arabic { equation } }

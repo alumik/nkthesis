@@ -1,0 +1,26 @@
+% Regression test (log-based): \frontmatter / \mainmatter / \backmatter / \appendix
+% manage \@mainmatter and chapter numbering properly.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass[lang=en]{nkthesis}
+\begin{document}
+\START
+\begingroup
+\def\contentsline#1#2#3#4{\TYPE{toc: \detokenize{#2} => #3}}
+\InputIfFileExists{\jobname.toc}{}{}
+\endgroup
+\OMIT
+\tableofcontents
+\frontmatter
+\chapter{Front}
+Front text.
+\mainmatter
+\chapter{Main}
+Main text.
+\backmatter
+\chapter{Back}
+Back text.
+\appendix
+\chapter{App}
+App text.
+\end{document}
