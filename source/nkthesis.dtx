@@ -97,7 +97,7 @@
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
-%     \hook_gput_code:nnn,
+%     \hook_gput_code:nnn, \hook_gput_code_with_args:nnn,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics, \int_compare:nNnT,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
 %     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
@@ -114,7 +114,8 @@
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
 %     \setCJKmonofont, \setCJKsansfont, \setcounter, \setlist, \setmainfont,
 %     \skip_horizontal:n, \skip_set:Nn, \skip_vertical:n, \square,
-%     \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF, \str_if_eq:eeTF,
+%     \str_case:nn, \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF,
+%     \str_if_eq:eeTF,
 %     \str_if_eq:nnTF, \str_if_in:NnTF, \str_casefold:n, \str_new:N,
 %     \str_gset:Nn, \str_replace_all:Nnn, \str_set:Ne, \subcaptionsetup,
 %     \sys_if_engine_xetex:F,
@@ -2384,15 +2385,29 @@
 \cs_set:Npn \cfttabpresnum { \tablename  }
 %    \end{macrocode}
 %
+% \changes{v2026b.1.0}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}
+%
 % 根据模板参数决定是否要把前置部分的条目添加至目录中。
 %
 %    \begin{macrocode}
 \bool_if:NT \l_@@_frontmatterintoc_bool
     {
-        \hook_gput_code:nnn { cmd/listoffigures/after } { @@ }
-            { \addcontentsline { toc } { chapter } { \listfigurename } }
-        \hook_gput_code:nnn { cmd/listoftables/after  } { @@ }
-            { \addcontentsline { toc } { chapter } { \listtablename  } }
+        \hook_gput_code_with_args:nnn { cmd/@starttoc/before } { @@ }
+            {
+                \str_case:nn {#1}
+                    {
+                        { lof }
+                            {
+                                \addcontentsline { toc } { chapter }
+                                    { \listfigurename }
+                            }
+                        { lot }
+                            {
+                                \addcontentsline { toc } { chapter }
+                                    { \listtablename }
+                            }
+                    }
+            }
     }
 %    \end{macrocode}
 %

@@ -1,0 +1,35 @@
+% Regression test (log-based): frontmatterintoc records start pages of multi-page LOF/LOT.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass[frontmatterintoc, lang=en]{nkthesis}
+\ExplSyntaxOn
+\iow_new:N \l_test_iow
+\cs_new_protected:Nn \test_write_list:nn
+    {
+        \iow_open:Nn \l_test_iow { \c_sys_jobname_str . #1 }
+        \int_step_inline:nn { 45 }
+            {
+                \iow_now:Ne \l_test_iow
+                    {
+                        \iow_char:N \\ contentsline~{#2}
+                        { \iow_char:N \\ numberline~{1.##1}Item~##1 }
+                        {1}{}
+                    }
+            }
+        \iow_close:N \l_test_iow
+    }
+\test_write_list:nn { lof } { figure }
+\test_write_list:nn { lot } { table }
+\ExplSyntaxOff
+\begin{document}
+\frontmatter
+\START
+\begingroup
+\def\contentsline#1#2#3#4{\TYPE{toc: #2 => #3}}
+\InputIfFileExists{\jobname.toc}{}{}
+\endgroup
+\OMIT
+\tableofcontents
+\listoffigures
+\listoftables
+\end{document}
