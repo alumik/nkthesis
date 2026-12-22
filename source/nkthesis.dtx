@@ -2137,23 +2137,13 @@
         \makebox [#1] [ c ]
             {
                 \tl_if_empty:nTF {#2}
+                    { \parbox [ c ] }
+                    { \parbox [ c ] [#2] [ c ] }
+                    { \dim_eval:n { #1 - #3 - #3 } }
                     {
-                        \parbox [ c ]
-                            { \dim_eval:n { #1 - #3 - #3 } }
-                            {
-                                \vspace { 1.4mm }
-                                \@@_apply_align:nn {#4} {#5}
-                                \vspace { 1.4mm }
-                            }
-                    }
-                    {
-                        \parbox [ c ] [#2] [ c ]
-                            { \dim_eval:n { #1 - #3 - #3 } }
-                            {
-                                \vspace { 1.4mm }
-                                \@@_apply_align:nn {#4} {#5}
-                                \vspace { 1.4mm }
-                            }
+                        \vspace { 1.4mm }
+                        \@@_apply_align:nn {#4} {#5}
+                        \vspace { 1.4mm }
                     }
             }
     }
