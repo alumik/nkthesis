@@ -1283,10 +1283,10 @@
 \msg_new:nnn { nkthesis } { invalid-key }
     { The~key~'#1'~is~not~defined~in~the~nkthesis~class. }
 \cs_new_protected:Nn \@@_keys_set:nn
-    { \keys_set:nn { @@ / #1 } {#2} }
+    { \keys_set:nn { nkthesis / #1 } {#2} }
 \cs_new:Nn \@@_keys_get:nn
     {
-        \keys_if_exist:nnTF { @@ / #1 } {#2}
+        \keys_if_exist:nnTF { nkthesis / #1 } {#2}
             { \@@_config_get:n { #1 / #2 } }
             {
                 \msg_expandable_error:nnn
@@ -1318,7 +1318,7 @@
 % \subsubsection{排版参数}
 %
 %    \begin{macrocode}
-\keys_define:nn { @@ / typesetting }
+\keys_define:nn { nkthesis / typesetting }
     {
 %    \end{macrocode}
 %
@@ -1444,7 +1444,7 @@
 % \end{macro}
 %
 %    \begin{macrocode}
-\keys_define:nn { @@ / options }
+\keys_define:nn { nkthesis / options }
     {
 %    \end{macrocode}
 %
@@ -1533,7 +1533,7 @@
 % 处理文档类选项。
 %
 %    \begin{macrocode}
-\ProcessKeyOptions [ @@ / options ]
+\ProcessKeyOptions [ nkthesis / options ]
 %    \end{macrocode}
 %
 % \subsubsection{布局参数}
@@ -1541,7 +1541,7 @@
 % \changes{v2026.7}{2026/09/09}{将 \texttt{.initial:x} 改为现代 \LaTeXiii{} 首选的 \texttt{.initial:e}。}
 %
 %    \begin{macrocode}
-\keys_define:nn { @@ / layout }
+\keys_define:nn { nkthesis / layout }
     {
         paperwidth  .code:n    = \@@_config_set:nn { layout / paperwidth } {#1},
         paperwidth  .initial:n = 210mm,
@@ -1653,7 +1653,7 @@
         作者信息/备注,
     }
     {
-        \keys_define:nn { @@ / info }
+        \keys_define:nn { nkthesis / info }
             { #1 .code:n = \@@_config_set:nn { info / #1 } {##1} }
     }
 %    \end{macrocode}
@@ -1661,7 +1661,7 @@
 % 补充上述键的默认值，以及需要限定取值范围的键。
 %
 %    \begin{macrocode}
-\keys_define:nn { @@ / info }
+\keys_define:nn { nkthesis / info }
     {
         学校代码                     .initial:n  = 10055,
         题名页/密级                  .initial:n  = 公开,
