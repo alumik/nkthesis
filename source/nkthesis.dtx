@@ -66,7 +66,8 @@
 % \fi
 %
 % \DoNotIndex{
-%     \ , \\, \AddToHook, \AtBeginBibliography, \CJKfamily, \CTEXifname,
+%     \ , \\, \AddToHook, \AddToHookWithArguments, \AtBeginBibliography,
+%     \CJKfamily, \CTEXifname,
 %     \DeclareCaptionFont, \DeclareCaptionLabelFormat,
 %     \DeclareCaptionLabelSeparator, \LoadClass, \MakeUppercase,
 %     \NewDocumentCommand, \NewDocumentEnvironment,
@@ -99,7 +100,6 @@
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
-%     \hook_gput_code:nnn, \hook_gput_code_with_args:nnn,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics, \int_compare:nNnT,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
 %     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
@@ -1837,7 +1837,7 @@
     {
         Environment~'#1'~may~expose~personal~information~in~anonymous~mode.
     }
-\AddToHook { begindocument } [ nkthesis ]
+\AddToHook { begindocument } [ nkthesis/metadata ]
     {
         \hypersetup { pdftitle = \nktget { 论文题目（中文） } }
         \bool_if:NTF \l_@@_anonymous_bool
@@ -2206,7 +2206,8 @@
 % 超出后 \LaTeX{} 会报错。
 %
 %    \begin{macrocode}
-\AddToHook { class/nkthesis/after } { \pagenumbering { roman } }
+\AddToHook { class/nkthesis/after } [ nkthesis/pagenumbering ]
+    { \pagenumbering { roman } }
 %    \end{macrocode}
 %
 % \begin{macro}{\frontmatter}
@@ -2294,7 +2295,7 @@
 % 因此，\cs[no-index]{crefname} 等设置必须在 \pkg{cleveref} 完成初始化之后进行，即在文档开始时执行。
 %
 %    \begin{macrocode}
-\AddToHook { begindocument } [ nkthesis ]
+\AddToHook { begindocument } [ nkthesis/cref ]
     { \use:c { @@_lang_ \g_@@_lang_str _cref: } }
 \creflabelformat { equation } { #2#1#3 }
 %    \end{macrocode}
@@ -2409,7 +2410,8 @@
 %    \begin{macrocode}
 \bool_if:NT \l_@@_frontmatterintoc_bool
     {
-        \hook_gput_code_with_args:nnn { cmd/@starttoc/before } { @@ }
+        \AddToHookWithArguments { cmd/@starttoc/before }
+            [ nkthesis/frontmatterintoc ]
             {
                 \str_case:nn {#1}
                     {
@@ -2643,9 +2645,9 @@
 \clist_map_inline:nn
     { equation, equation*, align, align*, gather, gather* }
     {
-        \AddToHook { env / #1 / before } [ nkthesis ]
+        \AddToHook { env/#1/before } [ nkthesis/display-spacing ]
             { \@@_display_spacing_begin: }
-        \AddToHook { env / #1 / after  } [ nkthesis ]
+        \AddToHook { env/#1/after  } [ nkthesis/display-spacing ]
             { \@@_display_spacing_end:   }
     }
 %    \end{macrocode}
@@ -2682,7 +2684,7 @@
 % 从A.1改为A1。
 %
 %    \begin{macrocode}
-\hook_gput_code:nnn { cmd/appendix/after } { @@ }
+\AddToHook { cmd/appendix/after } [ nkthesis/appendix ]
     {
         \legacy_if_set_true:n { @mainmatter }
         \cs_set:Npn \thefigure   { \thechapter \arabic { figure   } }
@@ -3675,20 +3677,16 @@
 %
 % \changes{v2026.7}{2026/09/17}{增加多语言拓展支持。支持中文、英文。}
 %
-% \begin{macro}{\@@_lang_select:}
-%
 % 在类加载结束时应用所选语言。
 % 标题名称和模式二标题的设置需要在 \cls{ctexbook} 载入之后进行，因此在类加载结束时延迟执行。
 %
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_lang_select:
+\AddToHook { class/nkthesis/after } [ nkthesis/lang ]
     {
         \use:c { @@_lang_ \g_@@_lang_str _names: }
         \@@_headings:
     }
-\AddToHook { class/nkthesis/after } { \@@_lang_select: }
 %    \end{macrocode}
-% \end{macro}
 %
 % 各语言的具体数据定义于 \file{locale} 目录下独立的源文件中，由 \file{nkthesis.ins} 在生成 \file{nkthesis.cls} 时合入，因此用户拿到的仍然是单个类文件。
 %
