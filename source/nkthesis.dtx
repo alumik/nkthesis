@@ -19,7 +19,7 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/12/22}
+%<class>    {2026/12/23}
 %<class>    {v2026b.1.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
@@ -146,7 +146,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/22\qquad v2026b.1.0}
+% \date{2026/12/23\qquad v2026b.1.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -1686,7 +1686,7 @@
             { \@@_config_set:nn { info / 题名页 / 论文类别 } {#1} },
         题名页/论文类别              .initial:n  = 硕士,
         作者信息/论文类别            .choices:nn =
-            { 
+            {
                 学术学位博士,
                 专业学位博士,
                 学术学位硕士,
@@ -2558,26 +2558,26 @@
 % \subsection{图表}
 %
 % \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{skip_set:Nn} 设置浮动体间距，修正命令类型不匹配。间距保持刚性以严格还原模版，输出不变。}
+% \changes{v2026b.1}{2026/12/23}{图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。}
+%
+% 图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。
+% 此处仅配置与语言无关的共享字体、分隔符与间距。
 %
 %    \begin{macrocode}
-\DeclareCaptionLabelFormat    { @@    } { #1#2              }
-\DeclareCaptionLabelFormat    { @@sub } { （#2）            }
 \DeclareCaptionLabelSeparator { @@    } { \hspace { \ccwd } }
 \DeclareCaptionFont           { @@    }
     { \mslinespread { 1 } \songti \zihao { 5 } }
 \captionsetup
     {
-        labelsep    = @@,
-        labelformat = @@,
-        font        = @@,
-        skip        = 6bp,
+        labelsep = @@,
+        font     = @@,
+        skip     = 6bp,
     }
 \subcaptionsetup
     {
-        labelsep    = none,
-        labelformat = @@sub,
-        font        = @@,
-        skip        = 6bp,
+        labelsep = none,
+        font     = @@,
+        skip     = 6bp,
     }
 \skip_set:Nn \textfloatsep { 20bp }
 \skip_set:Nn \floatsep     { 20bp }
@@ -2587,16 +2587,6 @@
 % \subsection{公式}
 %
 % \changes{v2.3}{2025/12/27}{使用 \pkg{mathtools} 自定义公式标签格式，不再手动复写底层命令，提高代码鲁棒性。}
-%
-% 设置公式标签格式。
-%
-%    \begin{macrocode}
-\newtagform { @@ }
-    { \mslinespread { 1 } \songti \zihao { 5 } （ }
-    { ） }
-\usetagform { @@ }
-%    \end{macrocode}
-%
 % \changes{v2026.4}{2026/03/28}{使公式上下间距保持一致。}
 %
 % 减小公式行距。
@@ -3448,7 +3438,7 @@
 %
 % 导师签字行的标签与作者签字行的标签居中对齐：
 % 先量出两个标签的宽度，取两者平均值，即可得到导师标签的起始位置。
-% 
+%
 %    \begin{macrocode}
             \hbox_set:Nn \l_@@_temp_box { 导师（亲笔）签字： }
             \dim_set:Nn \l_@@_temp_dim { \box_wd:N \l_@@_temp_box }
@@ -3675,7 +3665,8 @@
 %    \begin{macrocode}
 \AddToHook { class/nkthesis/after } [ nkthesis/lang ]
     {
-        \use:c { @@_lang_ \g_@@_lang_str _names: }
+        \use:c { @@_lang_ \g_@@_lang_str _names:   }
+        \use:c { @@_lang_ \g_@@_lang_str _formats: }
         \@@_headings:
     }
 %    \end{macrocode}

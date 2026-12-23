@@ -14,7 +14,7 @@
 %
 % \subsubsection{中文语言数据}
 %
-% 中文是论文的默认语言，除模式二标题外的设置均与 \cls{ctexbook} 的默认值一致。
+% 中文是论文的默认语言，提供标题名称、图表与公式标签格式、模式二标题及交叉引用格式。
 %
 % \begin{macro}{\@@_lang_zh_names:}
 %
@@ -38,6 +38,25 @@
                 appendixname   = 附录,
                 bibname        = 参考文献,
             }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_lang_zh_formats:}
+%
+% 中文环境下，图表名称与编号之间不加空格，子图与公式编号使用全角括号。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_lang_zh_formats:
+    {
+        \DeclareCaptionLabelFormat { @@-zh     } { ##1##2  }
+        \DeclareCaptionLabelFormat { @@-zh-sub } { （##2） }
+        \captionsetup    { labelformat = @@-zh     }
+        \subcaptionsetup { labelformat = @@-zh-sub }
+        \newtagform { @@-zh }
+            { \mslinespread { 1 } \songti \zihao { 5 } （ }
+            { ） }
+        \usetagform { @@-zh }
     }
 %    \end{macrocode}
 % \end{macro}

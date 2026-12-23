@@ -16,9 +16,6 @@
 %
 % \begin{macro}{\@@_lang_en_names:}
 %
-% 西文环境下，图表名称与编号之间、公式编号的括号等需要显式空格和半角括号，
-% 因此这里同时覆盖中文模式下的图表标签格式与公式标签格式。
-%
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_en_names:
     {
@@ -40,6 +37,17 @@
                 appendixname   = Appendix,
                 bibname        = Bibliography,
             }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_lang_en_formats:}
+%
+% 英文环境下，图表名称与编号之间需要显式空格，子图与公式编号使用半角括号。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_lang_en_formats:
+    {
         \DeclareCaptionLabelFormat { @@-en     } { ##1~##2 }
         \DeclareCaptionLabelFormat { @@-en-sub } { (##2)   }
         \captionsetup    { labelformat = @@-en     }
