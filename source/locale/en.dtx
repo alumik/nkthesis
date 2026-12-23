@@ -54,6 +54,8 @@
 %
 % \begin{macro}{\@@_lang_en_mode_two:}
 %
+% \changes{v2026b.1}{2026/12/23}{在英文标题模式二中显式设置章、节标题的中文字体为黑体，统一中英文混排时的标题样式。}
+%
 % 模式二标题的英文设置。
 % 采用英文名称与数字编号混排的样式：章标题“Chapter 1”、节标题“Section 1”（居中），
 % 下级标题回到纯数字点分编号“1.1”“1.1.1”（左缩进）。
@@ -68,6 +70,7 @@
                     number    = \arabic { chapter },
                     format    = {
                         \mslinespread { 1 }
+                        \heiti
                         \zihao { 3 }
                         \bfseries
                         \centering
@@ -78,6 +81,7 @@
                     number    = \arabic { section },
                     format    = {
                         \mslinespread { 1 }
+                        \heiti
                         \zihao { 4 }
                         \bfseries
                         \centering

@@ -100,7 +100,7 @@
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
-%     \hspace, \hypersetup, \ignorespaces, \includegraphics, \int_compare:nNnT,
+%     \hspace, \hypersetup, \ignorespaces, \includegraphics,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
 %     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
@@ -2230,6 +2230,9 @@
 % \end{macro}
 %
 % \begin{macro} {\mainmatter}
+%
+% \changes{v2026b.1}{2026/12/23}{在 \cs{mainmatter} 中统一调用 \cs{@@_headings:} 恢复正文标题格式，消除重复设置。}
+%
 %    \begin{macrocode}
 \RenewDocumentCommand \mainmatter { }
     {
@@ -2239,18 +2242,7 @@
         \legacy_if_set_true:n { @mainmatter }
         \pagenumbering { arabic }
         \pagestyle { fancy }
-        \int_compare:nNnT \l_@@_headingmode_int = 1
-            {
-                \ctexset
-                    {
-                        chapter/format = {
-                            \mslinespread { 1 }
-                            \heiti
-                            \zihao { 3 }
-                            \bfseries
-                        },
-                    }
-            }
+        \@@_headings:
     }
 %    \end{macrocode}
 % \end{macro}
