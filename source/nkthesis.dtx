@@ -20,7 +20,7 @@
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
 %<class>    {2026/12/24}
-%<class>    {v2026b.1.0}
+%<class>    {v2026b.2.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
 %<*driver>
@@ -148,7 +148,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/24\qquad v2026b.1.0}
+% \date{2026/12/24\qquad v2026b.2.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -304,7 +304,7 @@
 %         \item 清空 PDF 文档的作者元信息；
 %         \item 禁止使用 \cs{maintitlepage}、\cs{declarationpage}、\cs{authorizationpage} 等包含个人信息的页面命令；
 %         \item 使用 \env{acknowledgments} 或 \env{acknowledgements} 环境时发出警告；
-%         \item \env{resume} 环境使用匿名版标题（\cs{anonymousresumename}）。
+%         \item \env{curriculumvitae} 环境使用匿名版标题（\cs{anonymouscvname}）。
 %     \end{itemize}
 %     正文及其他自定义文本中的个人信息仍需用户自行检查。
 % \end{function}
@@ -779,14 +779,9 @@
 %         致谢。
 %     \end{acknowledgments}
 %
-%     % 以下页面可根据需要（匿名/非匿名等）选择使用
-%     \begin{resume}
+%     \begin{curriculumvitae}
 %         个人简历。
-%     \end{resume}
-%
-%     \begin{resume*}
-%         （匿名）个人简历。
-%     \end{resume*}
+%     \end{curriculumvitae}
 %
 %     \end{document}
 % \end{nkthesisexam}
@@ -902,10 +897,10 @@
 % 致谢是作者对该文章的形成作过贡献的组织或个人予以感谢的文字记载，语言要诚恳、恰当、简短。
 % 致谢应放置在参考文献和勘误页后。
 %
-% \noindent\DescribeEnv{resume}
+% \noindent\DescribeEnv{curriculumvitae}
 % 个人简历、在学期间发表的学术论文及研究成果。
 % 个人简历包括出生年月日、获得学士、硕士学位的学校、时间等；学术论文研究成果按发表的时间顺序列出（已发表的列在前面，已接收待发表的放在后面）；研究成果可以是在学期间参加的研究项目、申请的专利或获奖等。
-% 启用 |anonymous| 文档类选项时，本环境将使用匿名版标题（\cs{anonymousresumename}）。
+% 启用 |anonymous| 文档类选项时，本环境将使用匿名版标题（\cs{anonymouscvname}）。
 %
 % \section{排版格式设定}
 %
@@ -1007,11 +1002,11 @@
 %     致谢，默认值为“致谢”。
 % \end{function}
 %
-% \begin{function}{\resumename}
+% \begin{function}[updated=2026/12/24]{\cvname}
 %     个人简历、在学期间发表的学术论文及研究成果，用于非匿名审阅论文，默认值为“个人简历、在学期间发表的学术论文及研究成果”。
 % \end{function}
 %
-% \begin{function}{\anonymousresumename}
+% \begin{function}[updated=2026/12/24]{\anonymouscvname}
 %     省去了个人简历的在学期间发表的学术论文及研究成果，用于匿名审阅论文，默认值为“在学期间发表的学术论文及研究成果”。
 % \end{function}
 %
@@ -2887,10 +2882,11 @@
 %
 % \changes{v2.2}{2025/05/23}{让页眉符合 \texttt{uppercasehead} 设置。}
 % \changes{v2026.4}{2026/05/15}{修复行距设置在最后一段不生效的问题。}
+% \changes{v2026b.2}{2026/12/24}{将原 \env[no-index]{resume} 环境更换为 \env{curriculumvitae} 环境以增加语义正确性。}
 %
-% \begin{macro}{\@@_resume:n}
+% \begin{macro}{\@@_curriculumvitae:n}
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_resume:n
+\cs_new_protected:Nn \@@_curriculumvitae:n
     {
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
@@ -2904,13 +2900,13 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{environment}{resume}
+% \begin{environment}{curriculumvitae}
 %    \begin{macrocode}
-\NewDocumentEnvironment { resume } { }
+\NewDocumentEnvironment { curriculumvitae } { }
     {
         \bool_if:NTF \l_@@_anonymous_bool
-            { \@@_resume:n { \anonymousresumename } }
-            { \@@_resume:n { \resumename } }
+            { \@@_curriculumvitae:n { \anonymouscvname } }
+            { \@@_curriculumvitae:n { \cvname          } }
     }
     { \par }
 %    \end{macrocode}

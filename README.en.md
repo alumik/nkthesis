@@ -1,6 +1,6 @@
 # nkthesis: Nankai University Master's and Doctoral Thesis LaTeX Template (2026)
 
-![version 2026b.1.0](https://img.shields.io/badge/version-2026b.1.0-blue)
+![version 2026b.2.0](https://img.shields.io/badge/version-2026b.2.0-blue)
 ![license-LPPL-1.3c](https://img.shields.io/badge/license-LPPL--1.3c-orange)
 
 [中文](README.md) | English
@@ -92,7 +92,7 @@ For first-time use, the most recommended approach is to modify `demo.tex`:
 2. Specify your bibliography `.bib` file in `\addbibresource{...}`.
 3. Write the abstract, keywords, preface, notation, and other front matter in `frontmatter/`.
 4. Write the chapters of the main text in `mainmatter/`.
-5. Write the appendix, acknowledgements, and personal résumé in `backmatter/`.
+5. Write the appendix, acknowledgements, and curriculum vitae in `backmatter/`.
 
 The general structure of the sample file is as follows:
 

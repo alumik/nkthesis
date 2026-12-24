@@ -7,8 +7,8 @@
 \TYPE{preface: \prefacename}
 \TYPE{symabbr: \symabbrname}
 \TYPE{acknowledgments: \acknowledgmentsname}
-\TYPE{resume: \resumename}
-\TYPE{anonymous-resume: \anonymousresumename}
+\TYPE{cv: \cvname}
+\TYPE{anonymous-cv: \anonymouscvname}
 \TYPE{en-abstract: \enabstractname}
 \END
 \end{document}

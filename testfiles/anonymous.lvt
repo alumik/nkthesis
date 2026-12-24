@@ -22,10 +22,11 @@ Thanks.
 \begin{acknowledgements}
 Thanks again.
 \end{acknowledgements}
-\begin{resume}
+\renewcommand*{\anonymouscvname}{Anonymous Achievements}
+\begin{curriculumvitae}
 Achievements.
-\end{resume}
+\end{curriculumvitae}
 \clearpage
-\TYPE{resume-mark: \leftmark}
+\TYPE{cv-mark: \leftmark}
 \END
 \end{document}
