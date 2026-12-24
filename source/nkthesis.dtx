@@ -19,7 +19,7 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/12/23}
+%<class>    {2026/12/24}
 %<class>    {v2026b.1.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
@@ -148,7 +148,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/23\qquad v2026b.1.0}
+% \date{2026/12/24\qquad v2026b.1.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -1083,7 +1083,7 @@
 %
 % \subsubsection*{引用格式一：使用原始 \cs{ref} 命令引用}
 %
-% \begin{function}[updated=2026/12/23]{\ref}
+% \begin{function}[updated=2026/12/24]{\ref}
 %     \begin{syntax}
 %         \cs{ref} \marg{标签名}
 %     \end{syntax}
@@ -1093,7 +1093,7 @@
 %
 % \subsubsection*{引用格式二：使用 \cs[no-index]{eqref} 与 \cs[no-index]{subref} 命令引用}
 %
-% \begin{function}[added=2026/12/23]{\eqref}
+% \begin{function}[added=2026/12/24]{\eqref}
 %     \begin{syntax}
 %         \cs{eqref} \marg{公式标签名}
 %     \end{syntax}
@@ -1101,7 +1101,7 @@
 %     对使用 \cs[no-index]{tag} 手动指定编号的公式（如 |\tag{T}|），输出“（T）”或“(T)”。
 % \end{function}
 %
-% \begin{function}[added=2026/12/23]{\subref}
+% \begin{function}[added=2026/12/24]{\subref}
 %     \begin{syntax}
 %         \cs{subref} \marg{子图或子表标签名}
 %     \end{syntax}
@@ -1110,7 +1110,7 @@
 %
 % \subsubsection*{引用格式三：使用 \cs{cref} 命令引用}
 %
-% \begin{function}[added=2026/03/15,updated=2026/12/23]{\cref}
+% \begin{function}[added=2026/03/15,updated=2026/12/24]{\cref}
 %     \begin{syntax}
 %         \cs{cref} \marg{标签名}
 %     \end{syntax}
@@ -1156,8 +1156,8 @@
 %         \midrule
 %         章 & 1 & Chapter 1 & 1 & Chapter 1 \\
 %         节 & 1.1 & Section 1.1 & 1 & Section 1 \\
-%         小节 & 1.1.1 & Subsection 1.1.1 & 1.1.1 & Subsection 1.1.1 \\
-%         子节 & 1.1.1.1 & Subsubsection 1.1.1.1 & 1.1.1.1 & Subsubsection 1.1.1.1 \\
+%         小节 & 1.1.1 & Section 1.1.1 & 1.1.1 & Section 1.1.1 \\
+%         子节 & 1.1.1.1 & Section 1.1.1.1 & 1.1.1.1 & Section 1.1.1.1 \\
 %         图 & 1.1 & Figure 1.1 & 1.1 & Figure 1.1 \\
 %         子图 & 1.1(a) & Figure 1.1(a) & 1.1(a) & Figure 1.1(a) \\
 %         表 & 1.1 & Table 1.1 & 1.1 & Table 1.1 \\
@@ -2348,12 +2348,15 @@
 % \changes{v2026.3}{2026/03/15}{使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。移除原有的 \cs[no-index]{simpleref} 等命令。}
 % \changes{v2026.7}{2026/09/09}{用循环生成 \pkg{cleveref} 的格式设置。}
 % \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随 \texttt{lang} 选项切换。}
-% \changes{v2026b.1}{2026/12/23}{移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。}
+% \changes{v2026b.2}{2026/12/24}{移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。}
 %
-% 由于 \pkg{cleveref} 自身也在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
-% 只要目标类型已带有任何自定义设置，\pkg{cleveref} 就会用该类型当前的名称重建整套引用格式。
-% 若在类加载结束时设置交叉引用格式，这些格式会被该步骤覆盖，导致“第一小节”退化为“小节~⟨编号⟩”。
-% 因此，\cs[no-index]{crefname} 等设置必须在 \pkg{cleveref} 完成初始化之后进行，即在文档开始时执行。
+% \pkg{cleveref} 会在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
+% 根据已注册的名称与标签格式生成默认引用格式，并在未设置独立名称时让子类型继承父类型格式。
+% 因此交叉引用按接口层级分为两个时机执行：
+% \cs[no-index]{crefname}、\cs[no-index]{Crefname} 与 \cs[no-index]{creflabelformat}
+% 在类加载结束时（\texttt{class/nkthesis/after}，早于 \pkg{cleveref} 初始化）完成设置；
+% \cs[no-index]{crefformat}、\cs[no-index]{Crefformat} 等完整格式覆盖与连接词则在文档开始时
+% （\texttt{begindocument}，晚于 \pkg{cleveref} 初始化）执行，避免被初始化过程覆盖。
 %
 %    \begin{macrocode}
 \AddToHook { begindocument } [ nkthesis/cref ]
@@ -2626,7 +2629,6 @@
 % \subsection{图表}
 %
 % \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{skip_set:Nn} 设置浮动体间距，修正命令类型不匹配。间距保持刚性以严格还原模版，输出不变。}
-% \changes{v2026b.1}{2026/12/23}{图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。}
 %
 % 图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。
 % 此处仅配置与语言无关的共享字体、分隔符与间距。
@@ -2729,7 +2731,7 @@
 %
 % \changes{v2.0}{2025/05/01}{修正附录中图、表、公式标签格式。从A.1改为A1。}
 % \changes{v2026.2}{2026/03/14}{使用 \pkg{l3hooks} 原生模块重构 \cs{appendix} 的代码钩子。}
-% \changes{v2026b.1}{2026/12/24}{在附录中调用 \cs[no-index]{crefalias} 将 \texttt{chapter} 映射为 \texttt{appendix}，修复 \cs{cref} 引用附录时误输出“第 A 章”/“Chapter A”的问题。}
+% \changes{v2026b.2}{2026/12/24}{修复 \cs{cref} 引用附录时误输出“第 A 章”/“Chapter A”的问题。}
 %
 % 更改附录中图、表、公式标签格式。
 % 从A.1改为A1。

@@ -43,7 +43,7 @@
 %
 % \begin{macro}{\@@_lang_en_formats:}
 %
-% \changes{v2026b.1}{2026/12/23}{
+% \changes{v2026b.2}{2026/12/24}{
 %     移除对 \texttt{equation} 与 \texttt{subfigure} 的 \cs[no-index]{labelformat} 设置，
 %     通过重定义 \cs[no-index]{thesubfigure} 与 \cs[no-index]{thesubtable} 实现子图、子表括号格式，
 %     并在语言文件中设置公式的 \cs[no-index]{creflabelformat}。
@@ -69,6 +69,8 @@
             { ) }
         \usetagform { @@-en }
         \creflabelformat { equation } { ##2(##1)##3 }
+        \clist_map_inline:Nn \c_@@_lang_en_crefname_clist
+            { \@@_lang_en_cref_set_name:nnn ##1 }
     }
 %    \end{macrocode}
 % \end{macro}
@@ -141,61 +143,42 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{variable}{\c_@@_lang_en_crefname_prop}
+% \changes{v2026b.2}{2026/12/24}{修复英文引用标签复数形式丢失的问题。}
+%
+% \begin{variable}{\c_@@_lang_en_crefname_clist}
 %    \begin{macrocode}
-\prop_const_from_keyval:Nn \c_@@_lang_en_crefname_prop
+\clist_const:Nn \c_@@_lang_en_crefname_clist
     {
-        equation      = Eq.,
-        figure        = Figure,
-        subfigure     = Figure,
-        table         = Table,
-        subtable      = Table,
-        page          = page,
-        chapter       = Chapter,
-        section       = Section,
-        subsection    = Subsection,
-        subsubsection = Subsubsection,
-        appendix      = Appendix,
-        theorem       = Theorem,
-        lemma         = Lemma,
-        corollary     = Corollary,
-        proposition   = Proposition,
-        definition    = Definition,
-        example       = Example,
-        algorithm     = Algorithm,
-        listing       = Listing,
-        line          = line,
+        { equation      } { Eq.           } { Eqs.           },
+        { figure        } { Figure        } { Figures        },
+        { subfigure     } { Figure        } { Figures        },
+        { table         } { Table         } { Tables         },
+        { subtable      } { Table         } { Tables         },
+        { page          } { page          } { pages          },
+        { chapter       } { Chapter       } { Chapters       },
+        { section       } { Section       } { Sections       },
+        { appendix      } { Appendix      } { Appendices     },
+        { theorem       } { Theorem       } { Theorems       },
+        { lemma         } { Lemma         } { Lemmas         },
+        { corollary     } { Corollary     } { Corollaries    },
+        { proposition   } { Proposition   } { Propositions   },
+        { definition    } { Definition    } { Definitions    },
+        { example       } { Example       } { Examples       },
+        { algorithm     } { Algorithm     } { Algorithms     },
+        { listing       } { Listing       } { Listings       },
+        { line          } { line          } { lines          },
     }
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\c_@@_lang_en_cref_counting_clist}
+% \begin{macro}{\@@_lang_en_cref_set_name:nnn}
 %    \begin{macrocode}
-\clist_const:Nn \c_@@_lang_en_cref_counting_clist
+\cs_new_protected:Nn \@@_lang_en_cref_set_name:nnn
     {
-        { page          } { page          },
-        { chapter       } { Chapter       },
-        { section       } { Section       },
-        { subsection    } { Subsection    },
-        { subsubsection } { Subsubsection },
-    }
-%    \end{macrocode}
-% \end{variable}
-%
-% \begin{macro}{\@@_lang_en_cref_set_counting:nn}
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_lang_en_cref_set_counting:nn
-    {
-        \crefformat      {#1} { ##2#2~##1##3                 }
-        \crefrangeformat {#1} { ##3#2~##1##4~to~##5#2~##2##6 }
-        \crefmultiformat {#1}
-            { ##2#2~##1##3   } { and~##2#2~##1##3 }
-            { ,~##2#2~##1##3 } { and~##2#2~##1##3 }
-        \crefrangemultiformat {#1}
-            { ##3#2~##1##4~to~##5#2~##2##6   }
-            { and~##3#2~##1##4~to~##5#2~##2##6 }
-            { ,~##3#2~##1##4~to~##5#2~##2##6 }
-            { and~##3#2~##1##4~to~##5#2~##2##6 }
+        \crefname {#1} {#2} {#3}
+        \Crefname {#1}
+            { \text_titlecase_first:n {#2} }
+            { \text_titlecase_first:n {#3} }
     }
 %    \end{macrocode}
 % \end{macro}
@@ -204,32 +187,11 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_en_cref:
     {
-        \prop_map_inline:Nn \c_@@_lang_en_crefname_prop
-            {
-                \crefname {##1} {##2} {##2}
-                \Crefname {##1}
-                    { \text_titlecase_first:n {##2} }
-                    { \text_titlecase_first:n {##2} }
-            }
-        \crefname { equation  } { Eq.    } { Eqs.    }
-        \Crefname { equation  } { Eq.    } { Eqs.    }
-        \crefname { figure    } { Figure } { Figures }
-        \Crefname { figure    } { Figure } { Figures }
-        \crefname { subfigure } { Figure } { Figures }
-        \Crefname { subfigure } { Figure } { Figures }
-        \crefname { table     } { Table  } { Tables  }
-        \Crefname { table     } { Table  } { Tables  }
-        \crefname { subtable  } { Table  } { Tables  }
-        \Crefname { subtable  } { Table  } { Tables  }
-        \crefname { appendix  } { Appendix } { Appendices }
-        \Crefname { appendix  } { Appendix } { Appendices }
-        \clist_map_inline:Nn \c_@@_lang_en_cref_counting_clist
-            { \@@_lang_en_cref_set_counting:nn ##1 }
         \cs_set:Npn \crefpairconjunction        { ~and~ }
-        \cs_set:Npn \crefmiddleconjunction      { ,     }
+        \cs_set:Npn \crefmiddleconjunction      { ,~    }
         \cs_set:Npn \creflastconjunction        { ~and~ }
         \cs_set:Npn \crefpairgroupconjunction   { ~and~ }
-        \cs_set:Npn \crefmiddlegroupconjunction { ,     }
+        \cs_set:Npn \crefmiddlegroupconjunction { ,~    }
         \cs_set:Npn \creflastgroupconjunction   { ~and~ }
         \cs_set:Npn \crefrangeconjunction       { ~to~  }
     }

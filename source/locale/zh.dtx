@@ -44,11 +44,12 @@
 %
 % \begin{macro}{\@@_lang_zh_formats:}
 %
-% \changes{v2026b.1}{2026/12/23}{
+% \changes{v2026b.2}{2026/12/24}{
 %     移除对 \texttt{equation} 与 \texttt{subfigure} 的 \cs[no-index]{labelformat} 设置，
 %     通过重定义 \cs[no-index]{thesubfigure} 与 \cs[no-index]{thesubtable} 实现子图、子表括号格式，
 %     并在语言文件中设置公式的 \cs[no-index]{creflabelformat}。
 % }
+% \changes{v2026b.2}{2026/12/24}{修复中文使用 \cs[no-index]{Cref} 引用时格式丢失的问题。}
 %
 % 中文环境下，图表名称与编号之间不加空格，子图与公式编号使用全角括号。
 %
@@ -70,6 +71,11 @@
             { ） }
         \usetagform { @@-zh }
         \creflabelformat { equation } { ##2（##1）##3 }
+        \prop_map_inline:Nn \c_@@_lang_zh_crefname_prop
+            {
+                \crefname {##1} {##2} {##2}
+                \Crefname {##1} {##2} {##2}
+            }
     }
 %    \end{macrocode}
 % \end{macro}
@@ -176,61 +182,58 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_cref_set_counting:nn
     {
-        \crefformat      {#1} { ##2第##1#2##3                }
-        \crefrangeformat {#1} { ##3第##1#2##4至##5第##2#2##6 }
-        \crefmultiformat {#1}
-            { ##2第##1#2##3   } { 和##2第##1#2##3 }
-            { ，##2第##1#2##3 } { 和##2第##1#2##3 }
-        \crefrangemultiformat {#1}
-            { ##3第##1#2##4至##5第##2#2##6   }
-            { 和##3第##1#2##4至##5第##2#2##6 }
-            { ，##3第##1#2##4至##5第##2#2##6 }
-            { 和##3第##1#2##4至##5第##2#2##6 }
+        \clist_map_inline:nn { cref, Cref }
+            {
+                \use:c { ##1format } {#1}
+                    { ####2第####1#2####3 }
+                \use:c { ##1rangeformat } {#1}
+                    { ####3第####1#2####4至####5第####2#2####6 }
+                \use:c { ##1multiformat } {#1}
+                    { ####2第####1#2####3   }
+                    { 和####2第####1#2####3 }
+                    { ，####2第####1#2####3 }
+                    { 和####2第####1#2####3 }
+                \use:c { ##1rangemultiformat } {#1}
+                    { ####3第####1#2####4至####5第####2#2####6   }
+                    { 和####3第####1#2####4至####5第####2#2####6 }
+                    { ，####3第####1#2####4至####5第####2#2####6 }
+                    { 和####3第####1#2####4至####5第####2#2####6 }
+            }
     }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\@@_lang_zh_cref:}
 %
-% \changes{v2026b.1}{2026/12/23}{补全公式的单引用、多引用及范围引用格式。}
+% \changes{v2026b.2}{2026/12/24}{补全公式的单引用、多引用及范围引用格式。}
 %
 % 设置中文的交叉引用格式。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_cref:
     {
-        \prop_map_inline:Nn \c_@@_lang_zh_crefname_prop
-            {
-                \crefname {##1} {##2} {##2}
-                \Crefname {##1} {##2} {##2}
-            }
         \clist_map_inline:Nn \c_@@_lang_zh_cref_counting_clist
             { \@@_lang_zh_cref_set_counting:nn ##1 }
 %    \end{macrocode}
 %
-% 公式标签自带全角括号，与前缀“式”之间不加空格，因此单独设置。
+% 公式标签自带全角括号，因此单独设置。
 %
 %    \begin{macrocode}
-        \crefformat      { equation } { 式##2（##1）##3 }
-        \Crefformat      { equation } { 式##2（##1）##3 }
-        \crefrangeformat { equation } { 式##3（##1）##4~至~##5（##2）##6 }
-        \Crefrangeformat { equation } { 式##3（##1）##4~至~##5（##2）##6 }
-        \crefmultiformat { equation }
-            { 式##2（##1）##3 } { ~和~##2（##1）##3 }
-            { ，##2（##1）##3 } { ~和~##2（##1）##3 }
-        \Crefmultiformat { equation }
-            { 式##2（##1）##3 } { ~和~##2（##1）##3 }
-            { ，##2（##1）##3 } { ~和~##2（##1）##3 }
-        \crefrangemultiformat { equation }
-            { 式##3（##1）##4~至~##5（##2）##6 }
-            { ~和~##3（##1）##4~至~##5（##2）##6 }
-            { ，##3（##1）##4~至~##5（##2）##6 }
-            { ~和~##3（##1）##4~至~##5（##2）##6 }
-        \Crefrangemultiformat { equation }
-            { 式##3（##1）##4~至~##5（##2）##6 }
-            { ~和~##3（##1）##4~至~##5（##2）##6 }
-            { ，##3（##1）##4~至~##5（##2）##6 }
-            { ~和~##3（##1）##4~至~##5（##2）##6 }
+        \clist_map_inline:nn { cref, Cref }
+            {
+                \use:c { ##1format } { equation }
+                    { 式####2（####1）####3 }
+                \use:c { ##1rangeformat } { equation }
+                    { 式####3（####1）####4~至~####5（####2）####6 }
+                \use:c { ##1multiformat } { equation }
+                    { 式####2（####1）####3 } { ~和~####2（####1）####3 }
+                    { ，####2（####1）####3 } { ~和~####2（####1）####3 }
+                \use:c { ##1rangemultiformat } { equation }
+                    { 式####3（####1）####4~至~####5（####2）####6 }
+                    { ~和~####3（####1）####4~至~####5（####2）####6 }
+                    { ，####3（####1）####4~至~####5（####2）####6 }
+                    { ~和~####3（####1）####4~至~####5（####2）####6 }
+            }
         \cs_set:Npn \crefpairconjunction        { ~和~ }
         \cs_set:Npn \crefmiddleconjunction      { ，   }
         \cs_set:Npn \creflastconjunction        { ~和~ }
