@@ -1,0 +1,72 @@
+% Regression test (log-based): full cross-reference label matrix (lang=en, headingmode=1),
+% including chapters, sections, figures, subfigures, tables, subtables, equations, \tag,
+% and appendices.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass[lang=en, headingmode=1]{nkthesis}
+\begin{document}
+\START
+\TYPE{ref-chap: \getrefnumber{chap:a}}
+\TYPE{ref-sec: \getrefnumber{sec:a}}
+\TYPE{ref-subsec: \getrefnumber{subsec:a}}
+\TYPE{ref-subsubsec: \getrefnumber{subsubsec:a}}
+\TYPE{ref-fig: \getrefnumber{fig:a}}
+\TYPE{ref-subfig: \getrefnumber{subfig:a}}
+\TYPE{subref-subfig: \getrefnumber{sub@subfig:a}}
+\TYPE{ref-tab: \getrefnumber{tab:a}}
+\TYPE{ref-subtab: \getrefnumber{subtab:a}}
+\TYPE{subref-subtab: \getrefnumber{sub@subtab:a}}
+\TYPE{ref-eq: \getrefnumber{eq:a}}
+\TYPE{ref-tag: \getrefnumber{eq:t}}
+\TYPE{ref-app: \getrefnumber{app:a}}
+\TYPE{ref-appfig: \getrefnumber{fig:app}}
+\TYPE{ref-apptab: \getrefnumber{tab:app}}
+\TYPE{ref-appeq: \getrefnumber{eq:app}}
+\TYPE{cref-chap: \getrefnumber{chap:a@cref}}
+\TYPE{cref-sec: \getrefnumber{sec:a@cref}}
+\TYPE{cref-subsec: \getrefnumber{subsec:a@cref}}
+\TYPE{cref-subsubsec: \getrefnumber{subsubsec:a@cref}}
+\TYPE{cref-fig: \getrefnumber{fig:a@cref}}
+\TYPE{cref-subfig: \getrefnumber{subfig:a@cref}}
+\TYPE{cref-tab: \getrefnumber{tab:a@cref}}
+\TYPE{cref-subtab: \getrefnumber{subtab:a@cref}}
+\TYPE{cref-eq: \getrefnumber{eq:a@cref}}
+\TYPE{cref-tag: \getrefnumber{eq:t@cref}}
+\TYPE{cref-app: \getrefnumber{app:a@cref}}
+\TYPE{cref-appfig: \getrefnumber{fig:app@cref}}
+\TYPE{cref-apptab: \getrefnumber{tab:app@cref}}
+\TYPE{cref-appeq: \getrefnumber{eq:app@cref}}
+\OMIT
+\mainmatter
+\chapter{Test}\label{chap:a}
+\section{Sec}\label{sec:a}
+\subsection{Subsec}\label{subsec:a}
+\subsubsection{Subsubsec}\label{subsubsec:a}
+\begin{equation} a = b \label{eq:a} \end{equation}
+\begin{equation} c = d \label{eq:b} \end{equation}
+\begin{equation} g = h \tag{T}\label{eq:t} \end{equation}
+\begin{figure}[htbp]
+  \begin{subfigure}{0.4\textwidth}\caption{SubA}\label{subfig:a}\end{subfigure}
+  \begin{subfigure}{0.4\textwidth}\caption{SubB}\label{subfig:b}\end{subfigure}
+  \caption{MainFig}\label{fig:a}
+\end{figure}
+\begin{table}[htbp]
+  \begin{subtable}{0.4\textwidth}\caption{SubTabA}\label{subtab:a}\end{subtable}
+  \begin{subtable}{0.4\textwidth}\caption{SubTabB}\label{subtab:b}\end{subtable}
+  \caption{MainTab}\label{tab:a}
+\end{table}
+\appendix
+\chapter{App}\label{app:a}
+\begin{figure}[htbp]\caption{AppFig}\label{fig:app}\end{figure}
+\begin{table}[htbp]\caption{AppTab}\label{tab:app}\end{table}
+\begin{equation} p = q \label{eq:app} \end{equation}
+\ref{chap:a} \cref{chap:a} \ref{sec:a} \cref{sec:a}
+\ref{subsec:a} \cref{subsec:a} \ref{subsubsec:a} \cref{subsubsec:a}
+\ref{fig:a} \cref{fig:a} \ref{tab:a} \cref{tab:a}
+\ref{eq:a} \eqref{eq:a} \cref{eq:a} \Cref{eq:a} \cref{eq:a,eq:b}
+\ref{eq:t} \eqref{eq:t} \cref{eq:t}
+\ref{subfig:a} \subref{subfig:a} \cref{subfig:a} \cref{subfig:a,subfig:b}
+\ref{subtab:a} \subref{subtab:a} \cref{subtab:a} \cref{subtab:a,subtab:b}
+\ref{app:a} \cref{app:a} \ref{fig:app} \cref{fig:app}
+\ref{tab:app} \cref{tab:app} \ref{eq:app} \eqref{eq:app} \cref{eq:app}
+\end{document}

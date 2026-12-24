@@ -1,0 +1,38 @@
+% Regression test: 中文环境模式二（lang=zh, headingmode=2）完整交叉引用对照表。
+\documentclass[lang=zh, headingmode=2]{nkthesis}
+\begin{document}
+\mainmatter
+\chapter{章标题}\label{chap:a}
+\section{节标题}\label{sec:a}
+\subsection{小节标题}\label{subsec:a}
+\subsubsection{子节标题}\label{subsubsec:a}
+\begin{figure}[htbp]
+  \begin{subfigure}{0.4\textwidth}\caption{子图}\label{subfig:a}\end{subfigure}
+  \caption{图}\label{fig:a}
+\end{figure}
+\begin{table}[htbp]
+  \begin{subtable}{0.4\textwidth}\caption{子表}\label{subtab:a}\end{subtable}
+  \caption{表}\label{tab:a}
+\end{table}
+\begin{equation} a = b \label{eq:a} \end{equation}
+\begin{equation} c = d \tag{T}\label{eq:t} \end{equation}
+\appendix
+\chapter{附录标题}\label{app:a}
+\begin{figure}[htbp]\caption{附录图}\label{fig:app}\end{figure}
+\begin{table}[htbp]\caption{附录表}\label{tab:app}\end{table}
+\begin{equation} p = q \label{eq:app} \end{equation}
+\clearpage
+章：\ref{chap:a} / \cref{chap:a}\par
+节：\ref{sec:a} / \cref{sec:a}\par
+小节：\ref{subsec:a} / \cref{subsec:a}\par
+子节：\ref{subsubsec:a} / \cref{subsubsec:a}\par
+图：\ref{fig:a} / \cref{fig:a}\par
+子图：\ref{subfig:a} / \subref{subfig:a} / \cref{subfig:a}\par
+表：\ref{tab:a} / \cref{tab:a}\par
+子表：\ref{subtab:a} / \subref{subtab:a} / \cref{subtab:a}\par
+公式：\ref{eq:a} / \eqref{eq:a} / \cref{eq:a} / \ref{eq:t} / \eqref{eq:t} / \cref{eq:t}\par
+附录：\ref{app:a} / \cref{app:a}\par
+附录图：\ref{fig:app} / \cref{fig:app}\par
+附录表：\ref{tab:app} / \cref{tab:app}\par
+附录公式：\ref{eq:app} / \eqref{eq:app} / \cref{eq:app}\par
+\end{document}

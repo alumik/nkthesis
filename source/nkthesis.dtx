@@ -73,7 +73,7 @@
 %     \NewDocumentCommand, \NewDocumentEnvironment,
 %     \NewExpandableDocumentCommand, \PassOptionsToClass,
 %     \PassOptionsToPackage, \ProcessKeyOptions, \RenewDocumentCommand,
-%     \RequirePackage, \abstractname, \addcontentsline, \arabic,
+%     \RequirePackage, \abstractname, \addcontentsline, \alph, \arabic,
 %     \arraybackslash, \arraystretch, \baselineskip, \begin, \bfseries,
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
 %     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str, \c_max_dim,
@@ -88,7 +88,8 @@
 %     \cfttabfont, \cfttabindent, \cfttabnumwidth, \cfttabpresnum, \chapter,
 %     \char_generate:nn, \checkmark, \chinese, \cleardoublepage, \clearpage,
 %     \clist_const:Nn, \clist_gput_right:Nn, \clist_map_inline:Nn,
-%     \clist_map_inline:nn, \clist_new:N, \crefformat, \creflabelformat,
+%     \clist_map_inline:nn, \clist_new:N, \crefalias, \crefformat,
+%     \creflabelformat,
 %     \creflastconjunction, \creflastgroupconjunction, \crefmiddleconjunction,
 %     \crefmiddlegroupconjunction, \crefmultiformat, \crefname,
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
@@ -102,7 +103,7 @@
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
-%     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn, \labelformat,
+%     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn,
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
 %     \linespread, \linewidth, \listfigurename, \listtablename,
 %     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
@@ -124,7 +125,8 @@
 %     \sys_if_engine_xetex:F,
 %     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hfuzz:D, \tex_hsize:D,
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
-%     \thefigure, \thepage, \thesubfigure, \thetable, \thispagestyle,
+%     \thefigure, \thepage, \thesubfigure, \thesubtable, \thetable,
+%     \thispagestyle,
 %     \tl_if_empty:eTF, \tl_if_empty:nTF, \tocloftpagestyle, \underline, \use:c,
 %     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
@@ -1067,71 +1069,137 @@
 %
 % \subsection{交叉引用}
 %
-% 无论哪种编号模式，对小节的交叉引用可以如下进行。
-% 其中，|chap:|、|sec:| 等标签前缀仅为了理解方便，不是必要格式。
+% 不同引用命令的功能区分如下：
+%
+% \begin{itemize}
+%     \item \cs{ref}：输出原始编号。章节、图、表、公式均为不带对象名称和外层括号的编号；子图、子表为主编号加带括号子编号；
+%     \item \cs{eqref}：专用于公式，输出带当前语言括号的公式编号；
+%     \item \cs{subref}：专用于子图、子表，仅输出带当前语言括号的子编号；
+%     \item \cs{cref}（及句首大写 \cs{Cref}）：输出带对象名称的完整格式化引用，支持多引用与范围引用。
+% \end{itemize}
+%
+% 下面给出引用示例，其中 |chap:|、|sec:| 等标签前缀仅为了理解方便，不是必要格式。
 % 标签内容可自定义。
 %
 % \subsubsection*{引用格式一：使用原始 \cs{ref} 命令引用}
 %
-% \begin{function}[updated=2026/03/15]{\ref}
+% \begin{function}[updated=2026/12/23]{\ref}
 %     \begin{syntax}
 %         \cs{ref} \marg{标签名}
 %     \end{syntax}
 %     使用该方式引用可输出最原始的数字标签，方便后续自定义引用文字。
-%     标签的输出结果如表~\ref{tab:ref-output} 所示。
-%     \begin{table}[H]
-%         \centering
-%         \caption{\cs{ref}交叉引用输出结果}
-%         \label{tab:ref-output}
-%         \begin{tabular}{llll}
-%             \toprule
-%             引用对象 & 引用方式 & 输出（模式一） & 输出（模式二） \\
-%             \midrule
-%             chapter & |\ref{chap:a}| & 1 & 一 \\
-%             section & |\ref{sec:a}| & 1.1 & 一 \\
-%             subsection & |\ref{subsec:a}| & 1.1.1 & 一 \\
-%             subsubsection & |\ref{subsubsec:a}| & 1.1.1.1 & 一 \\
-%             figure & |\ref{fig:a}| & 1.1 & 1.1 \\
-%             subfigure & |\ref{subfig:a}| & 1.1（a） & 1.1（a） \\
-%             table & |\ref{tab:a}| & 1.1 & 1.1 \\
-%             equation & |\ref{eqn:a}| & （1.1） & （1.1） \\
-%             \bottomrule
-%         \end{tabular}
-%     \end{table}
+%     在中文环境（|lang=zh|）与英文环境（|lang=en|）下的完整输出分别见表~\ref{tab:xref-zh} 与表~\ref{tab:xref-en}。
 % \end{function}
 %
-% \subsubsection*{引用格式二：使用 \cs{cref} 命令引用}
+% \subsubsection*{引用格式二：使用 \cs[no-index]{eqref} 与 \cs[no-index]{subref} 命令引用}
 %
-% \begin{function}[added=2026/03/15]{\cref}
+% \begin{function}[added=2026/12/23]{\eqref}
+%     \begin{syntax}
+%         \cs{eqref} \marg{公式标签名}
+%     \end{syntax}
+%     专用于引用公式，自动按当前语言为编号加上括号。
+%     对使用 \cs[no-index]{tag} 手动指定编号的公式（如 |\tag{T}|），输出“（T）”或“(T)”。
+% \end{function}
+%
+% \begin{function}[added=2026/12/23]{\subref}
+%     \begin{syntax}
+%         \cs{subref} \marg{子图或子表标签名}
+%     \end{syntax}
+%     专用于仅引用子图或子表的局部编号，不含主图/主表编号。
+% \end{function}
+%
+% \subsubsection*{引用格式三：使用 \cs{cref} 命令引用}
+%
+% \begin{function}[added=2026/03/15,updated=2026/12/23]{\cref}
 %     \begin{syntax}
 %         \cs{cref} \marg{标签名}
 %     \end{syntax}
 %     \cs{cref} 命令可以输出格式化后的引用，对于章、节标题仅输出当前章、节编号，方便在文中使用类似“本章第二节”这样的表达。
-%     使用该方式引用标签的输出结果如表~\ref{tab:cref-output} 所示。
-%     \begin{table}[H]
-%         \centering
-%         \caption{\cs{cref}交叉引用输出结果}
-%         \label{tab:cref-output}
-%         \begin{tabular}{llll}
-%             \toprule
-%             引用对象 & 引用方式 & 输出（模式一） & 输出（模式二） \\
-%             \midrule
-%             chapter & |\cref{chap:a}| & 第1章 & 第一章 \\
-%             section & |\cref{sec:a}| & 第1.1节 & 第一节 \\
-%             subsection & |\cref{subsec:a}| & 第1.1.1小节 & 第一小节 \\
-%             subsubsection & |\cref{subsubsec:a}| & 第1.1.1.1子节 & 第一子节 \\
-%             figure & |\cref{fig:a}| & 图1.1 & 图1.1 \\
-%             subfigure & |\cref{subfig:a}| & 图1.1（a） & 图1.1（a） \\
-%             table & |\cref{tab:a}| & 表1.1 & 表1.1 \\
-%             equation & |\cref{eqn:a}| &  式（1.1） & 式（1.1） \\
-%             \bottomrule
-%         \end{tabular}
-%     \end{table}
 % \end{function}
+%
+% \subsubsection*{交叉引用输出对照表}
+%
+% 中英文环境及专用引用命令的输出对照如表~\ref{tab:xref-zh}、表~\ref{tab:xref-en} 和表~\ref{tab:xref-special} 所示。
+%
+% \begin{table}[H]
+%     \centering
+%     \caption{中文环境交叉引用输出对照}
+%     \label{tab:xref-zh}
+%     \begin{tabular}{lllll}
+%         \toprule
+%         引用对象 & 模式一 \cs{ref} & 模式一 \cs{cref} & 模式二 \cs{ref} & 模式二 \cs{cref} \\
+%         \midrule
+%         章 & 1 & 第1章 & 一 & 第一章 \\
+%         节 & 1.1 & 第1.1节 & 一 & 第一节 \\
+%         小节 & 1.1.1 & 第1.1.1小节 & 一 & 第一小节 \\
+%         子节 & 1.1.1.1 & 第1.1.1.1子节 & 一 & 第一子节 \\
+%         图 & 1.1 & 图1.1 & 1.1 & 图1.1 \\
+%         子图 & 1.1（a） & 图1.1（a） & 1.1（a） & 图1.1（a） \\
+%         表 & 1.1 & 表1.1 & 1.1 & 表1.1 \\
+%         子表 & 1.1（a） & 表1.1（a） & 1.1（a） & 表1.1（a） \\
+%         公式 & 1.1 & 式（1.1） & 1.1 & 式（1.1） \\
+%         附录 & A & 附录A & A & 附录A \\
+%         附录图 & A1 & 图A1 & A1 & 图A1 \\
+%         附录表 & A1 & 表A1 & A1 & 表A1 \\
+%         附录公式 & A1 & 式（A1） & A1 & 式（A1） \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+%
+% \begin{table}[H]
+%     \centering
+%     \caption{英文环境交叉引用输出对照}
+%     \label{tab:xref-en}
+%     \begin{tabular}{lllll}
+%         \toprule
+%         引用对象 & 模式一 \cs{ref} & 模式一 \cs{cref} & 模式二 \cs{ref} & 模式二 \cs{cref} \\
+%         \midrule
+%         章 & 1 & Chapter 1 & 1 & Chapter 1 \\
+%         节 & 1.1 & Section 1.1 & 1 & Section 1 \\
+%         小节 & 1.1.1 & Subsection 1.1.1 & 1.1.1 & Subsection 1.1.1 \\
+%         子节 & 1.1.1.1 & Subsubsection 1.1.1.1 & 1.1.1.1 & Subsubsection 1.1.1.1 \\
+%         图 & 1.1 & Figure 1.1 & 1.1 & Figure 1.1 \\
+%         子图 & 1.1(a) & Figure 1.1(a) & 1.1(a) & Figure 1.1(a) \\
+%         表 & 1.1 & Table 1.1 & 1.1 & Table 1.1 \\
+%         子表 & 1.1(a) & Table 1.1(a) & 1.1(a) & Table 1.1(a) \\
+%         公式 & 1.1 & Eq. (1.1) & 1.1 & Eq. (1.1) \\
+%         附录 & A & Appendix A & A & Appendix A \\
+%         附录图 & A1 & Figure A1 & A1 & Figure A1 \\
+%         附录表 & A1 & Table A1 & A1 & Table A1 \\
+%         附录公式 & A1 & Eq. (A1) & A1 & Eq. (A1) \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+%
+% \begin{table}[H]
+%     \centering
+%     \caption{公式与子图/子表专用引用命令对照}
+%     \label{tab:xref-special}
+%     \begin{tabular}{lll}
+%         \toprule
+%         引用命令 & 中文输出 & 英文输出 \\
+%         \midrule
+%         |\ref{eq:a}| & 1.1 & 1.1 \\
+%         |\eqref{eq:a}| & （1.1） & (1.1) \\
+%         |\cref{eq:a}| & 式（1.1） & Eq. (1.1) \\
+%         |\ref{subfig:a}| & 1.1（a） & 1.1(a) \\
+%         |\subref{subfig:a}| & （a） & (a) \\
+%         |\cref{subfig:a}| & 图1.1（a） & Figure 1.1(a) \\
+%         |\ref{subtab:a}| & 1.1（a） & 1.1(a) \\
+%         |\subref{subtab:a}| & （a） & (a) \\
+%         |\cref{subtab:a}| & 表1.1（a） & Table 1.1(a) \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
 %
 % \begin{warningbox}
 %     从 v2026.3.0 版本开始，不再支持使用 \cs{ref} 命令输出格式化后的引用。
 %     即不再支持直接输出“第一章第二节第三小节”这种格式。
+% \end{warningbox}
+%
+% \begin{warningbox}
+%     从 v2026b.1 版本开始，\cs{ref} 引用公式时不再自动附带括号（改为输出原始编号），以修复 \cs{eqref} 出现双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。
+%     如需输出带括号的公式编号，请使用 \cs{eqref}；如需带“式”或“Eq.”前缀，请使用 \cs{cref}。
 % \end{warningbox}
 %
 % \subsection{插入图片}
@@ -2280,6 +2348,7 @@
 % \changes{v2026.3}{2026/03/15}{使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。移除原有的 \cs[no-index]{simpleref} 等命令。}
 % \changes{v2026.7}{2026/09/09}{用循环生成 \pkg{cleveref} 的格式设置。}
 % \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随 \texttt{lang} 选项切换。}
+% \changes{v2026b.1}{2026/12/23}{移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。}
 %
 % 由于 \pkg{cleveref} 自身也在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
 % 只要目标类型已带有任何自定义设置，\pkg{cleveref} 就会用该类型当前的名称重建整套引用格式。
@@ -2289,7 +2358,6 @@
 %    \begin{macrocode}
 \AddToHook { begindocument } [ nkthesis/cref ]
     { \use:c { @@_lang_ \g_@@_lang_str _cref: } }
-\creflabelformat { equation } { #2#1#3 }
 %    \end{macrocode}
 %
 % \subsection{页眉页脚}
@@ -2661,6 +2729,7 @@
 %
 % \changes{v2.0}{2025/05/01}{修正附录中图、表、公式标签格式。从A.1改为A1。}
 % \changes{v2026.2}{2026/03/14}{使用 \pkg{l3hooks} 原生模块重构 \cs{appendix} 的代码钩子。}
+% \changes{v2026b.1}{2026/12/24}{在附录中调用 \cs[no-index]{crefalias} 将 \texttt{chapter} 映射为 \texttt{appendix}，修复 \cs{cref} 引用附录时误输出“第 A 章”/“Chapter A”的问题。}
 %
 % 更改附录中图、表、公式标签格式。
 % 从A.1改为A1。
@@ -2669,6 +2738,7 @@
 \AddToHook { cmd/appendix/after } [ nkthesis/appendix ]
     {
         \legacy_if_set_true:n { @mainmatter }
+        \crefalias { chapter } { appendix }
         \cs_set:Npn \thefigure   { \thechapter \arabic { figure   } }
         \cs_set:Npn \thetable    { \thechapter \arabic { table    } }
         \cs_set:Npn \theequation { \thechapter \arabic { equation } }

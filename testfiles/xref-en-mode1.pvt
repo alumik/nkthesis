@@ -1,0 +1,38 @@
+% Regression test: English mode 1 (lang=en, headingmode=1) full cross-reference matrix.
+\documentclass[lang=en, headingmode=1]{nkthesis}
+\begin{document}
+\mainmatter
+\chapter{Chapter Title}\label{chap:a}
+\section{Section Title}\label{sec:a}
+\subsection{Subsection Title}\label{subsec:a}
+\subsubsection{Subsubsection Title}\label{subsubsec:a}
+\begin{figure}[htbp]
+  \begin{subfigure}{0.4\textwidth}\caption{Subfigure}\label{subfig:a}\end{subfigure}
+  \caption{Figure}\label{fig:a}
+\end{figure}
+\begin{table}[htbp]
+  \begin{subtable}{0.4\textwidth}\caption{Subtable}\label{subtab:a}\end{subtable}
+  \caption{Table}\label{tab:a}
+\end{table}
+\begin{equation} a = b \label{eq:a} \end{equation}
+\begin{equation} c = d \tag{T}\label{eq:t} \end{equation}
+\appendix
+\chapter{Appendix Title}\label{app:a}
+\begin{figure}[htbp]\caption{Appendix Figure}\label{fig:app}\end{figure}
+\begin{table}[htbp]\caption{Appendix Table}\label{tab:app}\end{table}
+\begin{equation} p = q \label{eq:app} \end{equation}
+\clearpage
+Chapter: \ref{chap:a} / \cref{chap:a}\par
+Section: \ref{sec:a} / \cref{sec:a}\par
+Subsection: \ref{subsec:a} / \cref{subsec:a}\par
+Subsubsection: \ref{subsubsec:a} / \cref{subsubsec:a}\par
+Figure: \ref{fig:a} / \cref{fig:a}\par
+Subfigure: \ref{subfig:a} / \subref{subfig:a} / \cref{subfig:a}\par
+Table: \ref{tab:a} / \cref{tab:a}\par
+Subtable: \ref{subtab:a} / \subref{subtab:a} / \cref{subtab:a}\par
+Equation: \ref{eq:a} / \eqref{eq:a} / \cref{eq:a} / \ref{eq:t} / \eqref{eq:t} / \cref{eq:t}\par
+Appendix: \ref{app:a} / \cref{app:a}\par
+Appendix Figure: \ref{fig:app} / \cref{fig:app}\par
+Appendix Table: \ref{tab:app} / \cref{tab:app}\par
+Appendix Equation: \ref{eq:app} / \eqref{eq:app} / \cref{eq:app}\par
+\end{document}

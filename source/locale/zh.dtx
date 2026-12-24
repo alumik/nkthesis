@@ -44,19 +44,32 @@
 %
 % \begin{macro}{\@@_lang_zh_formats:}
 %
+% \changes{v2026b.1}{2026/12/23}{
+%     移除对 \texttt{equation} 与 \texttt{subfigure} 的 \cs[no-index]{labelformat} 设置，
+%     通过重定义 \cs[no-index]{thesubfigure} 与 \cs[no-index]{thesubtable} 实现子图、子表括号格式，
+%     并在语言文件中设置公式的 \cs[no-index]{creflabelformat}。
+% }
+%
 % 中文环境下，图表名称与编号之间不加空格，子图与公式编号使用全角括号。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_formats:
     {
-        \DeclareCaptionLabelFormat { @@-zh     } { ##1##2  }
-        \DeclareCaptionLabelFormat { @@-zh-sub } { （##2） }
-        \captionsetup    { labelformat = @@-zh     }
-        \subcaptionsetup { labelformat = @@-zh-sub }
+        \cs_set:Npn \thesubfigure { （\alph { subfigure }） }
+        \cs_set:Npn \thesubtable  { （\alph { subtable  }） }
+        \DeclareCaptionLabelFormat { @@-zh     } { ##1##2 }
+        \DeclareCaptionLabelFormat { @@-zh-sub } { ##2    }
+        \captionsetup    { labelformat = @@-zh }
+        \subcaptionsetup
+            {
+                labelformat  = @@-zh-sub,
+                subrefformat = @@-zh-sub,
+            }
         \newtagform { @@-zh }
             { \mslinespread { 1 } \songti \zihao { 5 } （ }
             { ） }
         \usetagform { @@-zh }
+        \creflabelformat { equation } { ##2（##1）##3 }
     }
 %    \end{macrocode}
 % \end{macro}
@@ -118,8 +131,9 @@
     {
         equation      = 式,
         figure        = 图,
-        subfigure     = 子图,
+        subfigure     = 图,
         table         = 表,
+        subtable      = 表,
         page          = 页,
         chapter       = 章,
         section       = 节,
@@ -178,13 +192,13 @@
 %
 % \begin{macro}{\@@_lang_zh_cref:}
 %
+% \changes{v2026b.1}{2026/12/23}{补全公式的单引用、多引用及范围引用格式。}
+%
 % 设置中文的交叉引用格式。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_cref:
     {
-        \labelformat { subfigure } { \thefigure（\thesubfigure） }
-        \labelformat { equation  } { （\theequation）            }
         \prop_map_inline:Nn \c_@@_lang_zh_crefname_prop
             {
                 \crefname {##1} {##2} {##2}
@@ -194,11 +208,29 @@
             { \@@_lang_zh_cref_set_counting:nn ##1 }
 %    \end{macrocode}
 %
-% 以下两个类型的量词位于编号之前，与“第\meta{编号}\meta{量词}”不同，因此单独设置。
+% 公式标签自带全角括号，与前缀“式”之间不加空格，因此单独设置。
 %
 %    \begin{macrocode}
-        \crefformat { equation  } { 式##2##1##3 }
-        \crefformat { subfigure } { 图##2##1##3 }
+        \crefformat      { equation } { 式##2（##1）##3 }
+        \Crefformat      { equation } { 式##2（##1）##3 }
+        \crefrangeformat { equation } { 式##3（##1）##4~至~##5（##2）##6 }
+        \Crefrangeformat { equation } { 式##3（##1）##4~至~##5（##2）##6 }
+        \crefmultiformat { equation }
+            { 式##2（##1）##3 } { ~和~##2（##1）##3 }
+            { ，##2（##1）##3 } { ~和~##2（##1）##3 }
+        \Crefmultiformat { equation }
+            { 式##2（##1）##3 } { ~和~##2（##1）##3 }
+            { ，##2（##1）##3 } { ~和~##2（##1）##3 }
+        \crefrangemultiformat { equation }
+            { 式##3（##1）##4~至~##5（##2）##6 }
+            { ~和~##3（##1）##4~至~##5（##2）##6 }
+            { ，##3（##1）##4~至~##5（##2）##6 }
+            { ~和~##3（##1）##4~至~##5（##2）##6 }
+        \Crefrangemultiformat { equation }
+            { 式##3（##1）##4~至~##5（##2）##6 }
+            { ~和~##3（##1）##4~至~##5（##2）##6 }
+            { ，##3（##1）##4~至~##5（##2）##6 }
+            { ~和~##3（##1）##4~至~##5（##2）##6 }
         \cs_set:Npn \crefpairconjunction        { ~和~ }
         \cs_set:Npn \crefmiddleconjunction      { ，   }
         \cs_set:Npn \creflastconjunction        { ~和~ }

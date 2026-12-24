@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+ref-chap: 1
+ref-sec: 1.1
+ref-subsec: 1.1.1
+ref-subsubsec: 1.1.1.1
+ref-fig: 1.1
+ref-subfig: 1.1(a)
+subref-subfig: (a)
+ref-tab: 1.1
+ref-subtab: 1.1(a)
+subref-subtab: (a)
+ref-eq: 1.1
+ref-tag: {T}
+ref-app: A
+ref-appfig: A1
+ref-apptab: A1
+ref-appeq: A1
+cref-chap: [chapter][1][]1
+cref-sec: [section][1][1]1.1
+cref-subsec: [subsection][1][1,1]1.1.1
+cref-subsubsec: [subsubsection][1][1,1,1]1.1.1.1
+cref-fig: [figure][1][1]1.1
+cref-subfig: [subfigure][1][1,1]1.1(a)
+cref-tab: [table][1][1]1.1
+cref-subtab: [subtable][1][1,1]1.1(a)
+cref-eq: [equation][1][1]1.1
+cref-tag: [equation][2147483647][]{T}
+cref-app: [appendix][1][]A
+cref-appfig: [figure][1][1]A1
+cref-apptab: [table][1][1]A1
+cref-appeq: [equation][1][1]A1
