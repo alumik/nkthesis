@@ -76,6 +76,7 @@
 %     \RequirePackage, \abstractname, \addcontentsline, \alph, \arabic,
 %     \arraybackslash, \arraystretch, \baselineskip, \begin, \bfseries,
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
+%     \bool_if:nT, \bool_if:nTF,
 %     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str, \c_max_dim,
 %     \captionsetup,
 %     \ccwd, \centering,
@@ -87,13 +88,13 @@
 %     \cftsubsecpagefont, \cftpnumalign,
 %     \cfttabfont, \cfttabindent, \cfttabpresnum, \chapter,
 %     \char_generate:nn, \checkmark, \chinese, \cleardoublepage, \clearpage,
-%     \clist_const:Nn, \clist_gput_right:Nn, \clist_map_inline:Nn,
-%     \clist_map_inline:nn, \clist_new:N, \crefalias, \crefformat,
+%     \clist_const:Nn, \clist_map_inline:Nn,
+%     \clist_map_inline:nn, \crefalias, \crefformat,
 %     \creflabelformat,
 %     \creflastconjunction, \creflastgroupconjunction, \crefmiddleconjunction,
 %     \crefmiddlegroupconjunction, \crefmultiformat, \crefname,
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
-%     \crefrangeformat, \crefrangemultiformat, \cs_generate_variant:Nn,
+%     \crefrangeformat, \crefrangemultiformat,
 %     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_new_protected:Npn,
 %     \cs_set:Npn, \cs_set_eq:cN, \cs_set_protected:Npn, \cs_set_protected:cpn,
 %     \ctexset,
@@ -110,14 +111,16 @@
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
 %     \linespread, \linewidth, \listfigurename, \listtablename,
 %     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
+%     \msg_error:nn,
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
 %     \newunicodechar, \nobreak, \noindent, \nouppercase, \null,
 %     \numberline, \pagenumbering,
 %     \pagestyle, \paperwidth, \par, \parbox, \parindent, \parskip,
+%     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
-%     \prop_item:Ne, \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
+%     \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
 %     \q_stop, \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
@@ -126,8 +129,8 @@
 %     \skip_zero:N, \skip_zero:c, \square,
 %     \space, \str_case:nn, \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF,
 %     \str_if_eq:eeTF,
-%     \str_if_eq:nnTF, \str_if_in:NnTF, \str_casefold:n, \str_new:N,
-%     \str_gset:Nn, \str_replace_all:Nnn, \str_set:Ne, \subcaptionsetup,
+%     \str_if_eq:nnTF, \str_if_eq_p:ee, \str_casefold:n, \str_new:N,
+%     \str_gset:Nn, \subcaptionsetup,
 %     \sys_if_engine_xetex:F,
 %     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hfuzz:D, \tex_hsize:D,
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
@@ -395,19 +398,29 @@
 %     非公开论文标注“限制”、“秘密”或“机密”，同时还应注明相应的保密年限（具体标注要求见《研究生学位论文写作规范》）。
 % \end{function}
 %
-% \begin{function}[updated=2026/11/04]{题名页/论文类别}
+% \begin{function}[added=2026/12/25]{学位层次}
 %     \begin{syntax}
-%         题名页/论文类别 = <(硕士)|博士|硕士专业|博士专业>
+%         学位层次 = <(硕士)|博士>
 %     \end{syntax}
-%     学位（论文）类别，用于调整题名页展示的论文类别。
-%     默认值为“硕士”。
+%     论文的学位层次，默认值为“硕士”。
+%     控制题名页、匿名评阅封面以及《南开大学研究生学位论文作者信息》中的硕士/博士字样与论文类别勾选项。
 % \end{function}
-%     \begin{optdesc}[itemsep=\medskipamount]
-%         \item[硕士] 题名页论文类别为“硕士学位论文”，下方另起一行标注“（学术学位）”。
-%         \item[博士] 题名页论文类别为“博士学位论文”，下方另起一行标注“（学术学位）”。
-%         \item[硕士专业] 题名页论文类别为“硕士学位论文”，下方另起一行标注“（专业学位）”。
-%         \item[博士专业] 题名页论文类别为“博士学位论文”，下方另起一行标注“（专业学位）”。
-%     \end{optdesc}
+%
+% \begin{function}[added=2026/12/25]{学位类型}
+%     \begin{syntax}
+%         学位类型 = <(学术)|专业>
+%     \end{syntax}
+%     论文的学位类型，默认值为“学术”。
+%     控制题名页的学位类型标注与信息表布局、匿名评阅封面的标题与字段名称，以及《南开大学研究生学位论文作者信息》中的论文类别勾选项。
+% \end{function}
+%
+% \begin{function}[added=2026/12/25]{是否同等学力}
+%     \begin{syntax}
+%         是否同等学力 = <是|(否)>
+%     \end{syntax}
+%     是否为同等学力申请学位论文，默认值为“否”。
+%     仅适用于硕士学位论文。当设置为“是”时，《南开大学研究生学位论文作者信息》中将优先勾选“同等学力硕士”，题名页与匿名评阅封面仍按 \texttt{学位类型} 排版。
+% \end{function}
 %
 % \begin{function}{题名页/论文题目字号}
 %     \begin{syntax}
@@ -666,21 +679,6 @@
 %     《南开大学研究生学位论文作者信息》中的备注。
 %     默认值为空。
 % \end{function}
-%
-% \begin{function}[updated=2026/11/04]{作者信息/论文类别}
-%     \begin{syntax}
-%         作者信息/论文类别 = <学术学位博士|专业学位博士|(学术学位硕士)|专业学位硕士|同等学力硕士>
-%     \end{syntax}
-%     《南开大学研究生学位论文作者信息》中的论文类别。
-%     默认值为“学术学位硕士”。
-% \end{function}
-%     \begin{optdesc}[itemsep=\medskipamount]
-%         \item[学术学位博士] 在《南开大学研究生学位论文作者信息》中勾选“学术学位博士”。
-%         \item[专业学位博士] 在《南开大学研究生学位论文作者信息》中勾选“专业学位博士”。
-%         \item[学术学位硕士] 在《南开大学研究生学位论文作者信息》中勾选“学术学位硕士”。
-%         \item[专业学位硕士] 在《南开大学研究生学位论文作者信息》中勾选“专业学位硕士”。
-%         \item[同等学力硕士] 在《南开大学研究生学位论文作者信息》中勾选“同等学力硕士”。
-%     \end{optdesc}
 %
 % \subsection{获取论文基本信息}
 %
@@ -1316,70 +1314,64 @@
 %
 % \changes{v2.3}{2025/12/26}{将文档类里的部分魔法数字提取为常量，提高代码可维护性。}
 % \changes{v2.3}{2025/12/27}{重构文档类属性处理代码，使用 \pkg{l3keys} 模块实现。}
+% \changes{v2026b.2}{2026/12/25}{将原通用属性表简化为专用于论文信息的属性表，减少信息和参数的读取嵌套深度。}
 %
 % \subsubsection{属性操作命令}
 %
-% \begin{variable}{\g_@@_config_prop}
+% \begin{variable}{\g_@@_info_prop}
 %
-% 创建属性列表。
+% 存储论文基本信息。
 %
 %    \begin{macrocode}
-\prop_new:N \g_@@_config_prop
+\prop_new:N \g_@@_info_prop
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{macro}{\@@_config_set:nn, \@@_config_get:n}
+% \begin{macro}{\@@_info_gset:nn, \@@_info_item:n}
 %
 % \changes{v2026.7}{2026/08/13}{修复在分组内使用 \cs{nktset} 时设置会在组结束后丢失的问题。}
 %
-% 属性写入和读取命令。
+% 论文信息的写入与读取命令。 
 %
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_config_set:nn
-    { \prop_gput:Nnn \g_@@_config_prop {#1} {#2} }
-\cs_new:Nn \@@_config_get:n
-    { \prop_item:Nn \g_@@_config_prop {#1} }
+\cs_new_protected:Nn \@@_info_gset:nn
+    { \prop_gput:Nnn \g_@@_info_prop {#1} {#2} }
+\cs_new:Nn \@@_info_item:n
+    { \prop_item:Nn \g_@@_info_prop {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_keys_set:nn, \@@_keys_get:nn}
-%
-% \changes{v2.3}{2025/12/27}{当键名不存在时直接报错而不是返回空值。}
-% \changes{v2026.7}{2026/08/14}{使用已经存在的 \cs{@@_config_get:n} 来读取属性值。}
-%
-% 键值写入和读取命令。
-%
-%    \begin{macrocode}
-\msg_new:nnn { nkthesis } { invalid-key }
-    { The~key~'#1'~is~not~defined~in~the~nkthesis~class. }
-\cs_new_protected:Nn \@@_keys_set:nn
-    { \keys_set:nn { nkthesis / #1 } {#2} }
-\cs_new:Nn \@@_keys_get:nn
-    {
-        \keys_if_exist:nnTF { nkthesis / #1 } {#2}
-            { \@@_config_get:n { #1 / #2 } }
-            {
-                \msg_expandable_error:nnn
-                    { nkthesis }
-                    { invalid-key }
-                    { #1 / #2 }
-            }
-    }
-%    \end{macrocode}
-% \end{macro}
-%
-% 定义论文基本信息文档指令。
+% 定义论文基本信息读写文档指令。
 %
 % \begin{macro}{\nktset}
 %    \begin{macrocode}
-\NewDocumentCommand \nktset { m } { \@@_keys_set:nn { info } {#1} }
+\NewDocumentCommand \nktset { m }
+    {
+        \keys_set:nn { nkthesis / info } {#1}
+        \@@_check_degree_type:
+    }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\nktget}
 %
+% \changes{v2.3}{2025/12/27}{当键名不存在时直接报错而不是返回空值。}
+% \changes{v2026.7}{2026/08/14}{使用已经存在的 \cs[no-index]{@@_config_get:n} 来读取属性值。}
+%
 %    \begin{macrocode}
-\NewExpandableDocumentCommand \nktget { m } { \@@_keys_get:nn { info } {#1} }
+\msg_new:nnn { nkthesis } { invalid-key }
+    { The~key~'#1'~is~not~defined~in~the~nkthesis~class. }
+\NewExpandableDocumentCommand \nktget { m }
+    {
+        \keys_if_exist:nnTF { nkthesis / info } {#1}
+            { \@@_info_item:n {#1} }
+            {
+                \msg_expandable_error:nnn
+                    { nkthesis }
+                    { invalid-key }
+                    {#1}
+            }
+    }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1623,37 +1615,58 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \subsubsection{论文基本信息}
-%
-% \begin{variable}{\c_@@_thesis_type_prop}
-%
 % \changes{v2026.7}{2026/08/13}{将《匿名评阅封面》的论文类别名称集中定义，避免与键值选项列表各自维护而产生偏差。}
 %
-% 论文类别到《匿名评阅封面》标题文字的映射。
-% 该属性列表同时用于生成 |题名页/论文类别| 的可选值，
-% 因此选项列表与显示文字只有这一处定义，不会出现两边不同步的问题。
+% \subsubsection{论文基本信息}
+%
+% \begin{macro}[pTF]{\@@_if_doctor:, \@@_if_professional:, \@@_if_equivalent:}
+%
+% \changes{v2026b.2}{2026/12/25}{
+%     将原 \texttt{题名页/论文类别} 与 \texttt{作者信息/论文类别} 拆分为 \texttt{学位层次}、
+%     \texttt{学位类型} 和 \texttt{是否同等学力} 三个配置项，统一决定各特殊页面排版与内容，
+%     并通过内部谓词函数取代散落的字符串匹配。
+% }
 %
 %    \begin{macrocode}
-\prop_const_from_keyval:Nn \c_@@_thesis_type_prop
+\prg_new_conditional:Npnn \@@_if_doctor: { p, T, F, TF }
     {
-        硕士     = 硕士毕业（学位）论文,
-        博士     = 博士毕业（学位）论文,
-        硕士专业 = 硕士学位论文/实践成果报告,
-        博士专业 = 博士学位论文/实践成果报告,
+        \str_if_eq:eeTF { \@@_info_item:n { 学位层次 } } { 博士 }
+            { \prg_return_true: }
+            { \prg_return_false: }
+    }
+\prg_new_conditional:Npnn \@@_if_professional: { p, T, F, TF }
+    {
+        \str_if_eq:eeTF { \@@_info_item:n { 学位类型 } } { 专业 }
+            { \prg_return_true: }
+            { \prg_return_false: }
+    }
+\prg_new_conditional:Npnn \@@_if_equivalent: { p, T, F, TF }
+    {
+        \str_if_eq:eeTF { \@@_info_item:n { 是否同等学力 } } { 是 }
+            { \prg_return_true: }
+            { \prg_return_false: }
     }
 %    \end{macrocode}
-% \end{variable}
+% \end{macro}
 %
-% \begin{variable}{\g_@@_thesis_type_clist}
+% \begin{macro}{\@@_check_degree_type:}
 %
-% 由上述映射的键生成的论文类别可选值列表，供 |.choices:Vn| 使用。
+% 校验学位层次与同等学力组合的合法性。
+% 博士论文不能同时设置为同等学力。
 %
 %    \begin{macrocode}
-\clist_new:N \g_@@_thesis_type_clist
-\prop_map_inline:Nn \c_@@_thesis_type_prop
-    { \clist_gput_right:Nn \g_@@_thesis_type_clist {#1} }
+\msg_new:nnn { nkthesis } { invalid-equivalent-degree }
+    {
+        '学位层次~=~博士'~and~'是否同等学力~=~是'~cannot~be~combined.~
+        Equivalent~academic~ability~only~applies~to~master's~theses.
+    }
+\cs_new_protected:Nn \@@_check_degree_type:
+    {
+        \bool_if:nT { \@@_if_doctor_p: && \@@_if_equivalent_p: }
+            { \msg_error:nn { nkthesis } { invalid-equivalent-degree } }
+    }
 %    \end{macrocode}
-% \end{variable}
+% \end{macro}
 %
 % \changes{v2.1}{2025/05/09}{去掉论文题目的默认值。}
 % \changes{v2.2}{2025/05/29}{调整论文完成时间的默认值。}
@@ -1714,7 +1727,7 @@
     {
         \keys_define:nn { nkthesis / info }
             {
-                #1 .code:n = \@@_config_set:nn { info / #1 } {##1},
+                #1 .code:n = \@@_info_gset:nn {#1} {##1},
                 #1 .value_required:n = true,
             }
     }
@@ -1743,23 +1756,21 @@
             { 20 \qquad 年 \qquad 月 \qquad 日 },
         答辩日期                     .initial:n  =
             { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } },
-        题名页/论文类别              .choices:Vn =
-            \g_@@_thesis_type_clist
-            { \@@_config_set:nn { info / 题名页 / 论文类别 } {#1} },
-        题名页/论文类别              .initial:n  = 硕士,
-        作者信息/论文类别            .choices:nn =
-            {
-                学术学位博士,
-                专业学位博士,
-                学术学位硕士,
-                专业学位硕士,
-                同等学力硕士,
-            }
-            { \@@_config_set:nn { info / 作者信息 / 论文类别 } {#1} },
-        作者信息/论文类别            .initial:n  = 学术学位硕士,
+        学位层次                     .choices:nn =
+            { 硕士, 博士 }
+            { \@@_info_gset:nn { 学位层次 } {#1} },
+        学位层次                     .initial:n  = 硕士,
+        学位类型                     .choices:nn =
+            { 学术, 专业 }
+            { \@@_info_gset:nn { 学位类型 } {#1} },
+        学位类型                     .initial:n  = 学术,
+        是否同等学力                 .choices:nn =
+            { 否, 是 }
+            { \@@_info_gset:nn { 是否同等学力 } {#1} },
+        是否同等学力                 .initial:n  = 否,
         非公开论文/申请密级          .choices:nn =
             { 公开, 限制, 秘密, 机密 }
-            { \@@_config_set:nn { info / 非公开论文 / 申请密级 } {#1} },
+            { \@@_info_gset:nn { 非公开论文/申请密级 } {#1} },
         非公开论文/申请密级          .initial:n  = 公开,
     }
 %    \end{macrocode}
@@ -1903,10 +1914,10 @@
     }
 \AddToHook { begindocument } [ nkthesis/metadata ]
     {
-        \hypersetup { pdftitle = \nktget { 论文题目（中文） } }
+        \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
         \bool_if:NTF \l_@@_anonymous_bool
             { \hypersetup { pdfauthor = { } } }
-            { \hypersetup { pdfauthor = \nktget { 学生姓名 } } }
+            { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
     }
 %    \end{macrocode}
 %
@@ -2041,13 +2052,12 @@
 %
 % \changes{v2026.7}{2026/08/13}{将临时变量的声明提至顶层，修复重复调用页面命令时报错的问题。}
 %
-% \begin{variable}{\l_@@_temp_str, \l_@@_temp_dim, \l_@@_temp_box}
+% \begin{variable}{\l_@@_temp_dim, \l_@@_temp_box}
 %
 % 临时变量。
 % 变量声明是全局的，且带有重复定义检查，因此必须放在顶层而不是命令体内。
 %
 %    \begin{macrocode}
-\str_new:N \l_@@_temp_str
 \dim_new:N \l_@@_temp_dim
 \box_new:N \l_@@_temp_box
 %    \end{macrocode}
@@ -2064,11 +2074,12 @@
 %
 % \subsubsection{私有命令定义}
 %
-% \begin{macro}{\@@_checked_checkbox:, \@@_checkbox:nn, \@@_checkbox:en}
+% \begin{macro}{\@@_checked_checkbox:, \@@_checkbox:n}
 %
 % \changes{v2.2}{2025/05/23}{修复命令参数类型标记。}
+% \changes{v2026b.2}{2026/12/25}{统一复选框绘制接口。}
 %
-% 根据选项值为复选框打勾。
+% 根据布尔表达式决定是否给复选框打勾。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_checked_checkbox:
@@ -2076,13 +2087,12 @@
         \makebox [ 0pt ] [ l ] { \ensuremath { \square } }
         \raisebox { 0.15ex } { \hspace { 0.1em } \ensuremath { \checkmark } }
     }
-\cs_new_protected:Nn \@@_checkbox:nn
+\cs_new_protected:Nn \@@_checkbox:n
     {
-        \str_if_eq:nnTF {#1} {#2}
+        \bool_if:nTF {#1}
             { \@@_checked_checkbox: }
             { \ensuremath { \square } }
     }
-\cs_generate_variant:Nn \@@_checkbox:nn { e }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -2968,10 +2978,10 @@
                     > { \raggedright \arraybackslash \hspace { 6.5mm } }
                     p { 33mm   }
                 }
-                中图分类号： & \nktget { 中图分类号  } &
-                学校代码：   & \nktget { 学校代码    } \\
-                UDC：        & \nktget { UDC         } &
-                密级：       & \nktget { 题名页/密级 } \\
+                中图分类号： & \@@_info_item:n { 中图分类号  } &
+                学校代码：   & \@@_info_item:n { 学校代码    } \\
+                UDC：        & \@@_info_item:n { UDC         } &
+                密级：       & \@@_info_item:n { 题名页/密级 } \\
             \end { tabular }
             \par
         }
@@ -2981,24 +2991,16 @@
             \@@_nankai_logo:n { 1 }
             \par
             \vspace { -1.2mm }
-            \str_set:Ne \l_@@_temp_str { \nktget { 题名页/论文类别 } }
             {
                 \mslinespread { 1 }
                 \songti
                 \zihao { 2 }
                 \bfseries
-                \str_if_in:NnTF \l_@@_temp_str { 专业 }
-                    {
-                        \str_replace_all:Nnn \l_@@_temp_str { 专业 } { }
-                        { \ziju { 0.5 } \l_@@_temp_str 学位论文 }
-                        \par
-                        （专业学位）
-                    }
-                    {
-                        { \ziju { 0.5 } \l_@@_temp_str 学位论文 }
-                        \par
-                        （学术学位）
-                    }
+                { \ziju { 0.5 } \@@_info_item:n { 学位层次 } 学位论文 }
+                \par
+                \@@_if_professional:TF
+                    { （专业学位） }
+                    { （学术学位） }
                 \par
             }
             \par
@@ -3008,10 +3010,10 @@
                     \centering
                     \mslinespread { 1.5 }
                     \songti
-                    \zihao { \nktget { 题名页/论文题目字号 } }
-                    \nktget { 论文题目（中文） }
+                    \zihao { \@@_info_item:n { 题名页/论文题目字号 } }
+                    \@@_info_item:n { 论文题目（中文） }
                     \par
-                    \nktget { 论文题目（英文） }
+                    \@@_info_item:n { 论文题目（英文） }
                     \par
                 }
             \par
@@ -3028,62 +3030,62 @@
                         > { \raggedright \arraybackslash } p { 70mm }
                         > { \raggedleft  \arraybackslash } p { 70mm }
                     }
-                    \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                    \@@_if_professional:TF
                         {
                             \@@_item:nnn { 学生姓名 }
-                                { \nktget { 学生姓名 } }
+                                { \@@_info_item:n { 学生姓名 } }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 培养单位 }
-                                { \nktget { 培养单位 } }
+                                { \@@_info_item:n { 培养单位 } }
                                 { \l_@@_item_width_dim } \\
                             \@@_item:nnn { 校内指导教师 }
-                                { \nktget { 校内导师姓名及职称 } }
+                                { \@@_info_item:n { 校内导师姓名及职称 } }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 校外指导教师 }
-                                { \nktget { 校外导师姓名及职称 } }
+                                { \@@_info_item:n { 校外导师姓名及职称 } }
                                 { \l_@@_item_width_dim } \\
                             \@@_item:nnn { 申请学位 }
-                                { \nktget { 申请学位 } }
+                                { \@@_info_item:n { 申请学位 } }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 类别领域 }
                                 {
                                     \tl_if_empty:eTF
-                                        { \nktget { 二级学科或专业领域 } }
-                                        { \nktget { 一级学科或专业学位类别 } }
-                                        { \nktget { 二级学科或专业领域 } }
+                                        { \@@_info_item:n { 二级学科或专业领域 } }
+                                        { \@@_info_item:n { 一级学科或专业学位类别 } }
+                                        { \@@_info_item:n { 二级学科或专业领域 } }
                                 }
                                 { \l_@@_item_width_dim } \\
                             \multicolumn { 2 }
                                 { > { \raggedright \arraybackslash } p { 140mm } }
                                 {
                                     \@@_item:nnn { 研究方向 }
-                                        { \nktget { 研究方向 } }
+                                        { \@@_info_item:n { 研究方向 } }
                                         { 140mm }
                                 } \\
                         }
                         {
                             \@@_item:nnn { 学生姓名 }
-                                { \nktget { 学生姓名 } }
+                                { \@@_info_item:n { 学生姓名 } }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 导师姓名、职称 }
-                                { \nktget { 校内导师姓名及职称 } }
+                                { \@@_info_item:n { 校内导师姓名及职称 } }
                                 { \l_@@_item_width_dim } \\
                             \@@_item:nnn { 申请学位 }
-                                { \nktget { 申请学位 } }
+                                { \@@_info_item:n { 申请学位 } }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 培养单位 }
-                                { \nktget { 培养单位 } }
+                                { \@@_info_item:n { 培养单位 } }
                                 { \l_@@_item_width_dim } \\
                             \@@_item:nnn { 学科专业 }
                                 {
                                     \tl_if_empty:eTF
-                                        { \nktget { 二级学科或专业领域 } }
-                                        { \nktget { 一级学科或专业学位类别 } }
-                                        { \nktget { 二级学科或专业领域 } }
+                                        { \@@_info_item:n { 二级学科或专业领域 } }
+                                        { \@@_info_item:n { 一级学科或专业学位类别 } }
+                                        { \@@_info_item:n { 二级学科或专业领域 } }
                                 }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 研究方向 }
-                                { \nktget { 研究方向 } }
+                                { \@@_info_item:n { 研究方向 } }
                                 { \l_@@_item_width_dim } \\
                         }
                 \end { tabular }
@@ -3097,9 +3099,9 @@
                 \zihao { 4 }
                 南开大学研究生院
                 \par
-                \tl_if_empty:eTF { \nktget { 论文完成时间 } }
+                \tl_if_empty:eTF { \@@_info_item:n { 论文完成时间 } }
                     { \qquad 年 \qquad 月 }
-                    { \nktget { 论文完成时间 } }
+                    { \@@_info_item:n { 论文完成时间 } }
                 \par
             }
         \end { center }
@@ -3154,8 +3156,10 @@
                 \makebox [ \paperwidth ] [ c ]
                     {
                         南开大学
-                        \prop_item:Ne \c_@@_thesis_type_prop
-                            { \nktget { 题名页/论文类别 } }
+                        \@@_info_item:n { 学位层次 }
+                        \@@_if_professional:TF
+                            { 学位论文/实践成果报告 }
+                            { 毕业（学位）论文 }
                     }
                 \par
             }
@@ -3169,18 +3173,17 @@
                 \par
             }
             \par
-            \str_set:Ne \l_@@_temp_str { \nktget { 题名页/论文类别 } }
             \vspace { 21mm }
             {
                 \mslinespread { 1.53 }
                 \kaishu
                 \zihao { 3 }
-                \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                \@@_if_professional:TF
                     { \dim_set:Nn \l_@@_temp_dim { \linewidth     } }
                     { \dim_set:Nn \l_@@_temp_dim { 0.73\linewidth } }
                 \parbox { \l_@@_temp_dim }
                     {
-                        \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                        \@@_if_professional:TF
                             { 专业学位论文/实践成果报告题目（含英文题目）： }
                             { 论文题目： }
                     }
@@ -3190,30 +3193,30 @@
                     {
                         \centering
                         \fangsong
-                        \nktget { 论文题目（中文） }
+                        \@@_info_item:n { 论文题目（中文） }
                         \par
-                        \nktget { 论文题目（英文） }
+                        \@@_info_item:n { 论文题目（英文） }
                         \par
                     }
                 \par
                 \parbox { \l_@@_temp_dim }
                     {
-                        \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                        \@@_if_professional:TF
                             { 专业学位类别： }
                             { 一级学科： }
-                        \nktget { 一级学科或专业学位类别 }
+                        \@@_info_item:n { 一级学科或专业学位类别 }
                         \par
-                        \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                        \@@_if_professional:TF
                             { 专业领域： }
                             { 二级学科： }
-                        \nktget { 二级学科或专业领域 }
+                        \@@_info_item:n { 二级学科或专业领域 }
                         \par
                         \mbox { }
                         \par
-                        \str_if_in:NnTF \l_@@_temp_str { 专业 }
+                        \@@_if_professional:TF
                             { 学位论文/实践成果编号： }
                             { 论文编号： }
-                        \nktget { 论文编号 }
+                        \@@_info_item:n { 论文编号 }
                         \par
                     }
                 \par
@@ -3268,25 +3271,29 @@
             {
                 \makebox [ 9.5em ]
                     {
-                        \tl_if_empty:eTF { \nktget { 原创性声明/电子签名路径 } }
+                        \tl_if_empty:eTF
+                            { \@@_info_item:n { 原创性声明/电子签名路径 } }
                             { }
                             {
                                 \raisebox { 0pt } [ 0pt ] [ 0pt ]
                                 {
                                     \includegraphics
                                         [
-                                            width = \nktget
+                                            width = \@@_info_item:n
                                                 { 原创性声明/电子签名宽度 }
                                         ]
-                                        { \nktget { 原创性声明/电子签名路径 } }
+                                        {
+                                            \@@_info_item:n
+                                                { 原创性声明/电子签名路径 }
+                                        }
                                 }
                             }
                     }
             }
         \hfill
-        \tl_if_empty:eTF { \nktget { 原创性声明/签字日期 } }
+        \tl_if_empty:eTF { \@@_info_item:n { 原创性声明/签字日期 } }
             { 年 \qquad 月 \qquad 日 }
-            { \nktget { 原创性声明/签字日期 } }
+            { \@@_info_item:n { 原创性声明/签字日期 } }
         \hspace* { \ccwd }
         \par
         \vspace { -0.4\baselineskip }
@@ -3342,8 +3349,8 @@
                 \@@_make_cell:nnnnn { 120.2mm } { } { 1em } { l }
                     {
                         \str_if_eq:eeF
-                            { \nktget { 非公开论文/申请密级 } } { 公开 }
-                            { \nktget { 论文题目（中文） } }
+                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
+                            { \@@_info_item:n { 论文题目（中文） } }
                     } \\
                 \hline
                 \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
@@ -3351,19 +3358,28 @@
                 \vrule
                 \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
                     {
-                        \@@_checkbox:en
-                            { \nktget { 非公开论文/申请密级 } }
-                            { 限制 }
+                        \@@_checkbox:n
+                            {
+                                \str_if_eq_p:ee
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 限制 }
+                            }
                             ~限制（$\leq 2$年）
                         \quad
-                        \@@_checkbox:en
-                            { \nktget { 非公开论文/申请密级 } }
-                            { 秘密 }
+                        \@@_checkbox:n
+                            {
+                                \str_if_eq_p:ee
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 秘密 }
+                            }
                             ~秘密（$\leq 10$年）
                         \quad
-                        \@@_checkbox:en
-                            { \nktget { 非公开论文/申请密级 } }
-                            { 机密 }
+                        \@@_checkbox:n
+                            {
+                                \str_if_eq_p:ee
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 机密 }
+                            }
                             ~机密（$\leq 20$年）
                     } \\
                 \hline
@@ -3373,14 +3389,14 @@
                 \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
                     {
                         \str_if_eq:eeTF
-                            { \nktget { 非公开论文/申请密级 } } { 公开 }
+                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
                             {
                                 20 \qquad 年 \qquad 月 \qquad 日
                                 至 20 \qquad 年 \qquad 月 \qquad 日
                             }
                             {
-                                \nktget { 非公开论文/保密期限/起始日期 } 至
-                                \nktget { 非公开论文/保密期限/结束日期 }
+                                \@@_info_item:n { 非公开论文/保密期限/起始日期 } 至
+                                \@@_info_item:n { 非公开论文/保密期限/结束日期 }
                             }
                     } \\
                 \hline
@@ -3390,8 +3406,8 @@
                 \@@_make_cell:nnnnn { 44mm } { 9.5mm } { 0mm } { c }
                     {
                         \str_if_eq:eeF
-                            { \nktget { 非公开论文/申请密级 } } { 公开 }
-                            { \nktget { 非公开论文/审批表编号 } }
+                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
+                            { \@@_info_item:n { 非公开论文/审批表编号 } }
                     }
                 \vrule
                 \@@_make_cell:nnnnn { 25.1mm } { 9.5mm } { 0mm } { c }
@@ -3400,9 +3416,9 @@
                 \@@_make_cell:nnnnn { 50.9mm } { 9.5mm } { 0mm } { c }
                     {
                         \str_if_eq:eeTF
-                            { \nktget { 非公开论文/申请密级 } } { 公开 }
+                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
                             { 20 \qquad 年 \qquad 月 \qquad 日 }
-                            { \nktget { 非公开论文/批准日期 } }
+                            { \@@_info_item:n { 非公开论文/批准日期 } }
                     } \\
                 \hline
             \end { tabular }
@@ -3501,14 +3517,17 @@
             \hfill 学位论文作者暨授权人（亲笔）签字：
             \makebox [ 35.2mm ]
                 {
-                    \tl_if_empty:eTF { \nktget { 授权书/电子签名路径 } }
+                    \tl_if_empty:eTF { \@@_info_item:n { 授权书/电子签名路径 } }
                         { }
                         {
                             \raisebox { 0pt } [ 0pt ] [ 0pt ]
                             {
                                 \includegraphics
-                                    [ width = \nktget { 授权书/电子签名宽度 } ]
-                                    { \nktget { 授权书/电子签名路径 } }
+                                    [
+                                        width = \@@_info_item:n
+                                            { 授权书/电子签名宽度 }
+                                    ]
+                                    { \@@_info_item:n { 授权书/电子签名路径 } }
                             }
                         }
                 }
@@ -3529,24 +3548,29 @@
             导师（亲笔）签字：
             \makebox [ 35.2mm ]
                 {
-                    \tl_if_empty:eTF { \nktget { 授权书/导师电子签名路径 } }
+                    \tl_if_empty:eTF
+                        { \@@_info_item:n { 授权书/导师电子签名路径 } }
                         { }
                         {
                             \raisebox { -5mm } [ 0pt ] [ 0pt ]
                             {
                                 \includegraphics
-                                    [ width = \nktget {
-                                        授权书/导师电子签名宽度
-                                    } ]
-                                    { \nktget { 授权书/导师电子签名路径 } }
+                                    [
+                                        width = \@@_info_item:n
+                                            { 授权书/导师电子签名宽度 }
+                                    ]
+                                    {
+                                        \@@_info_item:n
+                                            { 授权书/导师电子签名路径 }
+                                    }
                             }
                         }
                 }
             \par
             \hfill
-            \tl_if_empty:eTF { \nktget { 授权书/签字日期 } }
+            \tl_if_empty:eTF { \@@_info_item:n { 授权书/签字日期 } }
                 { 20 \qquad 年 \qquad 月 \qquad 日 }
-                { \nktget { 授权书/签字日期 } }
+                { \@@_info_item:n { 授权书/签字日期 } }
             \par
         }
         \par
@@ -3583,28 +3607,28 @@
                     { \textbf { 论文题目 } }
                 \vrule
                 \@@_make_cell:nnnnn { 144.7mm } {       } { 1.9mm } { l }
-                    { \nktget { 论文题目（中文） } } \\
+                    { \@@_info_item:n { 论文题目（中文） } } \\
                 \hline
                 \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 姓名 } }
                 \vrule
                 \@@_make_cell:nnnnn { 30.9mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 学生姓名 } }
+                    { \@@_info_item:n { 学生姓名 } }
                 \vrule
                 \@@_make_cell:nnnnn { 19.6mm  } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 学号 } }
                 \vrule
                 \@@_make_cell:nnnnn { 25.5mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 学号 } }
+                    { \@@_info_item:n { 学号 } }
                 \vrule
                 \@@_make_cell:nnnnn { 20.5mm  } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 答辩日期 } }
                 \vrule
                 \@@_make_cell:nnnnn { 47.8mm  } { 6.4mm } { 1.9mm } { s }
                     {
-                        \tl_if_empty:eTF { \nktget { 答辩日期 } }
+                        \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
                             { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } }
-                            { \nktget { 答辩日期 } }
+                            { \@@_info_item:n { 答辩日期 } }
                     } \\
                 \hline
                 \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
@@ -3615,25 +3639,39 @@
                         \parbox [ c ] { 0.85\linewidth }
                             {
                                 \centering
-                                \textbf { 学术学位博士 } ~ \@@_checkbox:en
-                                    { \nktget { 作者信息/论文类别 } }
-                                    { 学术学位博士 }
+                                \textbf { 学术学位博士 } ~ \@@_checkbox:n
+                                    {
+                                        \@@_if_doctor_p:
+                                        && ! \@@_if_professional_p:
+                                        && ! \@@_if_equivalent_p:
+                                    }
                                 \hspace { 2.5em }
-                                \textbf { 专业学位博士 } ~ \@@_checkbox:en
-                                    { \nktget { 作者信息/论文类别 } }
-                                    { 专业学位博士 }
+                                \textbf { 专业学位博士 } ~ \@@_checkbox:n
+                                    {
+                                        \@@_if_doctor_p:
+                                        && \@@_if_professional_p:
+                                        && ! \@@_if_equivalent_p:
+                                    }
                                 \hspace { 2.5em }
-                                \textbf { 学术学位硕士 } ~ \@@_checkbox:en
-                                    { \nktget { 作者信息/论文类别 } }
-                                    { 学术学位硕士 }
+                                \textbf { 学术学位硕士 } ~ \@@_checkbox:n
+                                    {
+                                        ! \@@_if_doctor_p:
+                                        && ! \@@_if_professional_p:
+                                        && ! \@@_if_equivalent_p:
+                                    }
                                 \\
-                                \textbf { 专业学位硕士 } ~ \@@_checkbox:en
-                                    { \nktget { 作者信息/论文类别 } }
-                                    { 专业学位硕士 }
+                                \textbf { 专业学位硕士 } ~ \@@_checkbox:n
+                                    {
+                                        ! \@@_if_doctor_p:
+                                        && \@@_if_professional_p:
+                                        && ! \@@_if_equivalent_p:
+                                    }
                                 \hspace { 2.5em }
-                                \textbf { 同等学力硕士 } ~ \@@_checkbox:en
-                                    { \nktget { 作者信息/论文类别 } }
-                                    { 同等学力硕士 }
+                                \textbf { 同等学力硕士 } ~ \@@_checkbox:n
+                                    {
+                                        ! \@@_if_doctor_p:
+                                        && \@@_if_equivalent_p:
+                                    }
                             }
                         \parbox [ c ] { 0.15\linewidth }
                             {
@@ -3647,44 +3685,44 @@
                     { \textbf { 学院（单位） } }
                 \vrule
                 \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 培养单位 } }
+                    { \@@_info_item:n { 培养单位 } }
                 \vrule
                 \@@_make_cell:nnnnn { 48.3mm  } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 学科/专业（专业学位）名称 } }
                 \vrule
                 \@@_make_cell:nnnnn { 47.4mm  } { 6.4mm } { 1.9mm } { l }
                     {
-                        \tl_if_empty:eTF { \nktget { 二级学科或专业领域 } }
-                            { \nktget { 一级学科或专业学位类别 } }
-                            { \nktget { 二级学科或专业领域     } }
+                        \tl_if_empty:eTF { \@@_info_item:n { 二级学科或专业领域 } }
+                            { \@@_info_item:n { 一级学科或专业学位类别 } }
+                            { \@@_info_item:n { 二级学科或专业领域     } }
                     } \\
                 \hline
                 \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 联系电话 } }
                 \vrule
                 \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 联系电话 } }
+                    { \@@_info_item:n { 联系电话 } }
                 \vrule
                 \@@_make_cell:nnnnn { 20.8mm  } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 电子邮箱 } }
                 \vrule
                 \@@_make_cell:nnnnn { 74.9mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 电子邮箱 } } \\
+                    { \@@_info_item:n { 电子邮箱 } } \\
                 \hline
                 \@@_make_cell:nnnnn { 167.8mm } { 6.4mm } { 1.9mm } { l }
-                    { \textbf { 通讯地址（邮编）： } \nktget { 通讯地址 } } \\
+                    { \textbf { 通讯地址（邮编）： } \@@_info_item:n { 通讯地址 } } \\
                 \hline
                 \@@_make_cell:nnnnn { 32mm    } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 非公开论文编号 } }
                 \vrule
                 \@@_make_cell:nnnnn { 39.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \nktget { 非公开论文/审批表编号 } }
+                    { \@@_info_item:n { 非公开论文/审批表编号 } }
                 \vrule
                 \@@_make_cell:nnnnn { 12mm    } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 备注 } }
                 \vrule
                 \@@_make_cell:nnnnn { 83.7mm  } {       } { 1.9mm } { l }
-                    { \nktget { 作者信息/备注 } } \\
+                    { \@@_info_item:n { 作者信息/备注 } } \\
                 \hline
             \end { tabular }
             \par

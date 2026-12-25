@@ -1,5 +1,6 @@
 % Regression test: 授权书与作者信息表 (\authorizationpage).
-% Page 1: 学术学位硕士 with author info filled; Page 2: 专业学位博士 variant.
+% Page 1: 学术学位硕士 with author info filled; Page 2: 专业学位博士 variant;
+% Page 3: 硕士 + 专业 + 是否同等学力=是 (checks 同等学力硕士).
 \documentclass{nkthesis}
 \begin{document}
 
@@ -14,7 +15,9 @@
     联系电话 = 00000000000,
     电子邮箱 = user@example.com,
     通讯地址 = 天津市南开区卫津路94号，300071,
-    作者信息/论文类别 = 学术学位硕士,
+    学位层次 = 硕士,
+    学位类型 = 学术,
+    是否同等学力 = 否,
     非公开论文/审批表编号 = NKSH-2026-001,
     作者信息/备注 = 无,
     授权书/签字日期 = 2026年5月25日,
@@ -22,8 +25,16 @@
 \authorizationpage
 
 \nktset{
-    作者信息/论文类别 = 专业学位博士,
+    学位层次 = 博士,
+    学位类型 = 专业,
     授权书/签字日期 = {},
+}
+\authorizationpage
+
+\nktset{
+    学位层次 = 硕士,
+    学位类型 = 专业,
+    是否同等学力 = 是,
 }
 \authorizationpage
 

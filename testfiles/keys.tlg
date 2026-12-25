@@ -6,9 +6,24 @@ thesis-number: NK-2026-001
 student-id: 1234567890
 title-fontsize: 3
 signature-width: 9em
+degree-default: level=master(master), type=academic(academic), equivalent=no(no)
+degree-master-prof-equiv: level=master(master), type=professional(professional), equivalent=yes(yes)
+degree-doctor-acad: level=doctor(doctor), type=academic(academic), equivalent=no(no)
+! LaTeX Error: Key 'nkthesis/info/是否同等学力' accepts only a fixed set of choices.
+For immediate help type H <return>.
+ ...                                              
+l. ...\nktset{ 是否同等学力 = true }
+The key 'nkthesis/info/是否同等学力' only accepts predefined values, and 'true' is not one of these.
+! Package nkthesis Error: '学位层次 = 博士' and '是否同等学力 = 是' cannot be combined. Equivalent academic ability only applies to master's theses.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! Package nkthesis Error: The key 'info/no-such-key' is not...
+                 ! Package nkthesis Error: The key 'no-such-key' is not defi...
 l. ...\TYPE{missing-key: \nktget{no-such-key}}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are

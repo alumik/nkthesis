@@ -18,6 +18,28 @@
 \TYPE{student-id: \nktget{学号}}
 \TYPE{title-fontsize: \nktget{题名页/论文题目字号}}
 \TYPE{signature-width: \nktget{原创性声明/电子签名宽度}}
+\ExplSyntaxOn
+\cs_new_protected:Nn \test_show_degree:n
+    {
+        \TYPE
+            {
+                #1: ~
+                level=\str_if_eq:eeTF { \nktget{学位层次} } { 博士 } { doctor } { master }
+                ~ ( \__nkthesis_if_doctor:TF { doctor } { master } ), ~
+                type=\str_if_eq:eeTF { \nktget{学位类型} } { 专业 } { professional } { academic }
+                ~ ( \__nkthesis_if_professional:TF { professional } { academic } ), ~
+                equivalent=\str_if_eq:eeTF { \nktget{是否同等学力} } { 是 } { yes } { no }
+                ~ ( \__nkthesis_if_equivalent:TF { yes } { no } )
+            }
+    }
+\test_show_degree:n { degree-default }
+\nktset{ 学位层次 = 硕士, 学位类型 = 专业, 是否同等学力 = 是 }
+\test_show_degree:n { degree-master-prof-equiv }
+\nktset{ 学位层次 = 博士, 学位类型 = 学术, 是否同等学力 = 否 }
+\test_show_degree:n { degree-doctor-acad }
+\nktset{ 是否同等学力 = true }
+\nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
+\ExplSyntaxOff
 \TYPE{missing-key: \nktget{no-such-key}}
 \END
 \end{document}
