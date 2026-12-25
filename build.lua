@@ -21,11 +21,27 @@ installfiles = { "*.cls" }
 makeindexfiles = { "nkthesis.ist" }
 typesetfiles = { "nkthesis.dtx" }
 
+-- Copy an optional, untracked local fonts/ directory (used on non-Windows
+-- machines without system-installed Windows fonts) into a working directory.
+local function copy_local_fonts(dest)
+  local fontdir = maindir .. "/fonts"
+  if not direxists(fontdir) then
+    return 0
+  end
+  local target = dest .. "/fonts"
+  mkdir(target)
+  return cp("*", fontdir, target)
+end
+
 -- l3build copies entries in typesetdemofiles directly to build/doc/, which
 -- loses the demo/ working directory needed by the \input commands.  Typeset
 -- the preserved tree explicitly, then publish the resulting PDF to doc/demo/.
 function typeset_demo_tasks()
-  local errorlevel = typeset("demo.tex", typesetdir .. "/demo")
+  local errorlevel = copy_local_fonts(typesetdir .. "/demo")
+  if errorlevel ~= 0 then
+    return errorlevel
+  end
+  errorlevel = typeset("demo.tex", typesetdir .. "/demo")
   if errorlevel ~= 0 then
     return errorlevel
   end
@@ -36,19 +52,19 @@ end
 docfiles = { "demo" }
 demofiles = { "demo" }
 
--- The manual's CJK fallback font (Japanese kanji) loads the bundled
--- fonts/simsun.ttc via Path = fonts/, so make it available in the doc
--- typesetting directory before the manual is compiled.
 function docinit_hook()
-  mkdir(typesetdir .. "/fonts")
-  return cp("simsun.ttc", maindir .. "/fonts", typesetdir .. "/fonts")
+  return copy_local_fonts(typesetdir)
+end
+
+function checkinit_hook()
+  return copy_local_fonts(testdir)
 end
 
 -- gind.ist supplies docstrip's conventional index layout; nkthesis.ist adds
 -- the Chinese collation and heading settings required by this documentation.
 makeindexopts = "-s gind.ist"
 indexstyle = "nkthesis.ist"
-typesetopts = "-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode -synctex=1"
+typesetopts = "-file-line-error -halt-on-error -interaction=nonstopmode -synctex=1"
 
 -- Produce nkthesis.tds.zip alongside the CTAN archive.
 packtdszip = true

@@ -19,7 +19,7 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/12/24}
+%<class>    {2026/12/25}
 %<class>    {v2026b.2.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
@@ -159,7 +159,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/24\qquad v2026b.2.0}
+% \date{2026/12/25\qquad v2026b.2.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -306,7 +306,7 @@
 %     否则，前置部分不会出现在目录中。
 % \end{function}
 %
-% \begin{function}{anonymous}
+% \begin{function}[added=2026/12/22]{anonymous}
 %     \begin{syntax}
 %         anonymous[ = <true|(false)> ]
 %     \end{syntax}
@@ -1499,7 +1499,7 @@
     {
 %    \end{macrocode}
 %
-% \begin{macro}{options/headingmode}
+% \begin{macro}{headingmode}
 %
 % \changes{v2.3}{2025/12/27}{只允许设置选项为 1 或 2。}
 %
@@ -1513,7 +1513,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{options/uppercasehead}
+% \begin{macro}{uppercasehead}
 %
 % \changes{v2.3}{2025/12/26}{允许显式设置选项为 \texttt{true} 或 \texttt{false}。}
 %
@@ -1525,7 +1525,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{options/openright}
+% \begin{macro}{openright}
 %
 % \changes{v2.2}{2025/05/23}{支持章节仅从奇数页开始。}
 % \changes{v2.3}{2025/12/26}{允许显式设置选项为 \texttt{true} 或 \texttt{false}。}
@@ -1542,7 +1542,7 @@
 % \changes{v2026.5}{2026/06/01}{将 \texttt{gbpub} 选项的默认值设置为 \texttt{false}}
 % \changes{v2026.6}{2026/06/04}{删除 \texttt{gbpub} 选项。}
 %
-% \begin{macro}{options/frontmatterintoc}
+% \begin{macro}{frontmatterintoc}
 %
 % \changes{v2026.4}{2026/03/30}{增加 \texttt{frontmatterintoc} 选项以控制是否要在目录中显示前置部分的条目。}
 %
@@ -1554,7 +1554,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{options/anonymous}
+% \begin{macro}{anonymous}
 %
 % \changes{v2026b.1}{2026/12/22}{增加 \texttt{anonymous} 选项以控制是否要启用匿名评阅模式。}
 %
@@ -1566,7 +1566,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{options/lang, options/language}
+% \begin{macro}{lang, language}
 %
 % 论文语言，默认 |zh|，大小写不敏感。
 %
