@@ -77,7 +77,7 @@
 %     \arraybackslash, \arraystretch, \baselineskip, \begin, \bfseries,
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
 %     \bool_if:nT, \bool_if:nTF,
-%     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str, \c_max_dim,
+%     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str,
 %     \c_true_bool,
 %     \captionsetup,
 %     \ccwd, \centering,
@@ -118,7 +118,7 @@
 %     \newlist, \newtagform,
 %     \newunicodechar, \nobreak, \noindent, \nouppercase, \null,
 %     \numberline, \pagenumbering,
-%     \pagestyle, \paperwidth, \par, \parbox, \parindent, \parskip,
+%     \pagestyle, \par, \parbox, \parindent, \parskip,
 %     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
@@ -133,7 +133,7 @@
 %     \str_if_eq:nnTF, \str_if_eq_p:ee, \str_casefold:n, \str_new:N,
 %     \str_gset:Nn, \subcaptionsetup,
 %     \sys_if_engine_xetex:F,
-%     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hfuzz:D, \tex_hsize:D,
+%     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hsize:D,
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
 %     \thefigure, \thepage, \thesubfigure, \thesubtable, \thetable,
 %     \thispagestyle,
@@ -1607,15 +1607,15 @@
 % 页面与版心尺寸常量。
 %
 %    \begin{macrocode}
-\dim_const:Nn \c_@@_paper_width_dim  { 210mm }
-\dim_const:Nn \c_@@_paper_height_dim { 297mm }
-\dim_const:Nn \c_@@_margin_left_dim  { 32mm }
-\dim_const:Nn \c_@@_margin_right_dim { 32mm }
-\dim_const:Nn \c_@@_margin_top_dim   { 30mm }
-\dim_const:Nn \c_@@_text_height_dim  { 221mm }
-\dim_const:Nn \c_@@_head_height_dim  { 14.8bp }
+\dim_const:Nn \c_@@_paper_width_dim  { 210mm                       }
+\dim_const:Nn \c_@@_paper_height_dim { 297mm                       }
+\dim_const:Nn \c_@@_margin_left_dim  { 32mm                        }
+\dim_const:Nn \c_@@_margin_right_dim { 32mm                        }
+\dim_const:Nn \c_@@_margin_top_dim   { 30mm                        }
+\dim_const:Nn \c_@@_text_height_dim  { 221mm                       }
+\dim_const:Nn \c_@@_head_height_dim  { 14.8bp                      }
 \dim_const:Nn \c_@@_head_sep_dim     { 8mm - \c_@@_head_height_dim }
-\dim_const:Nn \c_@@_foot_skip_dim    { 8mm }
+\dim_const:Nn \c_@@_foot_skip_dim    { 8mm                         }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -2100,22 +2100,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_suppress_overfull:}
-%
 % \changes{v2026.7}{2026/08/13}{将抑制溢出警告的重复代码抽取为独立命令。}
-%
-% 抑制当前分组内的行溢出警告。
-% 部分表格的宽度会超过版心，但这是还原模版所必需的，因此屏蔽相应警告。
-%
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_suppress_overfull:
-    {
-        \dim_set:Nn \tex_hfuzz:D    { \c_max_dim }
-        \int_set:Nn \tex_hbadness:D { 99999      }
-    }
-%    \end{macrocode}
-% \end{macro}
-%
 % \changes{v2026.7}{2026/09/09}{将各特殊章节重复的设置格式操作抽取为统一命令。}
 %
 % \begin{macro}{\@@_chapter_format:n}
@@ -2183,10 +2168,13 @@
 % \changes{v2026.2}{2026/03/14}{抛弃传统字符串处理宏包，使用 \pkg{l3regex} 重构简单引用命令。}
 % \changes{v2.4}{2025/12/28}{修复使用 \cs[no-index]{simpleref} 引用子图和公式时显示为空的问题。}
 % \changes{v2026.3}{2026/03/15}{移除原有的 \cs[no-index]{simpleref} 等命令。}
+% \changes{v2026b.2}{2026/12/25}{移除全局抑制溢出警告命令，改为仅在局部屏蔽警告。}
 %
 % \begin{macro}{\@@_apply_align:nn}
 %
 % 表辅助函数：根据指定的对齐方式应用相应的水平对齐命令。
+% 分散对齐会大幅拉伸字间弹性间距，因此在局部分组内提高
+% \cs[no-index]{tex_hbadness:D}，避免产生欠满警告。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_apply_align:nn
@@ -2196,7 +2184,13 @@
                 { c } { \centering #2 }
                 { l } { \raggedright #2 }
                 { r } { \raggedleft #2 }
-                { s } { \makebox [ \linewidth ] [ s ] {#2} }
+                { s }
+                    {
+                        \group_begin:
+                        \int_set:Nn \tex_hbadness:D { 10000 }
+                        \makebox [ \linewidth ] [ s ] {#2}
+                        \group_end:
+                    }
             }
             {#2}
     }
@@ -3191,14 +3185,12 @@
             \par
             \vspace { 5.5mm }
             {
-                \@@_suppress_overfull:
                 \mslinespread { 1 }
                 \heiti
                 \fontsize { 28 } { 33.6 }
                 \ziju { 0.01 }
                 \bfseries
-                \hspace* { -\dim_eval:n { ( \paperwidth - \linewidth ) / 2 } }
-                \makebox [ \paperwidth ] [ c ]
+                \makebox [ \linewidth ] [ c ]
                     {
                         南开大学
                         \@@_info_item:n { 学位层次 }
@@ -3381,93 +3373,113 @@
         \par
         \vspace { 1.9mm }
         {
-            \@@_suppress_overfull:
             \mslinespread { 1 }
             \zihao { -4 }
-            \hspace { -12mm }
             \dim_zero:N \tabcolsep
-            \begin { tabular } { | l | }
-                \hline
-                \@@_make_cell:nnnnn { 32.2mm } { 17.7mm } { 0mm } { c }
-                    { \heiti 论文题目 }
-                \vrule
-                \@@_make_cell:nnnnn { 120.2mm } { } { 1em } { l }
-                    {
-                        \str_if_eq:eeF
-                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
-                            { \@@_info_item:n { 论文题目（中文） } }
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
-                    { \heiti 申请密级 }
-                \vrule
-                \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
-                    {
-                        \@@_checkbox:n
+            \noindent
+            \makebox [ \linewidth ] [ c ]
+                {
+                    \begin { tabular } { | l | }
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 17.7mm } { 0mm } { c }
+                            { \heiti 论文题目 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 120.2mm } { } { 1em } { l }
                             {
-                                \str_if_eq_p:ee
+                                \str_if_eq:eeF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
-                                    { 限制 }
-                            }
-                            ~限制（$\leq 2$年）
-                        \quad
-                        \@@_checkbox:n
+                                    { 公开 }
+                                    { \@@_info_item:n { 论文题目（中文） } }
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 申请密级 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
                             {
-                                \str_if_eq_p:ee
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 限制 }
+                                    }
+                                    ~限制（$\leq 2$年）
+                                \quad
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 秘密 }
+                                    }
+                                    ~秘密（$\leq 10$年）
+                                \quad
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 机密 }
+                                    }
+                                    ~机密（$\leq 20$年）
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 保密期限 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
+                            {
+                                \str_if_eq:eeTF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
-                                    { 秘密 }
-                            }
-                            ~秘密（$\leq 10$年）
-                        \quad
-                        \@@_checkbox:n
+                                    { 公开 }
+                                    {
+                                        20 \qquad 年 \qquad 月 \qquad 日
+                                        至 20 \qquad 年 \qquad 月 \qquad 日
+                                    }
+                                    {
+                                        \@@_info_item:n
+                                            { 非公开论文/保密期限/起始日期 }
+                                        至
+                                        \@@_info_item:n
+                                            { 非公开论文/保密期限/结束日期 }
+                                    }
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 审批表编号 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 44mm } { 9.5mm } { 0mm } { c }
                             {
-                                \str_if_eq_p:ee
+                                \str_if_eq:eeF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
-                                    { 机密 }
+                                    { 公开 }
+                                    {
+                                        \@@_info_item:n
+                                            { 非公开论文/审批表编号 }
+                                    }
                             }
-                            ~机密（$\leq 20$年）
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
-                    { \heiti 保密期限 }
-                \vrule
-                \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
-                    {
-                        \str_if_eq:eeTF
-                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 25.1mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 批准日期 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 50.9mm } { 9.5mm } { 0mm } { c }
                             {
-                                20 \qquad 年 \qquad 月 \qquad 日
-                                至 20 \qquad 年 \qquad 月 \qquad 日
-                            }
-                            {
-                                \@@_info_item:n { 非公开论文/保密期限/起始日期 }
-                                至
-                                \@@_info_item:n { 非公开论文/保密期限/结束日期 }
-                            }
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
-                    { \heiti 审批表编号 }
-                \vrule
-                \@@_make_cell:nnnnn { 44mm } { 9.5mm } { 0mm } { c }
-                    {
-                        \str_if_eq:eeF
-                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
-                            { \@@_info_item:n { 非公开论文/审批表编号 } }
-                    }
-                \vrule
-                \@@_make_cell:nnnnn { 25.1mm } { 9.5mm } { 0mm } { c }
-                    { \heiti 批准日期 }
-                \vrule
-                \@@_make_cell:nnnnn { 50.9mm } { 9.5mm } { 0mm } { c }
-                    {
-                        \str_if_eq:eeTF
-                            { \@@_info_item:n { 非公开论文/申请密级 } } { 公开 }
-                            { 20 \qquad 年 \qquad 月 \qquad 日 }
-                            { \@@_info_item:n { 非公开论文/批准日期 } }
-                    } \\
-                \hline
-            \end { tabular }
+                                \str_if_eq:eeTF
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 公开 }
+                                    { 20 \qquad 年 \qquad 月 \qquad 日 }
+                                    { \@@_info_item:n { 非公开论文/批准日期 } }
+                            } \\
+                        \hline
+                    \end { tabular }
+                }
             \par
         }
         \par
@@ -3631,151 +3643,143 @@
             南开大学研究生学位论文作者信息
         \end { center }
         \par
-        \group_begin:
-%    \end{macrocode}
-%
-% \changes{v2026.0}{2026/03/04}{抑制《南开大学学位论文使用授权书》中的格式警告。}
-%
-% 由于该页面中表格会超过页面排版宽度，因此抑制相关格式警告。
-%
-%    \begin{macrocode}
-        \@@_suppress_overfull:
-%    \end{macrocode}
-%
-%    \begin{macrocode}
         \vspace { -3.8mm }
         {
             \mslinespread { 1 }
             \songti
             \zihao { 5 }
-            \hspace { -18.5mm }
             \dim_zero:N \tabcolsep
-            \begin { tabular } { | l | }
-                \hline
-                \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 论文题目 } }
-                \vrule
-                \@@_make_cell:nnnnn { 144.7mm } {       } { 1.9mm } { l }
-                    { \@@_info_item:n { 论文题目（中文） } } \\
-                \hline
-                \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 姓名 } }
-                \vrule
-                \@@_make_cell:nnnnn { 30.9mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 学生姓名 } }
-                \vrule
-                \@@_make_cell:nnnnn { 19.6mm  } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 学号 } }
-                \vrule
-                \@@_make_cell:nnnnn { 25.5mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 学号 } }
-                \vrule
-                \@@_make_cell:nnnnn { 20.5mm  } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 答辩日期 } }
-                \vrule
-                \@@_make_cell:nnnnn { 47.8mm  } { 6.4mm } { 1.9mm } { s }
-                    {
-                        \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
-                            { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } }
-                            { \@@_info_item:n { 答辩日期 } }
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
-                    { \textbf { 论文类别 } }
-                \vrule
-                \@@_make_cell:nnnnn { 144.7mm } { 10.8mm } { 1.9mm } { c }
-                    {
-                        \parbox [ c ] { 0.85\linewidth }
-                            {
-                                \centering
-                                \textbf { 学术学位博士 } ~ \@@_checkbox:n
-                                    {
-                                        \@@_if_doctor_p:
-                                        && ! \@@_if_professional_p:
-                                        && ! \@@_if_equivalent_p:
-                                    }
-                                \hspace { 2.5em }
-                                \textbf { 专业学位博士 } ~ \@@_checkbox:n
-                                    {
-                                        \@@_if_doctor_p:
-                                        && \@@_if_professional_p:
-                                        && ! \@@_if_equivalent_p:
-                                    }
-                                \hspace { 2.5em }
-                                \textbf { 学术学位硕士 } ~ \@@_checkbox:n
-                                    {
-                                        ! \@@_if_doctor_p:
-                                        && ! \@@_if_professional_p:
-                                        && ! \@@_if_equivalent_p:
-                                    }
-                                \\
-                                \textbf { 专业学位硕士 } ~ \@@_checkbox:n
-                                    {
-                                        ! \@@_if_doctor_p:
-                                        && \@@_if_professional_p:
-                                        && ! \@@_if_equivalent_p:
-                                    }
-                                \hspace { 2.5em }
-                                \textbf { 同等学力硕士 } ~ \@@_checkbox:n
-                                    {
-                                        ! \@@_if_doctor_p:
-                                        && \@@_if_equivalent_p:
-                                    }
-                            }
-                        \parbox [ c ] { 0.15\linewidth }
-                            {
-                                \raggedleft
-                                \textbf { 划 } \@@_checked_checkbox:
-                                \textbf { 选择 }
-                            }
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 学院（单位） } }
-                \vrule
-                \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 培养单位 } }
-                \vrule
-                \@@_make_cell:nnnnn { 48.3mm  } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 学科/专业（专业学位）名称 } }
-                \vrule
-                \@@_make_cell:nnnnn { 47.4mm  } { 6.4mm } { 1.9mm } { l }
-                    {
-                        \tl_if_empty:eTF
-                            { \@@_info_item:n { 二级学科或专业领域 } }
-                            { \@@_info_item:n { 一级学科或专业学位类别 } }
-                            { \@@_info_item:n { 二级学科或专业领域     } }
-                    } \\
-                \hline
-                \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 联系电话 } }
-                \vrule
-                \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 联系电话 } }
-                \vrule
-                \@@_make_cell:nnnnn { 20.8mm  } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 电子邮箱 } }
-                \vrule
-                \@@_make_cell:nnnnn { 74.9mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 电子邮箱 } } \\
-                \hline
-                \@@_make_cell:nnnnn { 167.8mm } { 6.4mm } { 1.9mm } { l }
-                    { \textbf { 通讯地址（邮编）： }
-                    \@@_info_item:n { 通讯地址 } } \\
-                \hline
-                \@@_make_cell:nnnnn { 32mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 非公开论文编号 } }
-                \vrule
-                \@@_make_cell:nnnnn { 39.8mm  } { 6.4mm } { 1.9mm } { l }
-                    { \@@_info_item:n { 非公开论文/审批表编号 } }
-                \vrule
-                \@@_make_cell:nnnnn { 12mm    } { 6.4mm } { 1.9mm } { s }
-                    { \textbf { 备注 } }
-                \vrule
-                \@@_make_cell:nnnnn { 83.7mm  } {       } { 1.9mm } { l }
-                    { \@@_info_item:n { 作者信息/备注 } } \\
-                \hline
-            \end { tabular }
+            \noindent
+            \makebox [ \linewidth ] [ c ] {
+                \begin { tabular } { | l | }
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 论文题目 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 144.7mm } {       } { 1.9mm } { l }
+                        { \@@_info_item:n { 论文题目（中文） } } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 姓名 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 30.9mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 学生姓名 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 19.6mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 25.5mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 学号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 20.5mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 答辩日期 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 47.8mm  } { 6.4mm } { 1.9mm } { s }
+                        {
+                            \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
+                                { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } }
+                                { \@@_info_item:n { 答辩日期 } }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
+                        { \textbf { 论文类别 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 144.7mm } { 10.8mm } { 1.9mm } { c }
+                        {
+                            \parbox [ c ] { 0.85\linewidth }
+                                {
+                                    \centering
+                                    \textbf { 学术学位博士 } ~ \@@_checkbox:n
+                                        {
+                                            \@@_if_doctor_p:
+                                            && ! \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 专业学位博士 } ~ \@@_checkbox:n
+                                        {
+                                            \@@_if_doctor_p:
+                                            && \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 学术学位硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && ! \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \\
+                                    \textbf { 专业学位硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 同等学力硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && \@@_if_equivalent_p:
+                                        }
+                                }
+                            \parbox [ c ] { 0.15\linewidth }
+                                {
+                                    \raggedleft
+                                    \textbf { 划 } \@@_checked_checkbox:
+                                    \textbf { 选择 }
+                                }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学院（单位） } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 培养单位 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.3mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学科/专业（专业学位）名称 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 47.4mm  } { 6.4mm } { 1.9mm } { l }
+                        {
+                            \tl_if_empty:eTF
+                                { \@@_info_item:n { 二级学科或专业领域 } }
+                                { \@@_info_item:n { 一级学科或专业学位类别 } }
+                                { \@@_info_item:n { 二级学科或专业领域     } }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 联系电话 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 联系电话 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 20.8mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 电子邮箱 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 74.9mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 电子邮箱 } } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 167.8mm } { 6.4mm } { 1.9mm } { l }
+                        {
+                            \textbf { 通讯地址（邮编）： }
+                            \@@_info_item:n { 通讯地址 }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 32mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 非公开论文编号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 39.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 非公开论文/审批表编号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 12mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 备注 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 83.7mm  } {       } { 1.9mm } { l }
+                        { \@@_info_item:n { 作者信息/备注 } } \\
+                    \hline
+                \end { tabular }
+            }
             \par
         }
         \par
@@ -3784,22 +3788,25 @@
             \mslinespread { 1.3 }
             \heiti
             \zihao { -5 }
-            \hspace { -18.5mm }
             \dim_zero:N \tabcolsep
-            \begin { tabular }
+            \noindent
+            \makebox [ \linewidth ] [ c ]
                 {
-                    > { \raggedleft \arraybackslash }
-                    p { 7.1mm }
-                    p { 1.3mm }
-                    p { 160mm }
+                    \begin { tabular }
+                        {
+                            > { \raggedleft \arraybackslash }
+                            p { 4.2mm }
+                            p { 1.3mm }
+                            p { 160mm }
+                        }
+                        注：& & 本授权书适用我校授予的所有博士、硕士的学位论文。
+                        如已批准为非公开学位论文，须向图书馆提供批准通过的《南开
+                        大学研究生申请非公开学位论文审批表》复印件和“非公开学位
+                        论文标注说明”页原件。\\
+                    \end { tabular }
                 }
-                注：& & 本授权书适用我校授予的所有博士、硕士的学位论文。如已批准
-                为非公开学位论文，须向图书馆提供批准通过的《南开大学研究生申请非
-                公开学位论文审批表》复印件和“非公开学位论文标注说明”页原件。\\
-            \end { tabular }
             \par
         }
-        \group_end:
         \group_end:
     }
 \NewDocumentCommand \authorizationpage { }
