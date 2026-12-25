@@ -1900,6 +1900,7 @@
 % 自动添加作者和标题等 PDF 元信息。
 %
 % \changes{v2026.7}{2026/09/14}{自动添加作者和标题等 PDF 元信息。}
+% \changes{v2026b.2}{2026/12/25}{匿名评阅模式下将清空 PDF 作者元信息的动作移至文档开始后，避免被用户意外重新写入。}
 %
 %    \begin{macrocode}
 \msg_new:nnn { nkthesis } { anonymous-forbidden }
@@ -1919,9 +1920,13 @@
 \AddToHook { begindocument } [ nkthesis/metadata ]
     {
         \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
-        \bool_if:NTF \l_@@_anonymous_bool
-            { \hypersetup { pdfauthor = { } } }
+        \bool_if:NF \l_@@_anonymous_bool
             { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
+    }
+\bool_if:NT \l_@@_anonymous_bool
+    {
+        \AddToHook { begindocument/end } [ nkthesis/metadata ]
+            { \hypersetup { pdfauthor = { } } }
     }
 %    \end{macrocode}
 %

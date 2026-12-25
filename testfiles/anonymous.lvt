@@ -6,6 +6,8 @@
     论文题目（中文） = Anonymous Thesis Title,
     学生姓名 = Secret Author,
 }
+\hypersetup{pdfauthor={Preamble Author}}
+\AtBeginDocument{\hypersetup{pdfauthor={Late Author}}}
 \begin{document}
 \setbox0=\hbox{\heiti\bfseries\zihao{3}x\fangsong\zihao{-4}x\songti\zihao{5}x}
 \START
