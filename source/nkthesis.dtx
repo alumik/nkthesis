@@ -78,6 +78,7 @@
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
 %     \bool_if:nT, \bool_if:nTF,
 %     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str, \c_max_dim,
+%     \c_true_bool,
 %     \captionsetup,
 %     \ccwd, \centering,
 %     \cftbeforechapskip, \cftbeforefigskip, \cftbeforesecskip,
@@ -1331,7 +1332,7 @@
 %
 % \changes{v2026.7}{2026/08/13}{修复在分组内使用 \cs{nktset} 时设置会在组结束后丢失的问题。}
 %
-% 论文信息的写入与读取命令。 
+% 论文信息的写入与读取命令。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_info_gset:nn
@@ -1379,7 +1380,7 @@
 %
 % \subsubsection{排版参数}
 %
-% \changes{v2026b.2}{2026/12/24}{
+% \changes{v2026b.2}{2026/12/25}{
 %     将内部固定的排版参数和布局参数改为 \LaTeXiii{} 类型化常量，
 %     不再经过 \pkg{l3keys} 和属性列表存取。
 % }
@@ -2129,10 +2130,10 @@
 %
 % \begin{macro}{\@@_special_chapter:nnn}
 %
+% \changes{v2026b.2}{2026/12/25}{将判断是否要加入目录的参数由字符串改为布尔表达式。}
+%
 % 排版一个特殊章节的标题。
-% 参数依次为：格式指令、标题名称、目录处理方式。
-% 第三个参数取 |always| 时总是写入目录，
-% 取 |option| 时仅在 |frontmatterintoc| 为真时写入。
+% 参数依次为：格式指令、标题名称、是否写入目录的布尔表达式。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_special_chapter:nnn
@@ -2140,12 +2141,7 @@
         \@@_chapter_format:n {#1}
         \chapter* {#2}
         \markboth { \MakeUppercase {#2} } { \MakeUppercase {#2} }
-        \str_if_eq:nnTF {#3} { always }
-            { \addcontentsline { toc } { chapter } {#2} }
-            {
-                \bool_if:NT \l_@@_frontmatterintoc_bool
-                    { \addcontentsline { toc } { chapter } {#2} }
-            }
+        \bool_if:nT {#3} { \addcontentsline { toc } { chapter } {#2} }
     }
 %    \end{macrocode}
 % \end{macro}
@@ -2819,13 +2815,13 @@
                 \@@_special_chapter:nnn
                     { \arial \zihao { -2 } \bfseries }
                     { \enabstractname }
-                    { option }
+                    { \l_@@_frontmatterintoc_bool }
             }
             {
                 \@@_special_chapter:nnn
                     { \heiti \zihao { -2 } \bfseries }
                     { \abstractname }
-                    { option }
+                    { \l_@@_frontmatterintoc_bool }
             }
         \ignorespaces
     }
@@ -2856,7 +2852,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \prefacename }
-            { option }
+            { \l_@@_frontmatterintoc_bool }
         \ignorespaces
     }
     { }
@@ -2878,7 +2874,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \symabbrname }
-            { option }
+            { \l_@@_frontmatterintoc_bool }
         \mslinespreadbp { 16 } { 10.5 }
         \songti
         \zihao { 5 }
@@ -2903,7 +2899,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \acknowledgmentsname }
-            { always }
+            { \c_true_bool }
         \mslinespreadbp { 16 } { 12 }
         \fangsong
         \zihao { -4 }
@@ -2940,7 +2936,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             {#1}
-            { always }
+            { \c_true_bool }
         \mslinespreadbp { 16 } { 10.5 }
         \songti
         \zihao { 5 }
