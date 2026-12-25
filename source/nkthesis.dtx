@@ -1379,7 +1379,10 @@
 %
 % \subsubsection{排版参数}
 %
-% \changes{v2026b.2}{2026/12/24}{将内部固定的排版参数和布局参数改为 \LaTeXiii{} 类型化常量，不再经过 \pkg{l3keys} 和属性列表存取。}
+% \changes{v2026b.2}{2026/12/24}{
+%     将内部固定的排版参数和布局参数改为 \LaTeXiii{} 类型化常量，
+%     不再经过 \pkg{l3keys} 和属性列表存取。
+% }
 %
 % \begin{variable}{\c_@@_fake_bold_fp}
 %
@@ -2154,7 +2157,10 @@
 % \begin{macro}{\@@_item:nnn}
 %
 % \changes{v2.1}{2025/05/09}{如果题名页键值对中某个条目为空，则显示空的下划线。}
-% \changes{v2026b.0}{2026/11/04}{第三个参数改为标签与下划线的总宽度，下划线宽度按标签实际宽度自动补足，使各条目左右两端分别对齐。}
+% \changes{v2026b.0}{2026/11/04}{
+%     第三个参数改为标签与下划线的总宽度，
+%     下划线宽度按标签实际宽度自动补足，使各条目左右两端分别对齐。
+% }
 %
 % 带下划线的题名页键值对样式。
 % 第三个参数为标签、间距与下划线三者的总宽度，
@@ -2258,7 +2264,10 @@
 % \subsection{文档结构}
 %
 % \changes{v2.4}{2026/01/06}{使用大写字母作为封面页和声明页的页码编号，避免正文中产生重复页码对象。}
-% \changes{v2026.7}{2026/08/13}{通过 \pkg{hyperref} 的 \texttt{hypertexnames=false} 消除重复页码对象，封面页码不再需要使用 \texttt{Alph} 编号。}
+% \changes{v2026.7}{2026/08/13}{
+%     通过 \pkg{hyperref} 的 \texttt{hypertexnames=false} 消除重复页码对象，
+%     封面页码不再需要使用 \texttt{Alph} 编号。
+% }
 % \changes{v2026.7}{2026/09/17}{封面页码的设置时机从文档开始迁移至类加载结束。}
 % \changes{v2026b.1}{2026/12/22}{恢复此前遗漏的 \cls{book} 和 \cls{ctexbook} 使用的 \cs[no-index]{if@mainmatter} 状态。}
 %
@@ -2344,10 +2353,16 @@
 %
 % \subsection{交叉引用}
 %
-% \changes{v2026.3}{2026/03/15}{使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。移除原有的 \cs[no-index]{simpleref} 等命令。}
+% \changes{v2026.3}{2026/03/15}{
+%     使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。
+%     移除原有的 \cs[no-index]{simpleref} 等命令。
+% }
 % \changes{v2026.7}{2026/09/09}{用循环生成 \pkg{cleveref} 的格式设置。}
 % \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随 \texttt{lang} 选项切换。}
-% \changes{v2026b.2}{2026/12/24}{移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。}
+% \changes{v2026b.2}{2026/12/24}{
+%     移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，
+%     修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。
+% }
 %
 % \pkg{cleveref} 会在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
 % 根据已注册的名称与标签格式生成默认引用格式，并在未设置独立名称时让子类型继承父类型格式。
@@ -2388,7 +2403,10 @@
 %
 % \subsection{目录}
 %
-% \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{skip_set:Nn} 设置目录中的 skip 型长度，修正命令类型不匹配。间距保持刚性，输出不变。}
+% \changes{v2026.7}{2026/08/13}{
+%     使用 \cs[no-index]{skip_set:Nn} 设置目录中的 skip 型长度，修正命令类型不匹配。
+%     间距保持刚性，输出不变。
+% }
 %
 % 目录页使用 fancy 页眉页脚。
 %
@@ -2442,7 +2460,10 @@
 %    \end{macrocode}
 %
 % \changes{v2026b.1}{2026/12/22}{自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。}
-% \changes{v2026b.2}{2026/12/24}{统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题，并使长标题续行与首行标题悬挂对齐。}
+% \changes{v2026b.2}{2026/12/24}{
+%     统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题，
+%     并使长标题续行与首行标题悬挂对齐。
+% }
 %
 % 统一设置各级目录与图表清单编号后的默认间隔，
 % 并自适应扩展右侧页码盒子宽度，避免较宽页码与点线重叠。
@@ -2456,7 +2477,11 @@
             {
                 { \use:c { cft #1 leader } } \nobreak
                 \makebox
-                    [ \dim_max:nn { \use:c { @pnumwidth } } { \width + 0.35em } ]
+                    [
+                        \dim_max:nn
+                            { \use:c { @pnumwidth } }
+                            { \width + 0.35em       }
+                    ]
                     [ \cftpnumalign ]
                     { \use:c { cft #1 pagefont } ##1 }
                 \use:c { cft #1 afterpnum }
@@ -2644,7 +2669,10 @@
 %
 % \subsection{图表}
 %
-% \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{skip_set:Nn} 设置浮动体间距，修正命令类型不匹配。间距保持刚性以严格还原模版，输出不变。}
+% \changes{v2026.7}{2026/08/13}{
+%     使用 \cs[no-index]{skip_set:Nn} 设置浮动体间距，修正命令类型不匹配。
+%     间距保持刚性以严格还原模版，输出不变。
+% }
 %
 % 图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。
 % 此处仅配置与语言无关的共享字体、分隔符与间距。
@@ -2948,7 +2976,10 @@
 % \begin{macro}{\maintitlepage}
 %
 % \changes{v2026.7}{2026/08/13}{将 \cs[no-index]{titlepage} 改名为 \cs{maintitlepage}，避免破坏 \env{titlepage} 环境。}
-% \changes{v2026b.0}{2026/11/04}{题名页论文类别统一显示为“博士/硕士学位论文”，并在下方另起一行标注“（学术学位）”或“（专业学位）”。}
+% \changes{v2026b.0}{2026/11/04}{
+%     题名页论文类别统一显示为“博士/硕士学位论文”，
+%     并在下方另起一行标注“（学术学位）”或“（专业学位）”。
+% }
 % \changes{v2026b.0}{2026/11/04}{题名页信息表按学位类型显示不同字段。}
 %
 %    \begin{macrocode}
@@ -3050,9 +3081,18 @@
                             \@@_item:nnn { 类别领域 }
                                 {
                                     \tl_if_empty:eTF
-                                        { \@@_info_item:n { 二级学科或专业领域 } }
-                                        { \@@_info_item:n { 一级学科或专业学位类别 } }
-                                        { \@@_info_item:n { 二级学科或专业领域 } }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 一级学科或专业学位类别 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
                                 }
                                 { \l_@@_item_width_dim } \\
                             \multicolumn { 2 }
@@ -3079,9 +3119,18 @@
                             \@@_item:nnn { 学科专业 }
                                 {
                                     \tl_if_empty:eTF
-                                        { \@@_info_item:n { 二级学科或专业领域 } }
-                                        { \@@_info_item:n { 一级学科或专业学位类别 } }
-                                        { \@@_info_item:n { 二级学科或专业领域 } }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 一级学科或专业学位类别 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
                                 }
                                 { \l_@@_item_width_dim } &
                             \@@_item:nnn { 研究方向 }
@@ -3395,7 +3444,8 @@
                                 至 20 \qquad 年 \qquad 月 \qquad 日
                             }
                             {
-                                \@@_info_item:n { 非公开论文/保密期限/起始日期 } 至
+                                \@@_info_item:n { 非公开论文/保密期限/起始日期 }
+                                至
                                 \@@_info_item:n { 非公开论文/保密期限/结束日期 }
                             }
                     } \\
@@ -3470,7 +3520,10 @@
 % \changes{v2026.0}{2026/03/03}{补充了2026版规范中《南开大学学位论文使用授权书》中的新增内容。}
 % \changes{v2026.0}{2026/03/03}{修改《南开大学研究生学位论文作者信息》表中论文类别选项。}
 % \changes{v2026.1}{2026/03/12}{使用更加鲁棒的实现方式重构《南开大学学位论文使用授权书》页面。}
-% \changes{v2026.1}{2026/03/13}{设置《南开大学研究生学位论文作者信息》表中答辩日期的值的对齐方式为两端对齐，且拓宽单元格可输入文字的区域。}
+% \changes{v2026.1}{2026/03/13}{
+%     设置《南开大学研究生学位论文作者信息》表中答辩日期的值的对齐方式为两端对齐，
+%     且拓宽单元格可输入文字的区域。
+% }
 % \changes{v2026.3}{2026/03/17}{修复《南开大学研究生学位论文作者信息》表中内容过长时单元格会溢出的问题。}
 % \changes{v2026.4}{2026/05/31}{添加《南开大学学位论文使用授权书》中的电子签名设置。}
 % \changes{v2026b.0}{2026/11/04}{在《南开大学学位论文使用授权书》中作者签字行下方新增“导师（亲笔）签字”一行及其电子签名设置。}
@@ -3692,7 +3745,8 @@
                 \vrule
                 \@@_make_cell:nnnnn { 47.4mm  } { 6.4mm } { 1.9mm } { l }
                     {
-                        \tl_if_empty:eTF { \@@_info_item:n { 二级学科或专业领域 } }
+                        \tl_if_empty:eTF
+                            { \@@_info_item:n { 二级学科或专业领域 } }
                             { \@@_info_item:n { 一级学科或专业学位类别 } }
                             { \@@_info_item:n { 二级学科或专业领域     } }
                     } \\
@@ -3710,7 +3764,8 @@
                     { \@@_info_item:n { 电子邮箱 } } \\
                 \hline
                 \@@_make_cell:nnnnn { 167.8mm } { 6.4mm } { 1.9mm } { l }
-                    { \textbf { 通讯地址（邮编）： } \@@_info_item:n { 通讯地址 } } \\
+                    { \textbf { 通讯地址（邮编）： }
+                    \@@_info_item:n { 通讯地址 } } \\
                 \hline
                 \@@_make_cell:nnnnn { 32mm    } { 6.4mm } { 1.9mm } { s }
                     { \textbf { 非公开论文编号 } }
@@ -3777,7 +3832,8 @@
 % \changes{v2026.7}{2026/09/17}{增加多语言拓展支持。支持中文、英文。}
 %
 % 在类加载结束时应用所选语言。
-% 标题名称和模式二标题的设置需要在 \cls{ctexbook} 载入之后进行，因此在类加载结束时延迟执行。
+% 标题名称和模式二标题的设置需要在 \cls{ctexbook} 载入之后进行，
+% 因此在类加载结束时延迟执行。
 %
 %    \begin{macrocode}
 \AddToHook { class/nkthesis/after } [ nkthesis/lang ]
@@ -3788,7 +3844,9 @@
     }
 %    \end{macrocode}
 %
-% 各语言的具体数据定义于 \file{locale} 目录下独立的源文件中，由 \file{nkthesis.ins} 在生成 \file{nkthesis.cls} 时合入，因此用户拿到的仍然是单个类文件。
+% 各语言的具体数据定义于 \file{locale} 目录下独立的源文件中，
+% 由 \file{nkthesis.ins} 在生成 \file{nkthesis.cls} 时合入，
+% 因此用户拿到的仍然是单个类文件。
 %
 % \input{zh.dtx}
 % \input{en.dtx}
