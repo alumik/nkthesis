@@ -97,10 +97,12 @@
 %     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_new_protected:Npn,
 %     \cs_set:Npn, \cs_set_eq:cN, \cs_set_protected:Npn, \cs_set_protected:cpn,
 %     \ctexset,
-%     \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn, \dim_zero:N, \draw,
+%     \dim_const:Nn, \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn,
+%     \dim_zero:N, \draw,
 %     \end, \ensuremath, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
-%     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
+%     \fontspec_font_if_exist:nTF, \fp_const:Nn, \fp_eval:n, \fp_use:N,
+%     \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
@@ -1381,62 +1383,47 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% 接下来，定义文档类属性键值。
+% 接下来，定义模板内部常量、文档类选项和论文基本信息键值。
 %
 % \subsubsection{排版参数}
 %
-%    \begin{macrocode}
-\keys_define:nn { nkthesis / typesetting }
-    {
-%    \end{macrocode}
+% \changes{v2026b.2}{2026/12/24}{将内部固定的排版参数和布局参数改为 \LaTeXiii{} 类型化常量，不再经过 \pkg{l3keys} 和属性列表存取。}
 %
-% \begin{macro}{typesetting/fake-bold}
+% \begin{variable}{\c_@@_fake_bold_fp}
 %
-% 伪粗体参数，默认为 3.0。
+% 伪粗体参数，默认为 3。
 %
 %    \begin{macrocode}
-        fake-bold .code:n    = \@@_config_set:nn
-            { typesetting / fake-bold } {#1},
-        fake-bold .initial:n = 3.0,
+\fp_const:Nn \c_@@_fake_bold_fp { 3 }
 %    \end{macrocode}
-% \end{macro}
+% \end{variable}
 %
-% \begin{macro}{typesetting/fake-slant}
+% \begin{variable}{\c_@@_fake_slant_fp}
 %
 % 伪斜体参数，默认为 0.333。
 %
 %    \begin{macrocode}
-        fake-slant .code:n    = \@@_config_set:nn
-            { typesetting / fake-slant } {#1},
-        fake-slant .initial:n = 0.333,
+\fp_const:Nn \c_@@_fake_slant_fp { 0.333 }
 %    \end{macrocode}
-% \end{macro}
+% \end{variable}
 %
-% \begin{macro}{typesetting/default-linespread}
+% \begin{variable}{\c_@@_default_linespread_fp}
 %
-% 正文默认固定20磅行间距（20bp / 12bp / 1.2 = 1.388888889）。
+% 正文默认固定20磅行间距（20bp / 12bp / 1.2）。
 %
 %    \begin{macrocode}
-        default-linespread .code:n    = \@@_config_set:nn
-            { typesetting / default-linespread } {#1},
-        default-linespread .initial:n = 1.388888889,
+\fp_const:Nn \c_@@_default_linespread_fp { 20 / 12 / 1.2 }
 %    \end{macrocode}
-% \end{macro}
+% \end{variable}
 %
-% \begin{macro}{typesetting/ms-base-linespread}
+% \begin{variable}{\c_@@_ms_base_linespread_fp}
 %
 % Microsoft Word 基准行间距（中易字库）。
 %
 %    \begin{macrocode}
-        ms-base-linespread .code:n    = \@@_config_set:nn
-            { typesetting / ms-base-linespread } {#1},
-        ms-base-linespread .initial:n = 1.296875,
+\fp_const:Nn \c_@@_ms_base_linespread_fp { 1.296875 }
 %    \end{macrocode}
-% \end{macro}
-%
-%    \begin{macrocode}
-    }
-%    \end{macrocode}
+% \end{variable}
 %
 % \subsubsection{文档类选项}
 %
@@ -1503,8 +1490,8 @@
     {
         \str_case_e:nnF { \str_casefold:n {#1} }
             {
-                { zh    } { \str_gset:Nn \g_@@_lang_str { zh    } }
-                { en    } { \str_gset:Nn \g_@@_lang_str { en    } }
+                { zh } { \str_gset:Nn \g_@@_lang_str { zh } }
+                { en } { \str_gset:Nn \g_@@_lang_str { en } }
             }
             { \msg_fatal:nnn { nkthesis } { unknown-language } {#1} }
     }
@@ -1608,30 +1595,33 @@
 %
 % \changes{v2026.7}{2026/09/09}{将 \texttt{.initial:x} 改为现代 \LaTeXiii{} 首选的 \texttt{.initial:e}。}
 %
+% \begin{variable}
+%   {
+%     \c_@@_paper_width_dim,
+%     \c_@@_paper_height_dim,
+%     \c_@@_margin_left_dim,
+%     \c_@@_margin_right_dim,
+%     \c_@@_margin_top_dim,
+%     \c_@@_text_height_dim,
+%     \c_@@_head_height_dim,
+%     \c_@@_head_sep_dim,
+%     \c_@@_foot_skip_dim
+%   }
+%
+% 页面与版心尺寸常量。
+%
 %    \begin{macrocode}
-\keys_define:nn { nkthesis / layout }
-    {
-        paperwidth  .code:n    = \@@_config_set:nn { layout / paperwidth } {#1},
-        paperwidth  .initial:n = 210mm,
-        paperheight .code:n    = \@@_config_set:nn
-            { layout / paperheight } {#1},
-        paperheight .initial:n = 297mm,
-        left        .code:n    = \@@_config_set:nn { layout / left } {#1},
-        left        .initial:n = 32mm,
-        right       .code:n    = \@@_config_set:nn { layout / right } {#1},
-        right       .initial:n = 32mm,
-        top         .code:n    = \@@_config_set:nn { layout / top } {#1},
-        top         .initial:n = 30mm,
-        textheight  .code:n    = \@@_config_set:nn { layout / textheight } {#1},
-        textheight  .initial:n = 221mm,
-        headheight  .code:n    = \@@_config_set:nn { layout / headheight } {#1},
-        headheight  .initial:n = 14.8bp,
-        headsep     .code:n    = \@@_config_set:nn { layout / headsep } {#1},
-        headsep     .initial:e = \dim_eval:n { 8mm - 14.8bp },
-        footskip    .code:n    = \@@_config_set:nn { layout / footskip } {#1},
-        footskip    .initial:n = 8mm,
-    }
+\dim_const:Nn \c_@@_paper_width_dim  { 210mm }
+\dim_const:Nn \c_@@_paper_height_dim { 297mm }
+\dim_const:Nn \c_@@_margin_left_dim  { 32mm }
+\dim_const:Nn \c_@@_margin_right_dim { 32mm }
+\dim_const:Nn \c_@@_margin_top_dim   { 30mm }
+\dim_const:Nn \c_@@_text_height_dim  { 221mm }
+\dim_const:Nn \c_@@_head_height_dim  { 14.8bp }
+\dim_const:Nn \c_@@_head_sep_dim     { 8mm - \c_@@_head_height_dim }
+\dim_const:Nn \c_@@_foot_skip_dim    { 8mm }
 %    \end{macrocode}
+% \end{variable}
 %
 % \subsubsection{论文基本信息}
 %
@@ -1783,8 +1773,8 @@
 %    \begin{macrocode}
 \PassOptionsToPackage
     {
-        AutoFakeBold  = \@@_keys_get:nn { typesetting } { fake-bold  },
-        AutoFakeSlant = \@@_keys_get:nn { typesetting } { fake-slant },
+        AutoFakeBold  = \fp_use:N \c_@@_fake_bold_fp,
+        AutoFakeSlant = \fp_use:N \c_@@_fake_slant_fp,
     }
     { xeCJK }
 %    \end{macrocode}
@@ -1799,7 +1789,7 @@
 \PassOptionsToClass
     {
         zihao      = -4,
-        linespread = \@@_keys_get:nn { typesetting } { default-linespread },
+        linespread = \fp_use:N \c_@@_default_linespread_fp,
         fontset    = none,
         UTF8,
     }
@@ -1862,15 +1852,15 @@
 %    \begin{macrocode}
 \geometry
     {
-        paperwidth  = \@@_keys_get:nn { layout } { paperwidth  },
-        paperheight = \@@_keys_get:nn { layout } { paperheight },
-        left        = \@@_keys_get:nn { layout } { left        },
-        right       = \@@_keys_get:nn { layout } { right       },
-        top         = \@@_keys_get:nn { layout } { top         },
-        textheight  = \@@_keys_get:nn { layout } { textheight  },
-        headheight  = \@@_keys_get:nn { layout } { headheight  },
-        headsep     = \@@_keys_get:nn { layout } { headsep     },
-        footskip    = \@@_keys_get:nn { layout } { footskip    },
+        paperwidth  = \c_@@_paper_width_dim,
+        paperheight = \c_@@_paper_height_dim,
+        left        = \c_@@_margin_left_dim,
+        right       = \c_@@_margin_right_dim,
+        top         = \c_@@_margin_top_dim,
+        textheight  = \c_@@_text_height_dim,
+        headheight  = \c_@@_head_height_dim,
+        headsep     = \c_@@_head_sep_dim,
+        footskip    = \c_@@_foot_skip_dim,
         includehead,
         includefoot,
     }
@@ -2236,14 +2226,7 @@
 \NewDocumentCommand \mslinespread { m }
     {
         \linespread
-            {
-                \fp_eval:n
-                    {
-                        #1 *
-                        \@@_keys_get:nn { typesetting } { ms-base-linespread } /
-                        1.2
-                    }
-            }
+            { \fp_eval:n { #1 * \c_@@_ms_base_linespread_fp / 1.2 } }
         \selectfont
     }
 %    \end{macrocode}
@@ -2910,7 +2893,7 @@
 %
 % \changes{v2.2}{2025/05/23}{让页眉符合 \texttt{uppercasehead} 设置。}
 % \changes{v2026.4}{2026/05/15}{修复行距设置在最后一段不生效的问题。}
-% \changes{v2026b.2}{2026/12/24}{将原 \env[no-index]{resume} 环境更换为 \env{curriculumvitae} 环境以增加语义正确性。}
+% \changes{v2026b.2}{2026/12/24}{将原 \env{resume} 环境更换为 \env{curriculumvitae} 环境以增加语义正确性。}
 %
 % \begin{macro}{\@@_curriculumvitae:n}
 %    \begin{macrocode}
