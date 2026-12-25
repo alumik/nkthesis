@@ -122,7 +122,7 @@
 %     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
-%     \q_stop, \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
+%     \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
 %     \setCJKmonofont, \setCJKsansfont, \setcounter, \setlist, \setmainfont,
@@ -135,10 +135,10 @@
 %     \sys_if_engine_xetex:F,
 %     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hsize:D,
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
-%     \thefigure, \thepage, \thesubfigure, \thesubtable, \thetable,
-%     \thispagestyle,
+%     \thefigure, \thepage, \thesection, \thesubfigure, \thesubsection,
+%     \thesubtable, \thesubsubsection, \thetable, \thispagestyle,
 %     \tl_if_empty:eTF, \tl_if_empty:nTF, \tl_if_head_eq_meaning:nNTF,
-%     \tocloftpagestyle, \underline, \use:c, \use_none:n,
+%     \tl_item:nn, \tocloftpagestyle, \underline, \use:c, \use_none:n,
 %     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
@@ -2498,9 +2498,9 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{macro}{\@@_toc_measure:nw, \@@_toc_width:nn}
+% \begin{macro}{\@@_toc_measure:nn, \@@_toc_width:nn}
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_toc_measure:nw #1 \numberline #2#3 \q_stop
+\cs_new_protected:Nn \@@_toc_measure:nn
     {
         \hbox_set:Nn \l_@@_toc_number_box
             {
@@ -2515,7 +2515,7 @@
     {
         \cs_set_eq:cN { CTEX@toc@width@n } \use_none:n
         \tl_if_head_eq_meaning:nNTF {#2} \numberline
-            { \@@_toc_measure:nw {#1} #2 \q_stop }
+            { \@@_toc_measure:nn {#1} { \tl_item:nn {#2} { 2 } } }
             { \skip_zero:c { cft #1 numwidth } }
     }
 \AddToHookWithArguments { cmd/contentsline/before } [ nkthesis/toc-width ]
@@ -2633,7 +2633,7 @@
                             },
                         },
                         section = {
-                            number = \arabic{chapter}.\arabic{section},
+                            number = \thesection,
                             format = {
                                 \mslinespread { 1 }
                                 \heiti
@@ -2642,17 +2642,11 @@
                             },
                         },
                         subsection = {
-                            number    = {
-                                \arabic{chapter}.\arabic{section}.
-                                \arabic{subsection}
-                            },
+                            number    = \thesubsection,
                             aftername = \hspace { \ccwd },
                         },
                         subsubsection = {
-                            number    = {
-                                \arabic{chapter}.\arabic{section}.
-                                \arabic{subsection}.\arabic{subsubsection}
-                            },
+                            number    = \thesubsubsection,
                             aftername = \hspace { \ccwd },
                         },
                     }

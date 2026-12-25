@@ -19,6 +19,9 @@
 \TYPE{ref-eq: \getrefnumber{eq:a}}
 \TYPE{ref-tag: \getrefnumber{eq:t}}
 \TYPE{ref-app: \getrefnumber{app:a}}
+\TYPE{ref-appsec: \getrefnumber{sec:app}}
+\TYPE{ref-appsubsec: \getrefnumber{subsec:app}}
+\TYPE{ref-appsubsubsec: \getrefnumber{subsubsec:app}}
 \TYPE{ref-appfig: \getrefnumber{fig:app}}
 \TYPE{ref-apptab: \getrefnumber{tab:app}}
 \TYPE{ref-appeq: \getrefnumber{eq:app}}
@@ -33,6 +36,9 @@
 \TYPE{cref-eq: \getrefnumber{eq:a@cref}}
 \TYPE{cref-tag: \getrefnumber{eq:t@cref}}
 \TYPE{cref-app: \getrefnumber{app:a@cref}}
+\TYPE{cref-appsec: \getrefnumber{sec:app@cref}}
+\TYPE{cref-appsubsec: \getrefnumber{subsec:app@cref}}
+\TYPE{cref-appsubsubsec: \getrefnumber{subsubsec:app@cref}}
 \TYPE{cref-appfig: \getrefnumber{fig:app@cref}}
 \TYPE{cref-apptab: \getrefnumber{tab:app@cref}}
 \TYPE{cref-appeq: \getrefnumber{eq:app@cref}}
@@ -57,6 +63,9 @@
 \end{table}
 \appendix
 \chapter{App}\label{app:a}
+\section{AppSec}\label{sec:app}
+\subsection{AppSubsec}\label{subsec:app}
+\subsubsection{AppSubsubsec}\label{subsubsec:app}
 \begin{figure}[htbp]\caption{AppFig}\label{fig:app}\end{figure}
 \begin{table}[htbp]\caption{AppTab}\label{tab:app}\end{table}
 \begin{equation} p = q \label{eq:app} \end{equation}
@@ -68,5 +77,8 @@
 \ref{subfig:a} \subref{subfig:a} \cref{subfig:a} \cref{subfig:a,subfig:b}
 \ref{subtab:a} \subref{subtab:a} \cref{subtab:a} \cref{subtab:a,subtab:b}
 \ref{app:a} \cref{app:a} \ref{fig:app} \cref{fig:app}
+\ref{sec:app} \cref{sec:app}
+\ref{subsec:app} \cref{subsec:app}
+\ref{subsubsec:app} \cref{subsubsec:app}
 \ref{tab:app} \cref{tab:app} \ref{eq:app} \eqref{eq:app} \cref{eq:app}
 \end{document}

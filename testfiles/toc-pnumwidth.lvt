@@ -9,6 +9,8 @@
 \box_new:N \l_test_nat_box
 \dim_new:N \l_test_measured_dim
 \dim_new:N \l_test_saved_dim
+\dim_new:N \l_test_sec_dim
+\dim_new:N \l_test_alias_dim
 \dim_new:N \l_test_short_dim
 \dim_new:N \l_test_wide_dim
 \cs_new_protected:Nn \test_check:nn
@@ -122,6 +124,21 @@
 \test_check_num:nnn { chapter    } { chap   } {        }
 \test_check_num:nnn { chapter    } { chap   } { 1      }
 \test_check_num:nnn { section    } { sec    } { 1.1    }
+\dim_set_eq:NN \l_test_sec_dim \l_test_measured_dim
+\cs_set_eq:NN \l_test_numberline_alias \numberline
+\group_begin:
+    \cs_set_protected:cpn { l@section } #1#2
+        { \dim_gset:Nn \l_test_alias_dim { \cftsecnumwidth } }
+    \contentsline { section }
+        { \l_test_numberline_alias { 1.1 } Title } { 1 } { }
+\group_end:
+\TYPE
+    {
+        sec-alias-eq-numberline =
+            \dim_compare:nNnTF
+                { \l_test_alias_dim } = { \l_test_sec_dim }
+                { true } { false }
+    }
 \test_check_num:nnn { subsection } { subsec } { 1.1.1  }
 \test_check_num:nnn { figure     } { fig    } { 1.1    }
 \dim_set_eq:NN \l_test_short_dim \l_test_measured_dim

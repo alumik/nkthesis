@@ -13,6 +13,9 @@ subref-subtab: (a)
 ref-eq: 1.1
 ref-tag: {T}
 ref-app: A
+ref-appsec: A.1
+ref-appsubsec: A.1.1
+ref-appsubsubsec: A.1.1.1
 ref-appfig: A1
 ref-apptab: A1
 ref-appeq: A1
@@ -27,6 +30,9 @@ cref-subtab: [subtable][1][1,1]1.1(a)
 cref-eq: [equation][1][1]1.1
 cref-tag: [equation][2147483647][]{T}
 cref-app: [appendix][1][]A
+cref-appsec: [section][1][1]A.1
+cref-appsubsec: [subsection][1][1,1]A.1.1
+cref-appsubsubsec: [subsubsection][1][1,1,1]A.1.1.1
 cref-appfig: [figure][1][1]A1
 cref-apptab: [table][1][1]A1
 cref-appeq: [equation][1][1]A1
