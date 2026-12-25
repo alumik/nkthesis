@@ -108,7 +108,7 @@
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
 %     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
-%     \keys_define:nn, \keys_if_exist:nnTF, \keys_set:nn,
+%     \keys_define:nn, \keys_set:nn,
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
 %     \linespread, \linewidth, \listfigurename, \listtablename,
 %     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
@@ -121,7 +121,8 @@
 %     \pagestyle, \par, \parbox, \parindent, \parskip,
 %     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
-%     \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
+%     \prop_if_in:NnTF, \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N,
+%     \protect,
 %     \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
@@ -1364,7 +1365,7 @@
     { The~key~'#1'~is~not~defined~in~the~nkthesis~class. }
 \NewExpandableDocumentCommand \nktget { m }
     {
-        \keys_if_exist:nnTF { nkthesis / info } {#1}
+        \prop_if_in:NnTF \g_@@_info_prop {#1}
             { \@@_info_item:n {#1} }
             {
                 \msg_expandable_error:nnn
@@ -1733,6 +1734,7 @@
             {
                 #1 .code:n = \@@_info_gset:nn {#1} {##1},
                 #1 .value_required:n = true,
+                #1 .initial:n = { },
             }
     }
 %    \end{macrocode}

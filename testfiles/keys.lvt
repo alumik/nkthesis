@@ -7,6 +7,7 @@
     UDC = 313,
     论文编号 = NK-2026-001,
     学号 = 1234567890,
+    题名页 / 密级 = XYZ,
     题名页/论文题目字号 = 3,
     原创性声明/电子签名宽度 = 9em,
 }
@@ -16,6 +17,8 @@
 \TYPE{udc: \nktget{UDC}}
 \TYPE{thesis-number: \nktget{论文编号}}
 \TYPE{student-id: \nktget{学号}}
+\TYPE{classification: \nktget{题名页/密级}}
+\TYPE{empty-unset: [\nktget{电子邮箱}]}
 \TYPE{title-fontsize: \nktget{题名页/论文题目字号}}
 \TYPE{signature-width: \nktget{原创性声明/电子签名宽度}}
 \ExplSyntaxOn
@@ -41,5 +44,8 @@
 \nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
 \ExplSyntaxOff
 \TYPE{missing-key: \nktget{no-such-key}}
+\TYPE{spaced-path: \nktget{题名页 / 密级}}
+\TYPE{spaced-key: \nktget{ 学位层次 }}
+\TYPE{choice-subkey: \nktget{学位层次/硕士}}
 \END
 \end{document}

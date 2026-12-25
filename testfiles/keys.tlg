@@ -4,6 +4,8 @@ school-code: 10055
 udc: 313
 thesis-number: NK-2026-001
 student-id: 1234567890
+classification: XYZ
+empty-unset: []
 title-fontsize: 3
 signature-width: 9em
 degree-default: level=master(master), type=academic(academic), equivalent=no(no)
@@ -30,3 +32,30 @@ put `1' after `\a', since control sequence names are
 made up of letters only. The macro here has not been
 followed by the required stuff, so I'm ignoring it.
 missing-key: 
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package nkthesis Error: The key '题名页 / 密级' is not defined...
+l. ...\TYPE{spaced-path: \nktget{题名页 / 密级}}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+spaced-path: 
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package nkthesis Error: The key ' 学位层次 ' is not defined i...
+l. ...\TYPE{spaced-key: \nktget{ 学位层次 }}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+spaced-key: 
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package nkthesis Error: The key '学位层次/硕士' is not defined ...
+l. ...\TYPE{choice-subkey: \nktget{学位层次/硕士}}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+choice-subkey: 
