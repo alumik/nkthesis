@@ -48,12 +48,15 @@
 %     通过重定义 \cs[no-index]{thesubfigure} 与 \cs[no-index]{thesubtable} 实现子图、子表括号格式，
 %     并在语言文件中设置公式的 \cs[no-index]{creflabelformat}。
 % }
+% \changes{v2026b.2}{2026/12/24}{修复在英文模式下图表清单编号前空格丢失的问题。}
 %
 % 英文环境下，图表名称与编号之间需要显式空格，子图与公式编号使用半角括号。
 %
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_en_formats:
     {
+        \cs_set:Npn \cftfigpresnum { \figurename \space }
+        \cs_set:Npn \cfttabpresnum { \tablename  \space }
         \cs_set:Npn \thesubfigure { (\alph { subfigure }) }
         \cs_set:Npn \thesubtable  { (\alph { subtable  }) }
         \DeclareCaptionLabelFormat { @@-en     } { ##1~##2 }
@@ -117,18 +120,6 @@
                         \arabic{subsection}
                     },
                     aftername = \hspace { \ccwd },
-                    tocline   = {
-                        \CTEXifname
-                            {
-                                \protect
-                                    {
-                                        \csname CTEXthe##1 \endcsname
-                                        \hspace { \ccwd }
-                                    }
-                            }
-                            { }
-                        ##2
-                    },
                 },
                 subsubsection = {
                     indent    = \parindent,

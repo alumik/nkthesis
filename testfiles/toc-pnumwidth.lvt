@@ -1,4 +1,5 @@
-% Regression test (log-based): adaptive TOC/LOF/LOT page-number box width.
+% Regression test (log-based): adaptive TOC/LOF/LOT page-number width and
+% per-entry adaptive TOC/LOF/LOT number width (hanging indent).
 % Values are kept ASCII so the .tlg stays readable.
 \input{regression-test.tex}
 \documentclass[lang=en]{nkthesis}
@@ -6,6 +7,10 @@
 \ExplSyntaxOn
 \box_new:N \l_test_pnum_box
 \box_new:N \l_test_nat_box
+\dim_new:N \l_test_measured_dim
+\dim_new:N \l_test_saved_dim
+\dim_new:N \l_test_short_dim
+\dim_new:N \l_test_wide_dim
 \cs_new_protected:Nn \test_check:nn
     {
         \hbox_set:Nn \l_test_pnum_box
@@ -38,6 +43,66 @@
                         { false } { true }
             }
     }
+% #1 = contentsline level (chapter/section/subsection/figure/table)
+% #2 = tocloft prefix (chap/sec/subsec/fig/tab)
+% #3 = number token list (empty for unnumbered entry)
+\cs_new_protected:Nn \test_check_num:nnn
+    {
+        \dim_set:Nn \l_test_saved_dim { \use:c { cft #2 numwidth } }
+        \group_begin:
+            \cs_set_protected:cpn { l@ #1 } ##1##2
+                {
+                    \dim_gset:Nn \l_test_measured_dim
+                        { \use:c { cft #2 numwidth } }
+                }
+            \tl_if_empty:nTF {#3}
+                { \contentsline {#1} { Title } { 1 } { } }
+                { \contentsline {#1} { \numberline {#3} Title } { 1 } { } }
+        \group_end:
+        \tl_if_empty:nTF {#3}
+            {
+                \TYPE
+                    {
+                        #2-unnumbered:~
+                        is-zero =
+                            \dim_compare:nNnTF
+                                { \l_test_measured_dim } = { 0pt }
+                                { true } { false },~
+                        restored =
+                            \dim_compare:nNnTF
+                                { \use:c { cft #2 numwidth } }
+                                =
+                                { \l_test_saved_dim }
+                                { true } { false }
+                    }
+            }
+            {
+                \hbox_set:Nn \l_test_nat_box
+                    {
+                        \use:c { cft #2 font     }
+                        \use:c { cft #2 presnum  }
+                        #3
+                        \use:c { cft #2 aftersnum }
+                    }
+                \TYPE
+                    {
+                        #2-num/#3:~
+                        presnum = [\use:c { cft #2 presnum }],~
+                        eq-natural =
+                            \dim_compare:nNnTF
+                                { \l_test_measured_dim }
+                                =
+                                { \box_wd:N \l_test_nat_box }
+                                { true } { false },~
+                        restored =
+                            \dim_compare:nNnTF
+                                { \use:c { cft #2 numwidth } }
+                                =
+                                { \l_test_saved_dim }
+                                { true } { false }
+                    }
+            }
+    }
 \ExplSyntaxOff
 \setbox0=\hbox{$x$\zihao{4}x\zihao{-4}x\zihao{5}x}
 \START
@@ -54,6 +119,47 @@
 \test_check:nn { fig    } { XVIII }
 \test_check:nn { tab    } { 1     }
 \test_check:nn { tab    } { XVIII }
+\test_check_num:nnn { chapter    } { chap   } {        }
+\test_check_num:nnn { chapter    } { chap   } { 1      }
+\test_check_num:nnn { section    } { sec    } { 1.1    }
+\test_check_num:nnn { subsection } { subsec } { 1.1.1  }
+\test_check_num:nnn { figure     } { fig    } { 1.1    }
+\dim_set_eq:NN \l_test_short_dim \l_test_measured_dim
+\test_check_num:nnn { figure     } { fig    } { 10.123 }
+\dim_set_eq:NN \l_test_wide_dim \l_test_measured_dim
+\test_check_num:nnn { table      } { tab    } { 1.1    }
+\test_check_num:nnn { table      } { tab    } { 10.123 }
+\TYPE
+    {
+        fig-wide-gt-short =
+            \dim_compare:nNnTF
+                { \l_test_wide_dim } > { \l_test_short_dim }
+                { true } { false }
+    }
 \ExplSyntaxOff
-\END
+\OMIT
+\frontmatter
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+\chapter{First Chapter}
+\section{A very long section title that wraps across multiple lines in the table of contents}
+\subsection{A very long subsection title that wraps across multiple lines in the table of contents}
+\begin{figure}[htbp]
+\caption{Short figure entry}
+\end{figure}
+\begin{table}[htbp]
+\caption{Short table entry}
+\end{table}
+\setcounter{chapter}{9}
+\chapter{Test Chapter}
+\setcounter{figure}{122}
+\begin{figure}[htbp]
+\caption{Wide figure entry with a long caption that wraps across multiple lines in the list of figures}
+\end{figure}
+\setcounter{table}{122}
+\begin{table}[htbp]
+\caption{Wide table entry with a long caption that wraps across multiple lines in the list of tables}
+\end{table}
 \end{document}

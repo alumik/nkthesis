@@ -67,7 +67,7 @@
 %
 % \DoNotIndex{
 %     \ , \\, \AddToHook, \AddToHookWithArguments, \AtBeginBibliography,
-%     \CJKfamily, \CTEXifname,
+%     \CJKfamily, \CTEXnumberline,
 %     \DeclareCaptionFont, \DeclareCaptionLabelFormat,
 %     \DeclareCaptionLabelSeparator, \LoadClass, \MakeUppercase,
 %     \NewDocumentCommand, \NewDocumentEnvironment,
@@ -82,10 +82,10 @@
 %     \cftbeforechapskip, \cftbeforefigskip, \cftbeforesecskip,
 %     \cftbeforesubsecskip, \cftbeforetabskip, \cftchapfont, \cftchapleader,
 %     \cftchappagefont, \cftdotfill, \cftdotsep, \cftfigfont, \cftfigindent,
-%     \cftfignumwidth, \cftfigpresnum, \cftsecfont, \cftsecindent,
-%     \cftsecpagefont, \cftsubsecfont, \cftsubsecindent, \cftsubsecpagefont,
-%     \cftpnumalign,
-%     \cfttabfont, \cfttabindent, \cfttabnumwidth, \cfttabpresnum, \chapter,
+%     \cftfigpresnum, \cftsecfont, \cftsecindent,
+%     \cftsecpagefont, \cftsubsecaftersnum, \cftsubsecfont, \cftsubsecindent,
+%     \cftsubsecpagefont, \cftpnumalign,
+%     \cfttabfont, \cfttabindent, \cfttabpresnum, \chapter,
 %     \char_generate:nn, \checkmark, \chinese, \cleardoublepage, \clearpage,
 %     \clist_const:Nn, \clist_gput_right:Nn, \clist_map_inline:Nn,
 %     \clist_map_inline:nn, \clist_new:N, \crefalias, \crefformat,
@@ -94,10 +94,11 @@
 %     \crefmiddlegroupconjunction, \crefmultiformat, \crefname,
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
 %     \crefrangeformat, \crefrangemultiformat, \cs_generate_variant:Nn,
-%     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_set:Npn,
-%     \cs_set_protected:Npn, \cs_set_protected:cpn, \csname, \ctexset,
-%     \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn, \draw, \end,
-%     \endcsname, \ensuremath, \fancyfoot,
+%     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_new_protected:Npn,
+%     \cs_set:Npn, \cs_set_eq:cN, \cs_set_protected:Npn, \cs_set_protected:cpn,
+%     \ctexset,
+%     \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn, \dim_zero:N, \draw,
+%     \end, \ensuremath, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_eval:n, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
@@ -110,15 +111,18 @@
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
-%     \newunicodechar, \nobreak, \noindent, \nouppercase, \null, \pagenumbering,
+%     \newunicodechar, \nobreak, \noindent, \nouppercase, \null,
+%     \numberline, \pagenumbering,
 %     \pagestyle, \paperwidth, \par, \parbox, \parindent, \parskip,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_item:Ne, \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N, \protect,
-%     \qquad, \quad, \raggedbottom, \raggedleft, \raggedright, \raisebox,
+%     \q_stop, \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
+%     \raisebox,
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
 %     \setCJKmonofont, \setCJKsansfont, \setcounter, \setlist, \setmainfont,
-%     \skip_horizontal:n, \skip_set:Nn, \skip_vertical:n, \square,
-%     \str_case:nn, \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF,
+%     \skip_horizontal:n, \skip_set:Nn, \skip_set:cn, \skip_vertical:n,
+%     \skip_zero:N, \skip_zero:c, \square,
+%     \space, \str_case:nn, \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF,
 %     \str_if_eq:eeTF,
 %     \str_if_eq:nnTF, \str_if_in:NnTF, \str_casefold:n, \str_new:N,
 %     \str_gset:Nn, \str_replace_all:Nnn, \str_set:Ne, \subcaptionsetup,
@@ -127,7 +131,8 @@
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
 %     \thefigure, \thepage, \thesubfigure, \thesubtable, \thetable,
 %     \thispagestyle,
-%     \tl_if_empty:eTF, \tl_if_empty:nTF, \tocloftpagestyle, \underline, \use:c,
+%     \tl_if_empty:eTF, \tl_if_empty:nTF, \tl_if_head_eq_meaning:nNTF,
+%     \tocloftpagestyle, \underline, \use:c, \use_none:n,
 %     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
@@ -1818,7 +1823,9 @@
 \RequirePackage { fancyhdr }
 \RequirePackage { fontspec }
 \RequirePackage [ inline, shortlabels ] { enumitem }
-\RequirePackage [ hidelinks, hypertexnames = false ] { hyperref }
+\RequirePackage
+    [ hidelinks, hypertexnames = false, bookmarksnumbered ]
+    { hyperref }
 \RequirePackage { amssymb }
 \RequirePackage { mathtools }
 \RequirePackage [ nodisplayskipstretch ] { setspace }
@@ -2415,7 +2422,7 @@
 %
 %    \begin{macrocode}
 \skip_set:Nn \cftbeforesecskip { 2bp   }
-\dim_set:Nn  \cftsecindent     { \ccwd }
+\skip_set:Nn \cftsecindent     { \ccwd }
 \cs_set_protected:Npn \cftsecfont { \mslinespread { 1 } \songti \zihao { -4 } }
 \cs_set_protected:Npn \cftsecpagefont { \cftsecfont }
 %    \end{macrocode}
@@ -2424,7 +2431,7 @@
 %
 %    \begin{macrocode}
 \skip_set:Nn \cftbeforesubsecskip { 2bp    }
-\dim_set:Nn  \cftsubsecindent     { 2\ccwd }
+\skip_set:Nn \cftsubsecindent     { 2\ccwd }
 \cs_set_protected:Npn \cftsubsecfont
     { \mslinespread { 1 } \songti \zihao { 5 } }
 \cs_set_protected:Npn \cftsubsecpagefont { \cftsubsecfont }
@@ -2433,25 +2440,25 @@
 % 设置图表标题格式。
 %
 %    \begin{macrocode}
-\skip_set:Nn \cftbeforefigskip { 2bp      }
-\skip_set:Nn \cftbeforetabskip { 2bp      }
-\dim_set:Nn  \cftfignumwidth   { 3.5\ccwd }
-\dim_set:Nn  \cfttabnumwidth   { 3.5\ccwd }
-\dim_set:Nn  \cftfigindent     { 0pt      }
-\dim_set:Nn  \cfttabindent     { 0pt      }
+\skip_set:Nn \cftbeforefigskip { 2bp }
+\skip_set:Nn \cftbeforetabskip { 2bp }
+\skip_zero:N \cftfigindent
+\skip_zero:N \cfttabindent
 \cs_set_protected:Npn \cftfigfont { \mslinespread { 1 } \songti \zihao { -4 } }
 \cs_set_protected:Npn \cfttabfont { \mslinespread { 1 } \songti \zihao { -4 } }
-\cs_set:Npn \cftfigpresnum { \figurename }
-\cs_set:Npn \cfttabpresnum { \tablename  }
 %    \end{macrocode}
 %
 % \changes{v2026b.1}{2026/12/22}{自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。}
+% \changes{v2026b.2}{2026/12/24}{统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题，并使长标题续行与首行标题悬挂对齐。}
 %
-% 自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。
+% 统一设置各级目录与图表清单编号后的默认间隔，
+% 并自适应扩展右侧页码盒子宽度，避免较宽页码与点线重叠。
+% 图表编号前缀随语言切换，定义于各语言文件的接口中。
 %
 %    \begin{macrocode}
 \clist_map_inline:nn { chap, sec, subsec, fig, tab }
     {
+        \cs_set_protected:cpn { cft #1 aftersnum } { \hspace { \ccwd } }
         \cs_set_protected:cpn { cft #1 fillnum } ##1
             {
                 { \use:c { cft #1 leader } } \nobreak
@@ -2464,6 +2471,56 @@
             }
     }
 %    \end{macrocode}
+%
+% 在读取每条目录项之前，测量该条编号（含字体、前缀与后置间距）的自然宽度，
+% 并在局部分组内动态写入 \pkg{tocloft} 对应的 \texttt{numwidth}，由 \pkg{tocloft} 原生完成编号排版与悬挂缩进。
+% 同时，在分组内屏蔽 \CTeX{} 注入 \cs[no-index]{numberline} 的 \cs[no-index]{CTEX@toc@width@n}，
+% 避免它在 \cs[no-index]{leftskip} 已确定后再次强行扩大 \cs[no-index]{@tempdima}
+% （例如中文模式二小节“一、”无额外后置间距时会被多加半字宽导致首行与续行错位）。
+% 对于无编号条目（如摘要、前言、参考文献、致谢），将 \texttt{numwidth} 清零以避免续行多余缩进。
+%
+% \begin{variable}{\l_@@_toc_number_box}
+%    \begin{macrocode}
+\box_new:N \l_@@_toc_number_box
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_toc_measure:nw, \@@_toc_width:nn}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_toc_measure:nw #1 \numberline #2#3 \q_stop
+    {
+        \hbox_set:Nn \l_@@_toc_number_box
+            {
+                \use:c { cft #1 font     }
+                \use:c { cft #1 presnum  }
+                #2
+                \use:c { cft #1 aftersnum }
+            }
+        \skip_set:cn { cft #1 numwidth } { \box_wd:N \l_@@_toc_number_box }
+    }
+\cs_new_protected:Nn \@@_toc_width:nn
+    {
+        \cs_set_eq:cN { CTEX@toc@width@n } \use_none:n
+        \tl_if_head_eq_meaning:nNTF {#2} \numberline
+            { \@@_toc_measure:nw {#1} #2 \q_stop }
+            { \skip_zero:c { cft #1 numwidth } }
+    }
+\AddToHookWithArguments { cmd/contentsline/before } [ nkthesis/toc-width ]
+    {
+        \group_begin:
+        \str_case:nn {#1}
+            {
+                { chapter    } { \@@_toc_width:nn { chap   } {#2} }
+                { section    } { \@@_toc_width:nn { sec    } {#2} }
+                { subsection } { \@@_toc_width:nn { subsec } {#2} }
+                { figure     } { \@@_toc_width:nn { fig    } {#2} }
+                { table      } { \@@_toc_width:nn { tab    } {#2} }
+            }
+    }
+\AddToHook { cmd/contentsline/after } [ nkthesis/toc-width ]
+    { \group_end: }
+%    \end{macrocode}
+% \end{macro}
 %
 % \changes{v2026b.1}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}
 %
@@ -2505,36 +2562,14 @@
             afterskip  = 26bp,
             aftername  = \hspace { \ccwd },
             pagestyle  = fancy,
-            tocline    = {
-                \CTEXifname
-                    {
-                        \protect
-                            {
-                                \csname CTEXthe#1 \endcsname
-                                \hspace { \ccwd }
-                            }
-                    }
-                    { }
-                #2
-            },
+            tocline    = { \CTEXnumberline {#1} #2 },
         },
         section = {
             fixskip    = true,
             beforeskip = 32bp,
             afterskip  = 14bp,
             aftername  = \hspace { \ccwd },
-            tocline    = {
-                \CTEXifname
-                    {
-                        \protect
-                            {
-                                \csname CTEXthe#1 \endcsname
-                                \hspace { \ccwd }
-                            }
-                    }
-                    { }
-                #2
-            },
+            tocline    = { \CTEXnumberline {#1} #2 },
         },
         subsection = {
             fixskip    = true,
@@ -2546,6 +2581,7 @@
             },
             beforeskip = 20bp,
             afterskip  = 14bp,
+            tocline    = { \CTEXnumberline {#1} #2 },
         },
         subsubsection = {
             fixskip    = true,
@@ -2598,18 +2634,6 @@
                                 \arabic{subsection}
                             },
                             aftername = \hspace { \ccwd },
-                            tocline   = {
-                                \CTEXifname
-                                    {
-                                        \protect
-                                            {
-                                                \csname CTEXthe##1 \endcsname
-                                                \hspace { \ccwd }
-                                            }
-                                    }
-                                    { }
-                                ##2
-                            },
                         },
                         subsubsection = {
                             number    = {
@@ -2942,14 +2966,14 @@
             { \clearpage }
         \thispagestyle { empty }
         \group_begin:
-        \dim_set:Nn \parindent { 0pt }
+        \dim_zero:N \parindent
         \par
         {
             \mslinespread { 1 }
             \songti
             \zihao { 5 }
             \cs_set:Npn \arraystretch { 1.265 }
-            \dim_set:Nn \tabcolsep    { 0pt   }
+            \dim_zero:N \tabcolsep
             \begin { tabular }
                 {
                     > { \raggedleft  \arraybackslash                   }
@@ -3014,7 +3038,7 @@
                 \songti
                 \zihao { -4 }
                 \cs_set:Npn \arraystretch { 2 }
-                \dim_set:Nn \tabcolsep { 0pt }
+                \dim_zero:N \tabcolsep
                 \dim_set:Nn \l_@@_item_width_dim { 13 \ccwd + 1.5 em }
                 \begin { tabular }
                     {
@@ -3130,7 +3154,7 @@
             { \clearpage }
         \thispagestyle { empty }
         \group_begin:
-        \dim_set:Nn \parindent { 0pt }
+        \dim_zero:N \parindent
         \vspace* { 1mm }
         \begin { center }
             \@@_nankai_logo:n { 1.97 }
@@ -3326,7 +3350,7 @@
             \mslinespread { 1 }
             \zihao { -4 }
             \hspace { -12mm }
-            \dim_set:Nn \tabcolsep { 0mm }
+            \dim_zero:N \tabcolsep
             \begin { tabular } { | l | }
                 \hline
                 \@@_make_cell:nnnnn { 32.2mm } { 17.7mm } { 0mm } { c }
@@ -3569,7 +3593,7 @@
             \songti
             \zihao { 5 }
             \hspace { -18.5mm }
-            \dim_set:Nn \tabcolsep { 0mm }
+            \dim_zero:N \tabcolsep
             \begin { tabular } { | l | }
                 \hline
                 \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
@@ -3689,7 +3713,7 @@
             \heiti
             \zihao { -5 }
             \hspace { -18.5mm }
-            \dim_set:Nn \tabcolsep { 0mm }
+            \dim_zero:N \tabcolsep
             \begin { tabular }
                 {
                     > { \raggedleft \arraybackslash }

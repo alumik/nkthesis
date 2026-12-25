@@ -12,3 +12,12 @@ fig/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
 fig/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
 tab/1: ge-pnumwidth=true, eq-pnumwidth=true, has-margin=true
 tab/XVIII: ge-pnumwidth=true, eq-pnumwidth=false, has-margin=true
+chap-unnumbered: is-zero=true, restored=true
+chap-num/1: presnum=[], eq-natural=true, restored=true
+sec-num/1.1: presnum=[], eq-natural=true, restored=true
+subsec-num/1.1.1: presnum=[], eq-natural=true, restored=true
+fig-num/1.1: presnum=[Figure ], eq-natural=true, restored=true
+fig-num/10.123: presnum=[Figure ], eq-natural=true, restored=true
+tab-num/1.1: presnum=[Table ], eq-natural=true, restored=true
+tab-num/10.123: presnum=[Table ], eq-natural=true, restored=true
+fig-wide-gt-short=true

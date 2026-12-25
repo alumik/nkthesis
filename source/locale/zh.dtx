@@ -56,6 +56,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_formats:
     {
+        \cs_set:Npn \cftfigpresnum { \figurename }
+        \cs_set:Npn \cfttabpresnum { \tablename  }
         \cs_set:Npn \thesubfigure { （\alph { subfigure }） }
         \cs_set:Npn \thesubtable  { （\alph { subtable  }） }
         \DeclareCaptionLabelFormat { @@-zh     } { ##1##2 }
@@ -85,6 +87,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_lang_zh_mode_two:
     {
+        \cs_set_protected:Npn \cftsubsecaftersnum { }
         \ctexset
             {
                 chapter/format = {
@@ -110,12 +113,6 @@
                     number    = \chinese{subsection},
                     indent    = \parindent,
                     aftername = { },
-                    tocline   = {
-                        \CTEXifname
-                            { \protect { \csname CTEXthe##1 \endcsname } }
-                            { }
-                        ##2
-                    },
                 },
                 subsubsection = {
                     name      = { （, ） },
