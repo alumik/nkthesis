@@ -16,7 +16,7 @@ For immediate help type H <return>.
  ...                                              
 l. ...\nktset{ 是否同等学力 = true }
 The key 'nkthesis/info/是否同等学力' only accepts predefined values, and 'true' is not one of these.
-! Package nkthesis Error: '学位层次 = 博士' and '是否同等学力 = 是' cannot be combined. Equivalent academic ability only applies to master's theses.
+! Class nkthesis Error: '学位层次 = 博士' and '是否同等学力 = 是' cannot be combined. Equivalent academic ability only applies to master's theses.
 Type <return> to continue.
  ...                                              
 l. ...\nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
@@ -25,7 +25,7 @@ Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! Package nkthesis Error: The key 'no-such-key' is not defi...
+                 ! Class nkthesis Error: The key 'no-such-key' is not define...
 l. ...\TYPE{missing-key: \nktget{no-such-key}}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
@@ -34,7 +34,7 @@ followed by the required stuff, so I'm ignoring it.
 missing-key: 
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! Package nkthesis Error: The key '题名页 / 密级' is not defined...
+                 ! Class nkthesis Error: The key '题名页 / 密级' is not defined i...
 l. ...\TYPE{spaced-path: \nktget{题名页 / 密级}}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
@@ -43,7 +43,7 @@ followed by the required stuff, so I'm ignoring it.
 spaced-path: 
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! Package nkthesis Error: The key ' 学位层次 ' is not defined i...
+                 ! Class nkthesis Error: The key ' 学位层次 ' is not defined in ...
 l. ...\TYPE{spaced-key: \nktget{ 学位层次 }}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
@@ -52,7 +52,7 @@ followed by the required stuff, so I'm ignoring it.
 spaced-key: 
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! Package nkthesis Error: The key '学位层次/硕士' is not defined ...
+                 ! Class nkthesis Error: The key '学位层次/硕士' is not defined in...
 l. ...\TYPE{choice-subkey: \nktget{学位层次/硕士}}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are

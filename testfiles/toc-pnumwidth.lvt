@@ -7,10 +7,10 @@
 \ExplSyntaxOn
 \box_new:N \l_test_pnum_box
 \box_new:N \l_test_nat_box
-\dim_new:N \l_test_measured_dim
+\dim_new:N \g_test_measured_dim
 \dim_new:N \l_test_saved_dim
 \dim_new:N \l_test_sec_dim
-\dim_new:N \l_test_alias_dim
+\dim_new:N \g_test_alias_dim
 \dim_new:N \l_test_short_dim
 \dim_new:N \l_test_wide_dim
 \cs_new_protected:Nn \test_check:nn
@@ -54,7 +54,7 @@
         \group_begin:
             \cs_set_protected:cpn { l@ #1 } ##1##2
                 {
-                    \dim_gset:Nn \l_test_measured_dim
+                    \dim_gset:Nn \g_test_measured_dim
                         { \use:c { cft #2 numwidth } }
                 }
             \tl_if_empty:nTF {#3}
@@ -68,7 +68,7 @@
                         #2-unnumbered:~
                         is-zero =
                             \dim_compare:nNnTF
-                                { \l_test_measured_dim } = { 0pt }
+                                { \g_test_measured_dim } = { 0pt }
                                 { true } { false },~
                         restored =
                             \dim_compare:nNnTF
@@ -92,7 +92,7 @@
                         presnum = [\use:c { cft #2 presnum }],~
                         eq-natural =
                             \dim_compare:nNnTF
-                                { \l_test_measured_dim }
+                                { \g_test_measured_dim }
                                 =
                                 { \box_wd:N \l_test_nat_box }
                                 { true } { false },~
@@ -124,11 +124,11 @@
 \test_check_num:nnn { chapter    } { chap   } {        }
 \test_check_num:nnn { chapter    } { chap   } { 1      }
 \test_check_num:nnn { section    } { sec    } { 1.1    }
-\dim_set_eq:NN \l_test_sec_dim \l_test_measured_dim
+\dim_set_eq:NN \l_test_sec_dim \g_test_measured_dim
 \cs_set_eq:NN \l_test_numberline_alias \numberline
 \group_begin:
     \cs_set_protected:cpn { l@section } #1#2
-        { \dim_gset:Nn \l_test_alias_dim { \cftsecnumwidth } }
+        { \dim_gset:Nn \g_test_alias_dim { \cftsecnumwidth } }
     \contentsline { section }
         { \l_test_numberline_alias { 1.1 } Title } { 1 } { }
 \group_end:
@@ -136,14 +136,14 @@
     {
         sec-alias-eq-numberline =
             \dim_compare:nNnTF
-                { \l_test_alias_dim } = { \l_test_sec_dim }
+                { \g_test_alias_dim } = { \l_test_sec_dim }
                 { true } { false }
     }
 \test_check_num:nnn { subsection } { subsec } { 1.1.1  }
 \test_check_num:nnn { figure     } { fig    } { 1.1    }
-\dim_set_eq:NN \l_test_short_dim \l_test_measured_dim
+\dim_set_eq:NN \l_test_short_dim \g_test_measured_dim
 \test_check_num:nnn { figure     } { fig    } { 10.123 }
-\dim_set_eq:NN \l_test_wide_dim \l_test_measured_dim
+\dim_set_eq:NN \l_test_wide_dim \g_test_measured_dim
 \test_check_num:nnn { table      } { tab    } { 1.1    }
 \test_check_num:nnn { table      } { tab    } { 10.123 }
 \TYPE

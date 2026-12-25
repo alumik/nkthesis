@@ -104,10 +104,11 @@
 %     \end, \ensuremath, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_const:Nn, \fp_eval:n, \fp_use:N,
-%     \geometry, \group_begin:,
+%     \g_msg_module_type_prop, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
-%     \int_compare:nNnTF, \int_new:N, \int_set:Nn, \intextsep, \kern,
+%     \int_compare:nNnTF, \int_gset:Nn, \int_new:N, \int_set:Nn, \intextsep,
+%     \kern,
 %     \keys_define:nn, \keys_set:nn,
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
 %     \linespread, \linewidth, \listfigurename, \listtablename,
@@ -1303,10 +1304,15 @@
 %
 % \changes{v2.3}{2025/12/27}{强制要求使用 \XeLaTeX 编译。}
 % \changes{v2026.7}{2026/09/09}{消息模块名改用 \texttt{nkthesis} 而不是 \texttt{@@}。}
+% \changes{v2026b.2}{2026/12/25}{
+%     向 \cs[no-index]{g_msg_module_type_prop} 注册模块类型为 \texttt{Class}，
+%     使诊断日志标明文档类。
+% }
 %
 % 强制要求使用 \XeLaTeX 编译。
 %
 %    \begin{macrocode}
+\prop_gput:Nnn \g_msg_module_type_prop { nkthesis } { Class }
 \msg_new:nnn { nkthesis } { xetex-required }
     { This~document~class~requires~XeTeX.~Please~compile~with~XeLaTeX. }
 \sys_if_engine_xetex:F { \msg_fatal:nn { nkthesis } { xetex-required } }
@@ -1424,42 +1430,44 @@
 %
 % \subsubsection{文档类选项}
 %
-% \begin{variable}{\l_@@_uppercasehead_bool}
+% \changes{v2026b.2}{2026/12/25}{统一文档类选项变量的作用域为全局，改用全局赋值接口。}
+%
+% \begin{variable}{\g_@@_uppercasehead_bool}
 %
 % \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
 %
 %    \begin{macrocode}
-\bool_new:N \l_@@_uppercasehead_bool
+\bool_new:N \g_@@_uppercasehead_bool
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\l_@@_headingmode_int}
+% \begin{variable}{\g_@@_headingmode_int}
 %
 % \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
 %
 %    \begin{macrocode}
-\int_new:N \l_@@_headingmode_int
+\int_new:N \g_@@_headingmode_int
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\l_@@_openright_bool}
+% \begin{variable}{\g_@@_openright_bool}
 %
 % \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
 %
 %    \begin{macrocode}
-\bool_new:N \l_@@_openright_bool
+\bool_new:N \g_@@_openright_bool
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\l_@@_frontmatterintoc_bool}
+% \begin{variable}{\g_@@_frontmatterintoc_bool}
 %    \begin{macrocode}
-\bool_new:N \l_@@_frontmatterintoc_bool
+\bool_new:N \g_@@_frontmatterintoc_bool
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\l_@@_anonymous_bool}
+% \begin{variable}{\g_@@_anonymous_bool}
 %    \begin{macrocode}
-\bool_new:N \l_@@_anonymous_bool
+\bool_new:N \g_@@_anonymous_bool
 %    \end{macrocode}
 % \end{variable}
 %
@@ -1472,7 +1480,7 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{macro}{\@@_lang_set:n}
+% \begin{macro}{\@@_lang_gset:n}
 %
 % 设置语言，取值大小写不敏感，未知语言报错。
 % 语言选项在 \cs[no-index]{ProcessKeyOptions} 时即被处理，
@@ -1483,7 +1491,7 @@
     {
         Unknown~language~'#1'.~Supported~languages:~zh,~en.
     }
-\cs_new_protected:Nn \@@_lang_set:n
+\cs_new_protected:Nn \@@_lang_gset:n
     {
         \str_case_e:nnF { \str_casefold:n {#1} }
             {
@@ -1509,7 +1517,7 @@
 %    \begin{macrocode}
         headingmode .choices:nn =
             { 1, 2 }
-            { \int_set:Nn \l_@@_headingmode_int {#1} },
+            { \int_gset:Nn \g_@@_headingmode_int {#1} },
         headingmode .initial:n  = 2,
 %    \end{macrocode}
 % \end{macro}
@@ -1521,8 +1529,8 @@
 % 若存在 |uppercasehead| 选项，或选项设置为真，将章节页眉转换为大写。
 %
 %    \begin{macrocode}
-        uppercasehead .bool_set:N = \l_@@_uppercasehead_bool,
-        uppercasehead .initial:n  = false,
+        uppercasehead .bool_gset:N = \g_@@_uppercasehead_bool,
+        uppercasehead .initial:n   = false,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1534,8 +1542,8 @@
 % 若存在 |openright| 选项，或选项设置为真，章节必须从奇数页开始。
 %
 %    \begin{macrocode}
-        openright .bool_set:N = \l_@@_openright_bool,
-        openright .initial:n  = false,
+        openright .bool_gset:N = \g_@@_openright_bool,
+        openright .initial:n   = false,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1550,8 +1558,8 @@
 % 仅在 |frontmatterintoc| 选项设置为真时，前置部分的条目才会显示在目录中。
 %
 %    \begin{macrocode}
-        frontmatterintoc .bool_set:N = \l_@@_frontmatterintoc_bool,
-        frontmatterintoc .initial:n  = false,
+        frontmatterintoc .bool_gset:N = \g_@@_frontmatterintoc_bool,
+        frontmatterintoc .initial:n   = false,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1562,8 +1570,8 @@
 % 若存在 |anonymous| 选项，或选项设置为真，启用匿名评阅模式。
 %
 %    \begin{macrocode}
-        anonymous .bool_set:N = \l_@@_anonymous_bool,
-        anonymous .initial:n  = false,
+        anonymous .bool_gset:N = \g_@@_anonymous_bool,
+        anonymous .initial:n   = false,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1572,7 +1580,7 @@
 % 论文语言，默认 |zh|，大小写不敏感。
 %
 %    \begin{macrocode}
-        lang     .code:n    = \@@_lang_set:n {#1},
+        lang     .code:n    = \@@_lang_gset:n {#1},
         lang     .initial:n = zh,
         language .meta:n    = { lang = {#1} },
 %    \end{macrocode}
@@ -1811,7 +1819,7 @@
         UTF8,
     }
     { ctexbook }
-\bool_if:NF \l_@@_openright_bool
+\bool_if:NF \g_@@_openright_bool
     { \PassOptionsToClass { openany } { ctexbook } }
 \LoadClass { ctexbook }
 %    \end{macrocode}
@@ -1922,10 +1930,10 @@
 \AddToHook { begindocument } [ nkthesis/metadata ]
     {
         \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
-        \bool_if:NF \l_@@_anonymous_bool
+        \bool_if:NF \g_@@_anonymous_bool
             { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
     }
-\bool_if:NT \l_@@_anonymous_bool
+\bool_if:NT \g_@@_anonymous_bool
     {
         \AddToHook { begindocument/end } [ nkthesis/metadata ]
             { \hypersetup { pdfauthor = { } } }
@@ -2291,7 +2299,7 @@
 %    \begin{macrocode}
 \RenewDocumentCommand \frontmatter { }
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \legacy_if_set_false:n { @mainmatter }
@@ -2309,7 +2317,7 @@
 %    \begin{macrocode}
 \RenewDocumentCommand \mainmatter { }
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \legacy_if_set_true:n { @mainmatter }
@@ -2324,7 +2332,7 @@
 %    \begin{macrocode}
 \RenewDocumentCommand \backmatter { }
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \legacy_if_set_false:n { @mainmatter }
@@ -2391,7 +2399,7 @@
         \mslinespread { 1 }
         \songti
         \zihao { 5 }
-        \bool_if:NTF \l_@@_uppercasehead_bool
+        \bool_if:NTF \g_@@_uppercasehead_bool
             { \leftmark }
             { \nouppercase \leftmark }
     }
@@ -2542,7 +2550,7 @@
 % 根据模板参数决定是否要把前置部分的条目添加至目录中。
 %
 %    \begin{macrocode}
-\bool_if:NT \l_@@_frontmatterintoc_bool
+\bool_if:NT \g_@@_frontmatterintoc_bool
     {
         \AddToHookWithArguments { cmd/@starttoc/before }
             [ nkthesis/frontmatterintoc ]
@@ -2620,7 +2628,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_headings:
     {
-        \int_compare:nNnTF \l_@@_headingmode_int = 1
+        \int_compare:nNnTF { \g_@@_headingmode_int } = { 1 }
             {
                 \ctexset
                     {
@@ -2810,13 +2818,13 @@
                 \@@_special_chapter:nnn
                     { \arial \zihao { -2 } \bfseries }
                     { \enabstractname }
-                    { \l_@@_frontmatterintoc_bool }
+                    { \g_@@_frontmatterintoc_bool }
             }
             {
                 \@@_special_chapter:nnn
                     { \heiti \zihao { -2 } \bfseries }
                     { \abstractname }
-                    { \l_@@_frontmatterintoc_bool }
+                    { \g_@@_frontmatterintoc_bool }
             }
         \ignorespaces
     }
@@ -2847,7 +2855,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \prefacename }
-            { \l_@@_frontmatterintoc_bool }
+            { \g_@@_frontmatterintoc_bool }
         \ignorespaces
     }
     { }
@@ -2869,7 +2877,7 @@
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
             { \symabbrname }
-            { \l_@@_frontmatterintoc_bool }
+            { \g_@@_frontmatterintoc_bool }
         \mslinespreadbp { 16 } { 10.5 }
         \songti
         \zihao { 5 }
@@ -2889,7 +2897,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_acknowledgments:n
     {
-        \bool_if:NT \l_@@_anonymous_bool
+        \bool_if:NT \g_@@_anonymous_bool
             { \msg_warning:nnn { nkthesis } { anonymous-warning } {#1} }
         \@@_special_chapter:nnn
             { \heiti \zihao { 3 } \bfseries }
@@ -2944,7 +2952,7 @@
 %    \begin{macrocode}
 \NewDocumentEnvironment { curriculumvitae } { }
     {
-        \bool_if:NTF \l_@@_anonymous_bool
+        \bool_if:NTF \g_@@_anonymous_bool
             { \@@_curriculumvitae:n { \anonymouscvname } }
             { \@@_curriculumvitae:n { \cvname          } }
     }
@@ -2976,7 +2984,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_maintitlepage:
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \thispagestyle { empty }
@@ -3149,7 +3157,7 @@
     }
 \NewDocumentCommand \maintitlepage { }
     {
-        \bool_if:NTF \l_@@_anonymous_bool
+        \bool_if:NTF \g_@@_anonymous_bool
             {
                 \msg_error:nnnn { nkthesis } { anonymous-forbidden }
                     { maintitlepage } { anonymoustitlepage }
@@ -3174,7 +3182,7 @@
 %    \begin{macrocode}
 \NewDocumentCommand \anonymoustitlepage { }
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \thispagestyle { empty }
@@ -3281,7 +3289,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_declarationpage:
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \group_begin:
@@ -3504,7 +3512,7 @@
     }
 \NewDocumentCommand \declarationpage { }
     {
-        \bool_if:NTF \l_@@_anonymous_bool
+        \bool_if:NTF \g_@@_anonymous_bool
             {
                 \msg_error:nnnn { nkthesis } { anonymous-forbidden }
                     { declarationpage } { }
@@ -3540,7 +3548,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_authorizationpage:
     {
-        \bool_if:NTF \l_@@_openright_bool
+        \bool_if:NTF \g_@@_openright_bool
             { \cleardoublepage }
             { \clearpage }
         \group_begin:
@@ -3812,7 +3820,7 @@
     }
 \NewDocumentCommand \authorizationpage { }
     {
-        \bool_if:NTF \l_@@_anonymous_bool
+        \bool_if:NTF \g_@@_anonymous_bool
             {
                 \msg_error:nnnn { nkthesis } { anonymous-forbidden }
                     { authorizationpage } { }
