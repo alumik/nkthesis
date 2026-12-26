@@ -1636,6 +1636,24 @@
 %    \end{macrocode}
 % \end{variable}
 %
+% \begin{variable}
+%   {
+%     \c_@@_table_rule_dim,
+%     \c_@@_declaration_inner_dim,
+%     \c_@@_author_inner_dim
+%   }
+%
+% 手绘表格的内部竖线宽度与行内总宽度常量。
+%
+%    \begin{macrocode}
+\dim_const:Nn \c_@@_table_rule_dim { 0.4pt }
+\dim_const:Nn \c_@@_declaration_inner_dim
+    { 152.2mm + 3 \c_@@_table_rule_dim }
+\dim_const:Nn \c_@@_author_inner_dim
+    { 167.3mm + 5 \c_@@_table_rule_dim }
+%    \end{macrocode}
+% \end{variable}
+%
 % \changes{v2026.7}{2026/08/13}{将《匿名评阅封面》的论文类别名称集中定义，避免与键值选项列表各自维护而产生偏差。}
 %
 % \subsubsection{论文基本信息}
@@ -2231,12 +2249,12 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_make_cell:nnnnn
     {
-        \makebox [#1] [ c ]
+        \makebox [ \dim_eval:n {#1} ] [ c ]
             {
                 \tl_if_empty:nTF {#2}
                     { \parbox [ c ] }
                     { \parbox [ c ] [#2] [ c ] }
-                    { \dim_eval:n { #1 - #3 - #3 } }
+                    { \dim_eval:n { (#1) - #3 - #3 } }
                     {
                         \vspace { 1.4mm }
                         \@@_apply_align:nn {#4} {#5}
@@ -3289,6 +3307,7 @@
 %
 % \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
 % \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+% \changes{v2026b.2}{2026/12/26}{统一论文信息表的竖线与总宽度常量，末列改用尺寸表达式计算以消除行宽偏差。}
 %
 % \begin{macro}{\declarationpage}
 %
@@ -3405,7 +3424,13 @@
                         \@@_make_cell:nnnnn { 32.2mm } { 17.7mm } { 0mm } { c }
                             { \heiti 论文题目 }
                         \vrule
-                        \@@_make_cell:nnnnn { 120.2mm } { } { 1em } { l }
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { } { 1em } { l }
                             {
                                 \str_if_eq:eeF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
@@ -3416,7 +3441,13 @@
                         \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
                             { \heiti 申请密级 }
                         \vrule
-                        \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
                             {
                                 \@@_checkbox:n
                                     {
@@ -3455,7 +3486,13 @@
                         \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
                             { \heiti 保密期限 }
                         \vrule
-                        \@@_make_cell:nnnnn { 120.2mm } { 9.5mm } { 0mm } { c }
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
                             {
                                 \str_if_eq:eeTF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
@@ -3490,7 +3527,13 @@
                         \@@_make_cell:nnnnn { 25.1mm } { 9.5mm } { 0mm } { c }
                             { \heiti 批准日期 }
                         \vrule
-                        \@@_make_cell:nnnnn { 50.9mm } { 9.5mm } { 0mm } { c }
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm - 44mm - 25.1mm
+                                - 3 \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
                             {
                                 \str_if_eq:eeTF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
@@ -3677,7 +3720,13 @@
                     \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
                         { \textbf { 论文题目 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 144.7mm } {       } { 1.9mm } { l }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm
+                            - \c_@@_table_rule_dim
+                        }
+                        { } { 1.9mm } { l }
                         { \@@_info_item:n { 论文题目（中文） } } \\
                     \hline
                     \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
@@ -3695,7 +3744,13 @@
                     \@@_make_cell:nnnnn { 20.5mm  } { 6.4mm } { 1.9mm } { s }
                         { \textbf { 答辩日期 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 47.8mm  } { 6.4mm } { 1.9mm } { s }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 30.9mm - 19.6mm - 25.5mm - 20.5mm
+                            - 5 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { s }
                         {
                             \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
                                 { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } }
@@ -3705,7 +3760,13 @@
                     \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
                         { \textbf { 论文类别 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 144.7mm } { 10.8mm } { 1.9mm } { c }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm
+                            - \c_@@_table_rule_dim
+                        }
+                        { 10.8mm } { 1.9mm } { c }
                         {
                             \parbox [ c ] { 0.85\linewidth }
                                 {
@@ -3761,7 +3822,13 @@
                     \@@_make_cell:nnnnn { 48.3mm  } { 6.4mm } { 1.9mm } { s }
                         { \textbf { 学科/专业（专业学位）名称 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 47.4mm  } { 6.4mm } { 1.9mm } { l }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 48.8mm - 48.3mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { l }
                         {
                             \tl_if_empty:eTF
                                 { \@@_info_item:n { 二级学科或专业领域 } }
@@ -3778,10 +3845,18 @@
                     \@@_make_cell:nnnnn { 20.8mm  } { 6.4mm } { 1.9mm } { s }
                         { \textbf { 电子邮箱 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 74.9mm  } { 6.4mm } { 1.9mm } { l }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 48.8mm - 20.8mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { l }
                         { \@@_info_item:n { 电子邮箱 } } \\
                     \hline
-                    \@@_make_cell:nnnnn { 167.8mm } { 6.4mm } { 1.9mm } { l }
+                    \@@_make_cell:nnnnn
+                        { \c_@@_author_inner_dim }
+                        { 6.4mm } { 1.9mm } { l }
                         {
                             \textbf { 通讯地址（邮编）： }
                             \@@_info_item:n { 通讯地址 }
@@ -3796,7 +3871,13 @@
                     \@@_make_cell:nnnnn { 12mm    } { 6.4mm } { 1.9mm } { s }
                         { \textbf { 备注 } }
                     \vrule
-                    \@@_make_cell:nnnnn { 83.7mm  } {       } { 1.9mm } { l }
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 32mm - 39.8mm - 12mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { } { 1.9mm } { l }
                         { \@@_info_item:n { 作者信息/备注 } } \\
                     \hline
                 \end { tabular }
