@@ -41,7 +41,11 @@
 \nktset{ 学位层次 = 博士, 学位类型 = 学术, 是否同等学力 = 否 }
 \test_show_degree:n { degree-doctor-acad }
 \nktset{ 是否同等学力 = true }
-\nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
+\nktset{ 学校代码 = 99999, 是否同等学力 = 是 }
+\test_show_degree:n { degree-after-invalid }
+\TYPE{school-code-after-invalid: \nktget{学校代码}}
+\nktset{ 学校代码 = 10056 }
+\TYPE{school-code-followup: \nktget{学校代码}}
 \ExplSyntaxOff
 \TYPE{missing-key: \nktget{no-such-key}}
 \TYPE{spaced-path: \nktget{题名页 / 密级}}

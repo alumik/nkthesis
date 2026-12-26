@@ -19,10 +19,13 @@ The key 'nkthesis/info/是否同等学力' only accepts predefined values, and '
 ! Class nkthesis Error: '学位层次 = 博士' and '是否同等学力 = 是' cannot be combined. Equivalent academic ability only applies to master's theses.
 Type <return> to continue.
  ...                                              
-l. ...\nktset{ 学位层次 = 博士, 是否同等学力 = 是 }
+l. ...\nktset{ 学校代码 = 99999, 是否同等学力 = 是 }
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+degree-after-invalid: level=doctor(doctor), type=academic(academic), equivalent=no(no)
+school-code-after-invalid:10055
+school-code-followup:10056
 ! Use of \??? doesn't match its definition.
 <argument> \???  
                  ! Class nkthesis Error: The key 'no-such-key' is not define...

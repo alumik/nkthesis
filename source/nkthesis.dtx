@@ -123,8 +123,8 @@
 %     \pagestyle, \par, \parbox, \parindent, \parskip,
 %     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
-%     \prop_if_in:NnTF, \prop_item:Nn, \prop_map_inline:Nn, \prop_new:N,
-%     \protect,
+%     \prop_gset_eq:NN, \prop_if_in:NnTF, \prop_item:Nn, \prop_map_inline:Nn,
+%     \prop_new:N, \prop_set_eq:NN, \protect,
 %     \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
 %     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
@@ -1327,12 +1327,13 @@
 %
 % \subsubsection{属性操作命令}
 %
-% \begin{variable}{\g_@@_info_prop}
+% \begin{variable}{\g_@@_info_prop, \l_@@_info_backup_prop}
 %
-% 存储论文基本信息。
+% 存储论文基本信息，并在校验失败时回滚。
 %
 %    \begin{macrocode}
 \prop_new:N \g_@@_info_prop
+\prop_new:N \l_@@_info_backup_prop
 %    \end{macrocode}
 % \end{variable}
 %
@@ -1353,11 +1354,17 @@
 % 定义论文基本信息读写文档指令。
 %
 % \begin{macro}{\nktset}
+%
+% \changes{v2026b.2}{2026/12/26}{学位组合校验失败时回滚修改，避免非法状态残留导致后续调用重复报错。}
+%
 %    \begin{macrocode}
 \NewDocumentCommand \nktset { m }
     {
+        \group_begin:
+        \prop_set_eq:NN \l_@@_info_backup_prop \g_@@_info_prop
         \keys_set:nn { nkthesis / info } {#1}
         \@@_check_degree_type:
+        \group_end:
     }
 %    \end{macrocode}
 % \end{macro}
@@ -1677,7 +1684,12 @@
 \cs_new_protected:Nn \@@_check_degree_type:
     {
         \bool_if:nT { \@@_if_doctor_p: && \@@_if_equivalent_p: }
-            { \msg_error:nn { nkthesis } { invalid-equivalent-degree } }
+            {
+                \prop_gset_eq:NN
+                    \g_@@_info_prop
+                    \l_@@_info_backup_prop
+                \msg_error:nn { nkthesis } { invalid-equivalent-degree }
+            }
     }
 %    \end{macrocode}
 % \end{macro}
