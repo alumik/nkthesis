@@ -19,8 +19,8 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/12/25}
-%<class>    {v2026b.2.0}
+%<class>    {2026/12/26}
+%<class>    {v2026b.2.1}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
 %<*driver>
@@ -140,8 +140,9 @@
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
 %     \thefigure, \thepage, \thesection, \thesubfigure, \thesubsection,
 %     \thesubtable, \thesubsubsection, \thetable, \thispagestyle,
-%     \tl_if_empty:eTF, \tl_if_empty:nTF, \tl_if_head_eq_meaning:nNTF,
-%     \tl_item:nn, \tocloftpagestyle, \underline, \use:c, \use_none:n,
+%     \tl_const:Nn, \tl_if_empty:eTF, \tl_if_empty:nTF,
+%     \tl_if_head_eq_meaning:nNTF, \tl_item:nn, \tl_use:N,
+%     \tocloftpagestyle, \underline, \use:c, \use_none:n,
 %     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
@@ -162,7 +163,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/25\qquad v2026b.2.0}
+% \date{2026/12/26\qquad v2026b.2.1}
 % \maketitle
 %
 % \begin{abstract}
@@ -1780,27 +1781,40 @@
 %
 % 补充上述键的默认值，以及需要限定取值范围的键。
 %
+% \changes{v2026b.2}{2026/12/26}{将日期占位符提取为常量。}
+%
+% \begin{variable}
+%   {
+%     \c_@@_date_placeholder_tl,
+%     \c_@@_short_date_placeholder_tl,
+%     \c_@@_year_month_placeholder_tl
+%   }
+%    \begin{macrocode}
+\tl_const:Nn \c_@@_date_placeholder_tl { 20 \qquad 年 \qquad 月 \qquad 日 }
+\tl_const:Nn \c_@@_short_date_placeholder_tl { 年 \qquad 月 \qquad 日 }
+\tl_const:Nn \c_@@_year_month_placeholder_tl { \qquad 年 \qquad 月    }
+%    \end{macrocode}
+% \end{variable}
+%
 %    \begin{macrocode}
 \keys_define:nn { nkthesis / info }
     {
         学校代码                     .initial:n  = 10055,
         题名页/密级                  .initial:n  = 公开,
         题名页/论文题目字号          .initial:n  = 2,
-        论文完成时间                 .initial:n  = \qquad 年 \qquad 月,
-        非公开论文/保密期限/起始日期 .initial:n  =
-            { 20 \qquad 年 \qquad 月 \qquad 日 },
-        非公开论文/保密期限/结束日期 .initial:n  =
-            { 20 \qquad 年 \qquad 月 \qquad 日 },
-        非公开论文/批准日期          .initial:n  =
-            { 20 \qquad 年 \qquad 月 \qquad 日 },
+        论文完成时间                 .initial:V  =
+            \c_@@_year_month_placeholder_tl,
+        非公开论文/保密期限/起始日期 .initial:V  = \c_@@_date_placeholder_tl,
+        非公开论文/保密期限/结束日期 .initial:V  = \c_@@_date_placeholder_tl,
+        非公开论文/批准日期          .initial:V  = \c_@@_date_placeholder_tl,
         原创性声明/电子签名宽度      .initial:n  = 7em,
-        原创性声明/签字日期          .initial:n  = 年 \qquad 月 \qquad 日,
+        原创性声明/签字日期          .initial:V  =
+            \c_@@_short_date_placeholder_tl,
         授权书/电子签名宽度          .initial:n  = 7em,
         授权书/导师电子签名宽度      .initial:n  = 7em,
-        授权书/签字日期              .initial:n  =
-            { 20 \qquad 年 \qquad 月 \qquad 日 },
+        授权书/签字日期              .initial:V  = \c_@@_date_placeholder_tl,
         答辩日期                     .initial:n  =
-            { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } },
+            { \textbf { \tl_use:N \c_@@_date_placeholder_tl } },
         学位层次                     .choices:nn =
             { 硕士, 博士 }
             { \@@_info_gset:nn { 学位层次 } {#1} },
@@ -3178,7 +3192,7 @@
                 南开大学研究生院
                 \par
                 \tl_if_empty:eTF { \@@_info_item:n { 论文完成时间 } }
-                    { \qquad 年 \qquad 月 }
+                    { \tl_use:N \c_@@_year_month_placeholder_tl }
                     { \@@_info_item:n { 论文完成时间 } }
                 \par
             }
@@ -3369,7 +3383,7 @@
             }
         \hfill
         \tl_if_empty:eTF { \@@_info_item:n { 原创性声明/签字日期 } }
-            { 年 \qquad 月 \qquad 日 }
+            { \tl_use:N \c_@@_short_date_placeholder_tl }
             { \@@_info_item:n { 原创性声明/签字日期 } }
         \hspace* { \ccwd }
         \par
@@ -3498,8 +3512,9 @@
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
                                     { 公开 }
                                     {
-                                        20 \qquad 年 \qquad 月 \qquad 日
-                                        至 20 \qquad 年 \qquad 月 \qquad 日
+                                        \tl_use:N \c_@@_date_placeholder_tl
+                                        至
+                                        \tl_use:N \c_@@_date_placeholder_tl
                                     }
                                     {
                                         \@@_info_item:n
@@ -3538,7 +3553,7 @@
                                 \str_if_eq:eeTF
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
                                     { 公开 }
-                                    { 20 \qquad 年 \qquad 月 \qquad 日 }
+                                    { \tl_use:N \c_@@_date_placeholder_tl }
                                     { \@@_info_item:n { 非公开论文/批准日期 } }
                             } \\
                         \hline
@@ -3694,7 +3709,7 @@
             \par
             \hfill
             \tl_if_empty:eTF { \@@_info_item:n { 授权书/签字日期 } }
-                { 20 \qquad 年 \qquad 月 \qquad 日 }
+                { \tl_use:N \c_@@_date_placeholder_tl }
                 { \@@_info_item:n { 授权书/签字日期 } }
             \par
         }
@@ -3753,7 +3768,10 @@
                         { 6.4mm } { 1.9mm } { s }
                         {
                             \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
-                                { \textbf { 20 \qquad 年 \qquad 月 \qquad 日 } }
+                                {
+                                    \textbf
+                                        { \tl_use:N \c_@@_date_placeholder_tl }
+                                }
                                 { \@@_info_item:n { 答辩日期 } }
                         } \\
                     \hline
