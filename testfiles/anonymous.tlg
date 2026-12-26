@@ -1,7 +1,6 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 pdftitle: \376\377\000A\000n\000o\000n\000y\000m\000o\000u\000s\000\040\000T\000h\000e\000s\000i\000s\000\040\000T\000i\000t\000l\000e
-pdfauthor: 
 ! Class nkthesis Error: '\maintitlepage' cannot be used in anonymous mode. Use '\anonymoustitlepage' instead or disable the 'anonymous' option.
 Type <return> to continue.
  ...                                              
@@ -29,4 +28,5 @@ Class nkthesis Warning: Environment 'acknowledgements' may expose personal infor
 ] [2
 ] [3
 ]
+pdfauthor: 
 cv-mark: \MakeUppercase    []{Anonymous Achievements}

@@ -8,12 +8,13 @@
 }
 \hypersetup{pdfauthor={Preamble Author}}
 \AtBeginDocument{\hypersetup{pdfauthor={Late Author}}}
+\AddToHook{begindocument/end}{\hypersetup{pdfauthor={End Author}}}
 \begin{document}
 \setbox0=\hbox{\heiti\bfseries\zihao{3}x\fangsong\zihao{-4}x\songti\zihao{5}x}
 \START
+\hypersetup{pdfauthor={Body Author}}
 \makeatletter
 \TYPE{pdftitle: \@pdftitle}
-\TYPE{pdfauthor: \@pdfauthor}
 \makeatother
 \maintitlepage
 \declarationpage
@@ -29,6 +30,9 @@ Thanks again.
 Achievements.
 \end{curriculumvitae}
 \clearpage
+\makeatletter
+\TYPE{pdfauthor: \@pdfauthor}
+\makeatother
 \TYPE{cv-mark: \leftmark}
 \END
 \end{document}
