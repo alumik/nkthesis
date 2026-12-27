@@ -1,6 +1,6 @@
 # nkthesis: Nankai University Master's and Doctoral Thesis LaTeX Template (2026)
 
-![version 2026b.2.1](https://img.shields.io/badge/version-2026b.2.1-blue)
+![version 2026b.3.0](https://img.shields.io/badge/version-2026b.3.0-blue)
 ![license-LPPL-1.3c](https://img.shields.io/badge/license-LPPL--1.3c-orange)
 
 [中文](README.md) | English

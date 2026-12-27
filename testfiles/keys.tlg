@@ -6,6 +6,7 @@ thesis-number: NK-2026-001
 student-id: 1234567890
 classification: XYZ
 empty-unset: []
+date-unset: []
 title-fontsize: 3
 signature-width: 9em
 degree-default: level=master(master), type=academic(academic), equivalent=no(no)
@@ -26,6 +27,60 @@ If that doesn't work, type X <return> to quit.
 degree-after-invalid: level=doctor(doctor), type=academic(academic), equivalent=no(no)
 school-code-after-invalid:10055
 school-code-followup:10056
+date-leap:....-..-..
+date-ym:2026-09
+date-ym-drop-day:2026-09
+! Class nkthesis Error: Invalid date '....-..-..' for key '答辩日期'. Expected 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 答辩日期 = ....-..-.. }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '....-..-..' for key '答辩日期'. Expected 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 答辩日期 = ....-..-.. }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '....-..-..' for key '答辩日期'. Expected 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 答辩日期 = ....-..-.. }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '....-..-..' for key '答辩日期'. Expected 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 答辩日期 = ....-..-.. }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '\textbf {20} 26\textbf {年}5\textbf {月}25\textbf {日}' for key '答辩日期'. Expected 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ......{20}~26\textbf{年}5\textbf{月}25\textbf{日} }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '....-..-..' for key '论文完成时间'. Expected 'YYYY-MM' or 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 论文完成时间 = ....-..-.. }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Class nkthesis Error: Invalid date '2026-13' for key '论文完成时间'. Expected 'YYYY-MM' or 'YYYY-MM-DD' with a valid calendar date, or an empty value.
+Type <return> to continue.
+ ...                                              
+l. ...\nktset{ 论文完成时间 = 2026-13 }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+date-after-invalid:....-..-../2026-09
+date-cleared:[][]
 ! Use of \??? doesn't match its definition.
 <argument> \???  
                  ! Class nkthesis Error: The key 'no-such-key' is not define...

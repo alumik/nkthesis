@@ -19,6 +19,7 @@
 \TYPE{student-id: \nktget{学号}}
 \TYPE{classification: \nktget{题名页/密级}}
 \TYPE{empty-unset: [\nktget{电子邮箱}]}
+\TYPE{date-unset: [\nktget{答辩日期}]}
 \TYPE{title-fontsize: \nktget{题名页/论文题目字号}}
 \TYPE{signature-width: \nktget{原创性声明/电子签名宽度}}
 \ExplSyntaxOn
@@ -46,6 +47,21 @@
 \TYPE{school-code-after-invalid: \nktget{学校代码}}
 \nktset{ 学校代码 = 10056 }
 \TYPE{school-code-followup: \nktget{学校代码}}
+\nktset{ 答辩日期 = 2024-2-29, 论文完成时间 = 2026-9 }
+\TYPE{date-leap: \nktget{答辩日期}}
+\TYPE{date-ym: \nktget{论文完成时间}}
+\nktset{ 论文完成时间 = 2026-09-15 }
+\TYPE{date-ym-drop-day: \nktget{论文完成时间}}
+\nktset{ 答辩日期 = 2026-02-29 }
+\nktset{ 答辩日期 = 2026-04-31 }
+\nktset{ 答辩日期 = 2026-13-01 }
+\nktset{ 答辩日期 = 0000-01-01 }
+\nktset{ 答辩日期 = \textbf{20}~26\textbf{年}5\textbf{月}25\textbf{日} }
+\nktset{ 论文完成时间 = 2026-02-29 }
+\nktset{ 论文完成时间 = 2026-13 }
+\TYPE{date-after-invalid: \nktget{答辩日期} / \nktget{论文完成时间}}
+\nktset{ 答辩日期 = {}, 论文完成时间 = {} }
+\TYPE{date-cleared: [\nktget{答辩日期}][\nktget{论文完成时间}]}
 \ExplSyntaxOff
 \TYPE{missing-key: \nktget{no-such-key}}
 \TYPE{spaced-path: \nktget{题名页 / 密级}}

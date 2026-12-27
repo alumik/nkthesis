@@ -5,7 +5,7 @@
 \documentclass[anonymous, lang=en]{nkthesis}
 \author{RealAuthor}
 \nktset{
-    论文题目（中文） = Anonymous Thesis Title,
+    论文题目（中文） = Preamble Thesis Title,
     学生姓名 = Secret Author,
 }
 \hypersetup{pdfauthor={Preamble Author}}
@@ -14,10 +14,8 @@
 \begin{document}
 \setbox0=\hbox{\heiti\bfseries\zihao{3}x\fangsong\zihao{-4}x\songti\zihao{5}x}
 \START
+\nktset{ 论文题目（中文） = Anonymous Thesis Title }
 \hypersetup{pdfauthor={Body Author}}
-\makeatletter
-\TYPE{pdftitle: \@pdftitle}
-\makeatother
 \maintitlepage
 \declarationpage
 \authorizationpage
@@ -33,6 +31,7 @@ Achievements.
 \end{curriculumvitae}
 \clearpage
 \makeatletter
+\TYPE{pdftitle: \@pdftitle}
 \TYPE{pdfauthor: \@pdfauthor}
 \makeatother
 \TYPE{cv-mark: \leftmark}

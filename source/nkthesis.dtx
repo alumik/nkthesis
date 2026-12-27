@@ -19,8 +19,8 @@
 %<class>\NeedsTeXFormat{LaTeX2e}[2024/11/01]
 %<class>\ProvidesExplClass
 %<class>    {nkthesis}
-%<class>    {2026/12/26}
-%<class>    {v2026b.2.1}
+%<class>    {2026/12/27}
+%<class>    {v2026b.3.0}
 %<class>    {Template for Master's and Doctoral Theses of Nankai University}
 %
 %<*driver>
@@ -80,7 +80,7 @@
 %     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
 %     \bool_if:nT, \bool_if:nTF,
 %     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str,
-%     \c_true_bool,
+%     \c_false_bool, \c_true_bool,
 %     \captionsetup,
 %     \ccwd, \centering,
 %     \cftbeforechapskip, \cftbeforefigskip, \cftbeforesecskip,
@@ -98,37 +98,43 @@
 %     \crefmiddlegroupconjunction, \crefmultiformat, \crefname,
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
 %     \crefrangeformat, \crefrangemultiformat,
-%     \cs_new:Nn, \cs_new:Npn, \cs_new_protected:Nn, \cs_new_protected:Npn,
+%     \cs_generate_variant:Nn, \cs_new:Nn, \cs_new:Npn,
+%     \cs_new_protected:Nn, \cs_new_protected:Npn,
 %     \cs_set:Npn, \cs_set_eq:cN, \cs_set_protected:Npn, \cs_set_protected:cpn,
 %     \ctexset,
 %     \dim_const:Nn, \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn,
 %     \dim_zero:N, \draw,
-%     \end, \ensuremath, \fancyfoot,
+%     \end, \ensuremath, \exp_last_unbraced:Ne, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_const:Nn, \fp_eval:n, \fp_use:N,
 %     \g_msg_module_type_prop, \geometry, \group_begin:,
 %     \group_end:, \hbox_set:Nn, \headrulewidth, \hfill, \hline,
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
-%     \int_compare:nNnTF, \int_gset:Nn, \int_new:N, \int_set:Nn, \intextsep,
+%     \int_case:nnF, \int_compare:nNnT, \int_compare:nNnTF,
+%     \int_compare_p:nNn, \int_eval:n, \int_gset:Nn, \int_mod:nn,
+%     \int_new:N, \int_set:Nn, \intextsep,
 %     \kern,
 %     \keys_define:nn, \keys_set:nn,
 %     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
 %     \linespread, \linewidth, \listfigurename, \listtablename,
-%     \makebox, \markboth, \mbox, \msg_error:nnnn, \msg_expandable_error:nnn,
-%     \msg_error:nn,
+%     \makebox, \markboth, \mbox, \msg_error:nn, \msg_error:nnnn,
+%     \msg_error:nnnnn, \msg_expandable_error:nnn,
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
-%     \newunicodechar, \nobreak, \noindent, \nouppercase, \null,
+%     \newunicodechar, \nobreak, \nobreakspace, \noindent, \nouppercase, \null,
 %     \numberline, \pagenumbering,
 %     \pagestyle, \par, \parbox, \parindent, \parskip,
-%     \prg_new_conditional:Npnn, \prg_return_false:, \prg_return_true:,
+%     \prg_new_conditional:Npnn, \prg_new_protected_conditional:Npnn,
+%     \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_gset_eq:NN, \prop_if_in:NnTF, \prop_item:Nn, \prop_map_inline:Nn,
 %     \prop_new:N, \prop_set_eq:NN, \protect,
-%     \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
+%     \q_stop, \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
-%     \scalebox, \selectfont, \setCJKfamilyfont, \setCJKmainfont,
+%     \regex_const:Nn, \regex_extract_once:NnNTF,
+%     \scalebox, \selectfont, \seq_item:Nn, \seq_new:N,
+%     \setCJKfamilyfont, \setCJKmainfont,
 %     \setCJKmonofont, \setCJKsansfont, \setcounter, \setlist, \setmainfont,
 %     \skip_horizontal:n, \skip_set:Nn, \skip_set:cn, \skip_vertical:n,
 %     \skip_zero:N, \skip_zero:c, \square,
@@ -142,9 +148,11 @@
 %     \thefigure, \thepage, \thesection, \thesubfigure, \thesubsection,
 %     \thesubtable, \thesubsubsection, \thetable, \thispagestyle,
 %     \tl_const:Nn, \tl_if_empty:eTF, \tl_if_empty:nTF,
-%     \tl_if_head_eq_meaning:nNTF, \tl_item:nn, \tl_use:N,
+%     \tl_if_empty:NTF, \tl_if_head_eq_meaning:nNTF, \tl_item:nn, \tl_new:N,
+%     \tl_set:Ne, \tl_to_str:n, \tl_use:N,
 %     \tocloftpagestyle, \underline, \use:c, \use_none:n,
-%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \zihao, \ziju,
+%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width,
+%     \zhdigits, \zhnumber, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
 % }
@@ -164,7 +172,7 @@
 %     \thanks{适用于《研究生学位论文写作规范（2026年9月修订版）》。}^^A
 % }
 % \author{钟震宇 \\ \texttt{zyzhong@mail.nankai.edu.cn}}
-% \date{2026/12/26\qquad v2026b.2.1}
+% \date{2026/12/27\qquad v2026b.3.0}
 % \maketitle
 %
 % \begin{abstract}
@@ -366,6 +374,8 @@
 % \end{function}
 %
 % \cs{nktset} 采用 \LaTeXiii 风格的键值设置，支持不同类型的选项与层次化的选项设置。
+% 论文题目与作者姓名会在首次出页前自动同步至 PDF 元信息，因此首次出页后再修改论文信息不会更新 PDF 元信息。
+% 所有日期字段均采用结构化 ISO 格式（\texttt{YYYY-MM-DD}，\texttt{论文完成时间} 还支持 \texttt{YYYY-MM}），由各页面按规范自动排版。
 %
 % 可配置的论文基本信息条目如下：
 %
@@ -519,14 +529,14 @@
 %     指本学科专业范畴下的研究方向。
 % \end{function}
 %
-% \begin{function}{论文完成时间}
+% \begin{function}[updated=2026/12/27]{论文完成时间}
 %     \begin{syntax}
-%         论文完成时间 = <日期>
+%         论文完成时间 = <YYYY-MM|YYYY-MM-DD>
 %     \end{syntax}
-%     中文大写格式的论文完成时间。
+%     论文完成时间，应填写论文提交评审的时间。
 %     展示于题名页最下方。
-%     默认值为“|\qquad{}|年|\qquad{}|月”。
-%     应填写论文提交评审的时间。
+%     默认值为空。
+%     支持 \texttt{YYYY-MM} 或 \texttt{YYYY-MM-DD} 格式（如 \texttt{2026-09} 或 \texttt{2026-09-15}）。
 % \end{function}
 %
 % \begin{function}{论文编号}
@@ -551,14 +561,13 @@
 %         \item[机密] 论文为机密类型。
 %     \end{optdesc}
 %
-% \begin{function}{非公开论文/保密期限/起始日期,非公开论文/保密期限/结束日期}
+% \begin{function}[updated=2026/12/27]{非公开论文/保密期限/起始日期,非公开论文/保密期限/结束日期}
 %     \begin{syntax}
-%         非公开论文/保密期限/起始日期 = <日期>
+%         非公开论文/保密期限/起始日期 = <YYYY-MM-DD>
 %     \end{syntax}
 %     《非公开学位论文标注说明》中的保密期限起始日期和结束日期。
-%
-%     默认值为“20|\qquad{}|年|\qquad{}|月|\qquad{}|日”。
-%     |\qquad{}| 仅用于默认值排版，实际填写时请写成例如“2025年06月29日”的形式。
+%     默认值为空。
+%     须填写合法的 \texttt{YYYY-MM-DD} 日期（如 \texttt{2026-06-29}）。
 % \end{function}
 %
 % \begin{function}{非公开论文/审批表编号}
@@ -569,14 +578,13 @@
 %     默认值为空。
 % \end{function}
 %
-% \begin{function}{非公开论文/批准日期}
+% \begin{function}[updated=2026/12/27]{非公开论文/批准日期}
 %     \begin{syntax}
-%         非公开论文/批准日期 = <日期>
+%         非公开论文/批准日期 = <YYYY-MM-DD>
 %     \end{syntax}
 %     《非公开学位论文标注说明》中的批准日期。
-%
-%     默认值为“20|\qquad{}|年|\qquad{}|月|\qquad{}|日”。
-%     |\qquad{}| 仅用于默认值排版，实际填写时请写成例如“2025年06月29日”的形式。
+%     默认值为空。
+%     须填写合法的 \texttt{YYYY-MM-DD} 日期（如 \texttt{2026-06-29}）。
 % \end{function}
 %
 % \begin{function}[added=2026/05/31]{原创性声明/电子签名路径}
@@ -596,14 +604,13 @@
 %     默认值为 7em。
 % \end{function}
 %
-% \begin{function}[added=2025/05/29]{原创性声明/签字日期}
+% \begin{function}[added=2025/05/29,updated=2026/12/27]{原创性声明/签字日期}
 %     \begin{syntax}
-%         原创性声明/签字日期 = <日期>
+%         原创性声明/签字日期 = <YYYY-MM-DD>
 %     \end{syntax}
 %     《南开大学学位论文原创性声明》中的签字日期。
-%
-%     默认值为“年|\qquad{}|月|\qquad{}|日”。
-%     |\qquad{}| 仅用于默认值排版，实际填写时请写成例如“2025年06月29日”的形式。
+%     默认值为空。
+%     须填写合法的 \texttt{YYYY-MM-DD} 日期（如 \texttt{2026-05-25}）。
 % \end{function}
 %
 % \begin{function}[added=2026/05/31]{授权书/电子签名路径}
@@ -640,14 +647,13 @@
 %     默认值为 7em。
 % \end{function}
 %
-% \begin{function}{授权书/签字日期}
+% \begin{function}[updated=2026/12/27]{授权书/签字日期}
 %     \begin{syntax}
-%         授权书/签字日期 = <日期>
+%         授权书/签字日期 = <YYYY-MM-DD>
 %     \end{syntax}
 %     《南开大学学位论文使用授权书》中的签字日期。
-%
-%     默认值为“20|\qquad{}|年|\qquad{}|月|\qquad{}|日”。
-%     |\qquad{}| 仅用于默认值排版，实际填写时请写成例如“2025年06月29日”的形式。
+%     默认值为空。
+%     须填写合法的 \texttt{YYYY-MM-DD} 日期（如 \texttt{2026-05-25}）。
 % \end{function}
 %
 % \begin{function}{学号,联系电话,电子邮箱,通讯地址}
@@ -661,21 +667,13 @@
 %     默认值为空。
 % \end{function}
 %
-% \begin{function}{答辩日期}
+% \begin{function}[updated=2026/12/27]{答辩日期}
 %     \begin{syntax}
-%         答辩日期 = <日期>
+%         答辩日期 = <YYYY-MM-DD>
 %     \end{syntax}
 %     答辩日期。
-%
-%     默认值为“|\textbf{|20|\qquad{}|年|\qquad{}|月|\qquad{}|日|}|”。
-%     实际填写时的格式如下：
-%
-%     \begin{nkthesisexam}
-%     \textbf{20}~XX\textbf{年}XX\textbf{月}XX\textbf{日}
-%     \end{nkthesisexam}
-%
-%     注意其中的空格和字体加粗。
-%     |\qquad{}| 仅用于默认值排版，实际填写时请写成例如“2025年06月29日”的形式。
+%     默认值为空。
+%     须填写合法的 \texttt{YYYY-MM-DD} 日期（如 \texttt{2026-05-25}）。
 % \end{function}
 %
 % \begin{function}{作者信息/备注}
@@ -1348,6 +1346,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_info_gset:nn
     { \prop_gput:Nnn \g_@@_info_prop {#1} {#2} }
+\cs_generate_variant:Nn \@@_info_gset:nn { nV }
 \cs_new:Nn \@@_info_item:n
     { \prop_item:Nn \g_@@_info_prop {#1} }
 %    \end{macrocode}
@@ -1357,7 +1356,7 @@
 %
 % \begin{macro}{\nktset}
 %
-% \changes{v2026b.2}{2026/12/26}{学位组合校验失败时回滚修改，避免非法状态残留导致后续调用重复报错。}
+% \changes{v2026b.3}{2026/12/26}{学位组合校验失败时回滚修改，避免非法状态残留导致后续调用重复报错。}
 %
 %    \begin{macrocode}
 \NewDocumentCommand \nktset { m }
@@ -1656,6 +1655,228 @@
 %    \end{macrocode}
 % \end{variable}
 %
+% \changes{v2026b.3}{2026/12/26}{将日期占位符提取为常量。}
+%
+% \begin{variable}
+%   {
+%     \c_@@_date_placeholder_tl,
+%     \c_@@_short_date_placeholder_tl,
+%     \c_@@_year_month_placeholder_tl
+%   }
+%
+% 特殊页面中日期字段留空时使用的占位符常量。
+%
+%    \begin{macrocode}
+\tl_const:Nn \c_@@_date_placeholder_tl { 20 \qquad 年 \qquad 月 \qquad 日 }
+\tl_const:Nn \c_@@_short_date_placeholder_tl { 年 \qquad 月 \qquad 日     }
+\tl_const:Nn \c_@@_year_month_placeholder_tl { \qquad 年 \qquad 月        }
+%    \end{macrocode}
+% \end{variable}
+%
+% \changes{v2026b.3}{2026/12/27}{将所有日期字段改为结构化 ISO 日期输入并增加校验，由各页面按写作规范自动格式化。}
+%
+% \begin{variable}
+%   {
+%     \c_@@_date_regex,
+%     \l_@@_date_parts_seq,
+%     \l_@@_date_year_tl,
+%     \l_@@_date_month_int,
+%     \l_@@_date_day_tl,
+%     \l_@@_date_normalized_tl
+%   }
+%
+% 正则表达式统一提取年、月、日；年份保留四位，未提供日时为空。
+%
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_date_regex
+    { \A (\d{4}) - (\d{1,2}) (?: - (\d{1,2}) )? \Z }
+\seq_new:N \l_@@_date_parts_seq
+\tl_new:N  \l_@@_date_year_tl
+\int_new:N \l_@@_date_month_int
+\tl_new:N  \l_@@_date_day_tl
+\tl_new:N  \l_@@_date_normalized_tl
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}
+%   {
+%     \@@_days_in_month:nn,
+%     \@@_pad_two:n,
+%     \@@_date_parse:nNTF,
+%     \@@_date_error:nnN,
+%     \@@_date_gset:nnN
+%   }
+%
+% 校验并规范化写入结构化日期。完整日期键仅接受合法的 \texttt{YYYY-MM-DD}（月、日允许
+% 省略前导零）或空值；\texttt{论文完成时间} 还接受 \texttt{YYYY-MM}，若提供含日
+% 的合法日期则在校验通过后静默丢弃日，统一规范存储为 \texttt{YYYY-MM}。
+%
+%    \begin{macrocode}
+\msg_new:nnn { nkthesis } { invalid-date }
+    {
+        Invalid~date~'\tl_to_str:n {#2}'~for~key~'#1'.~
+        Expected~#3~with~a~valid~calendar~date,~or~an~empty~value.
+    }
+\cs_new:Nn \@@_days_in_month:nn
+    {
+        \int_case:nnF {#2}
+            {
+                { 4  } { 30 }
+                { 6  } { 30 }
+                { 9  } { 30 }
+                { 11 } { 30 }
+                { 2  }
+                    {
+                        \bool_if:nTF
+                            {
+                                (
+                                    \int_compare_p:nNn
+                                        { \int_mod:nn {#1} { 4 } } = { 0 }
+                                    &&
+                                    ! \int_compare_p:nNn
+                                        { \int_mod:nn {#1} { 100 } } = { 0 }
+                                )
+                                ||
+                                \int_compare_p:nNn
+                                    { \int_mod:nn {#1} { 400 } } = { 0 }
+                            }
+                            { 29 }
+                            { 28 }
+                    }
+            }
+            { 31 }
+    }
+\cs_new:Nn \@@_pad_two:n
+    {
+        \int_compare:nNnT {#1} < { 10 } { 0 }
+        \int_eval:n {#1}
+    }
+\prg_new_protected_conditional:Npnn \@@_date_parse:nN #1#2 { TF }
+    {
+        \regex_extract_once:NnNTF \c_@@_date_regex {#1} \l_@@_date_parts_seq
+            {
+                \tl_set:Ne \l_@@_date_year_tl
+                    { \seq_item:Nn \l_@@_date_parts_seq { 2 } }
+                \int_set:Nn \l_@@_date_month_int
+                    { \seq_item:Nn \l_@@_date_parts_seq { 3 } }
+                \tl_set:Ne \l_@@_date_day_tl
+                    { \seq_item:Nn \l_@@_date_parts_seq { 4 } }
+                \bool_if:nTF
+                    {
+                        \int_compare_p:nNn { \l_@@_date_year_tl } > { 0 }
+                        &&
+                        \int_compare_p:nNn { \l_@@_date_month_int } > { 0 }
+                        &&
+                        \int_compare_p:nNn { \l_@@_date_month_int } < { 13 }
+                        &&
+                        \tl_if_empty:NTF \l_@@_date_day_tl
+                            { #2 }
+                            {
+                                \int_compare_p:nNn
+                                    { \l_@@_date_day_tl } > { 0 }
+                                &&
+                                ! \int_compare_p:nNn { \l_@@_date_day_tl } >
+                                    {
+                                        \@@_days_in_month:nn
+                                            { \l_@@_date_year_tl }
+                                            { \l_@@_date_month_int }
+                                    }
+                            }
+                    }
+                    {
+                        \tl_set:Ne \l_@@_date_normalized_tl
+                            {
+                                \l_@@_date_year_tl
+                                -
+                                \@@_pad_two:n { \l_@@_date_month_int }
+                                \bool_if:NF #2
+                                    { - \@@_pad_two:n { \l_@@_date_day_tl } }
+                            }
+                        \prg_return_true:
+                    }
+                    { \prg_return_false: }
+            }
+            { \prg_return_false: }
+    }
+\cs_new_protected:Nn \@@_date_error:nnN
+    {
+        \bool_if:NTF #3
+            {
+                \msg_error:nnnnn { nkthesis } { invalid-date } {#1} {#2}
+                    { 'YYYY-MM'~or~'YYYY-MM-DD' }
+            }
+            {
+                \msg_error:nnnnn { nkthesis } { invalid-date } {#1} {#2}
+                    { 'YYYY-MM-DD' }
+            }
+    }
+\cs_new_protected:Nn \@@_date_gset:nnN
+    {
+        \tl_if_empty:nTF {#2}
+            { \@@_info_gset:nn {#1} { } }
+            {
+                \@@_date_parse:nNTF {#2} #3
+                    { \@@_info_gset:nV {#1} \l_@@_date_normalized_tl }
+                    { \@@_date_error:nnN {#1} {#2} #3 }
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}
+%   {
+%     \@@_date_format_zh_ym:w,
+%     \@@_date_print_zh_ym:nN,
+%     \@@_date_format_plain:w,
+%     \@@_date_print_plain:nN,
+%     \@@_date_format_bold:w,
+%     \@@_date_print_bold:nN
+%   }
+%
+% 各特殊页面按规范渲染日期字段；留空时自动输出对应的日期占位符。
+%
+%    \begin{macrocode}
+\cs_new:Npn \@@_date_format_zh_ym:w #1-#2 \q_stop
+    { \zhdigits {#1} 年 \zhnumber { \int_eval:n {#2} } 月 }
+\cs_new_protected:Nn \@@_date_print_zh_ym:nN
+    {
+        \tl_if_empty:eTF { \@@_info_item:n {#1} }
+            { \tl_use:N #2 }
+            {
+                \exp_last_unbraced:Ne \@@_date_format_zh_ym:w
+                    { \@@_info_item:n {#1} } \q_stop
+            }
+    }
+\cs_new:Npn \@@_date_format_plain:w #1-#2-#3 \q_stop
+    { #1 年 \int_eval:n {#2} 月 \int_eval:n {#3} 日 }
+\cs_new_protected:Nn \@@_date_print_plain:nN
+    {
+        \tl_if_empty:eTF { \@@_info_item:n {#1} }
+            { \tl_use:N #2 }
+            {
+                \exp_last_unbraced:Ne \@@_date_format_plain:w
+                    { \@@_info_item:n {#1} } \q_stop
+            }
+    }
+\cs_new:Npn \@@_date_format_bold:w #1#2#3#4-#5-#6 \q_stop
+    {
+        \textbf { #1 #2 } \nobreakspace #3 #4
+        \textbf { 年 } \int_eval:n {#5}
+        \textbf { 月 } \int_eval:n {#6}
+        \textbf { 日 }
+    }
+\cs_new_protected:Nn \@@_date_print_bold:nN
+    {
+        \tl_if_empty:eTF { \@@_info_item:n {#1} }
+            { \textbf { \tl_use:N #2 } }
+            {
+                \exp_last_unbraced:Ne \@@_date_format_bold:w
+                    { \@@_info_item:n {#1} } \q_stop
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
 % \changes{v2026.7}{2026/08/13}{将《匿名评阅封面》的论文类别名称集中定义，避免与键值选项列表各自维护而产生偏差。}
 %
 % \subsubsection{论文基本信息}
@@ -1749,22 +1970,15 @@
         一级学科或专业学位类别,
         二级学科或专业领域,
         研究方向,
-        论文完成时间,
         论文编号,
-        非公开论文/保密期限/起始日期,
-        非公开论文/保密期限/结束日期,
         非公开论文/审批表编号,
-        非公开论文/批准日期,
         原创性声明/电子签名路径,
         原创性声明/电子签名宽度,
-        原创性声明/签字日期,
         授权书/电子签名路径,
         授权书/电子签名宽度,
         授权书/导师电子签名路径,
         授权书/导师电子签名宽度,
-        授权书/签字日期,
         学号,
-        答辩日期,
         联系电话,
         电子邮箱,
         通讯地址,
@@ -1778,60 +1992,59 @@
                 #1 .initial:n = { },
             }
     }
+\clist_map_inline:nn
+    {
+        非公开论文/保密期限/起始日期,
+        非公开论文/保密期限/结束日期,
+        非公开论文/批准日期,
+        原创性声明/签字日期,
+        授权书/签字日期,
+        答辩日期,
+    }
+    {
+        \keys_define:nn { nkthesis / info }
+            {
+                #1 .code:n =
+                    \@@_date_gset:nnN {#1} {##1} \c_false_bool,
+                #1 .value_required:n = true,
+                #1 .initial:n = { },
+            }
+    }
 %    \end{macrocode}
 %
 % 补充上述键的默认值，以及需要限定取值范围的键。
 %
-% \changes{v2026b.2}{2026/12/26}{将日期占位符提取为常量。}
-%
-% \begin{variable}
-%   {
-%     \c_@@_date_placeholder_tl,
-%     \c_@@_short_date_placeholder_tl,
-%     \c_@@_year_month_placeholder_tl
-%   }
-%    \begin{macrocode}
-\tl_const:Nn \c_@@_date_placeholder_tl { 20 \qquad 年 \qquad 月 \qquad 日 }
-\tl_const:Nn \c_@@_short_date_placeholder_tl { 年 \qquad 月 \qquad 日 }
-\tl_const:Nn \c_@@_year_month_placeholder_tl { \qquad 年 \qquad 月    }
-%    \end{macrocode}
-% \end{variable}
+% \changes{v2026b.2}{2026/12/27}{移除日期键在键值表中的占位符初值，统一在特殊页面排版阶段按空值回退。}
 %
 %    \begin{macrocode}
 \keys_define:nn { nkthesis / info }
     {
-        学校代码                     .initial:n  = 10055,
-        题名页/密级                  .initial:n  = 公开,
-        题名页/论文题目字号          .initial:n  = 2,
-        论文完成时间                 .initial:V  =
-            \c_@@_year_month_placeholder_tl,
-        非公开论文/保密期限/起始日期 .initial:V  = \c_@@_date_placeholder_tl,
-        非公开论文/保密期限/结束日期 .initial:V  = \c_@@_date_placeholder_tl,
-        非公开论文/批准日期          .initial:V  = \c_@@_date_placeholder_tl,
-        原创性声明/电子签名宽度      .initial:n  = 7em,
-        原创性声明/签字日期          .initial:V  =
-            \c_@@_short_date_placeholder_tl,
-        授权书/电子签名宽度          .initial:n  = 7em,
-        授权书/导师电子签名宽度      .initial:n  = 7em,
-        授权书/签字日期              .initial:V  = \c_@@_date_placeholder_tl,
-        答辩日期                     .initial:n  =
-            { \textbf { \tl_use:N \c_@@_date_placeholder_tl } },
-        学位层次                     .choices:nn =
+        论文完成时间            .code:n     =
+            \@@_date_gset:nnN { 论文完成时间 } {#1} \c_true_bool,
+        论文完成时间            .value_required:n = true,
+        论文完成时间            .initial:n  = { },
+        学校代码                .initial:n  = 10055,
+        题名页/密级             .initial:n  = 公开,
+        题名页/论文题目字号     .initial:n  = 2,
+        原创性声明/电子签名宽度 .initial:n  = 7em,
+        授权书/电子签名宽度     .initial:n  = 7em,
+        授权书/导师电子签名宽度 .initial:n  = 7em,
+        学位层次                .choices:nn =
             { 硕士, 博士 }
             { \@@_info_gset:nn { 学位层次 } {#1} },
-        学位层次                     .initial:n  = 硕士,
-        学位类型                     .choices:nn =
+        学位层次                .initial:n  = 硕士,
+        学位类型                .choices:nn =
             { 学术, 专业 }
             { \@@_info_gset:nn { 学位类型 } {#1} },
-        学位类型                     .initial:n  = 学术,
-        是否同等学力                 .choices:nn =
+        学位类型                .initial:n  = 学术,
+        是否同等学力            .choices:nn =
             { 否, 是 }
             { \@@_info_gset:nn { 是否同等学力 } {#1} },
-        是否同等学力                 .initial:n  = 否,
-        非公开论文/申请密级          .choices:nn =
+        是否同等学力            .initial:n  = 否,
+        非公开论文/申请密级     .choices:nn =
             { 公开, 限制, 秘密, 机密 }
             { \@@_info_gset:nn { 非公开论文/申请密级 } {#1} },
-        非公开论文/申请密级          .initial:n  = 公开,
+        非公开论文/申请密级     .initial:n  = 公开,
     }
 %    \end{macrocode}
 %
@@ -1959,6 +2172,7 @@
 %
 % \changes{v2026.7}{2026/09/14}{自动添加作者和标题等 PDF 元信息。}
 % \changes{v2026b.2}{2026/12/25}{匿名评阅模式下在首页出页前清空 PDF 作者元信息，避免被用户意外重新写入。}
+% \changes{v2026b.3}{2026/12/27}{将 PDF 标题与作者元信息的同步时机推迟，确保正文中调用 \cs{nktset} 的修改也能生效。}
 %
 %    \begin{macrocode}
 \msg_new:nnn { nkthesis } { anonymous-forbidden }
@@ -1975,28 +2189,28 @@
     {
         Environment~'#1'~may~expose~personal~information~in~anonymous~mode.
     }
-\AddToHook { begindocument } [ nkthesis/metadata ]
+\AddToHook { shipout/firstpage } [ nkthesis/metadata ]
     {
         \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
         \bool_if:NTF \g_@@_anonymous_bool
-            {
-                \AddToHook { shipout/firstpage } [ nkthesis/anonymous ]
-                    { \hypersetup { pdfauthor = { } } }
-                \DeclareHookRule { shipout/firstpage }
-                    { nkthesis/anonymous } { before } { hyperref }
-                \IfDocumentMetadataT
-                    {
-                        \AddToHook { shipout/lastpage } [ nkthesis/anonymous ]
-                            { \hypersetup { pdfauthor = { } } }
-                        \DeclareHookRule { shipout/lastpage }
-                            { nkthesis/anonymous } { after }
-                            { latex-lab-testphase-title }
-                        \DeclareHookRule { shipout/lastpage }
-                            { nkthesis/anonymous } { before }
-                            { pdfmanagement-testphase }
-                    }
-            }
+            { \hypersetup { pdfauthor = { } } }
             { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
+    }
+\DeclareHookRule { shipout/firstpage }
+    { nkthesis/metadata } { before } { hyperref }
+\IfDocumentMetadataT
+    {
+        \bool_if:NT \g_@@_anonymous_bool
+            {
+                \AddToHook { shipout/lastpage } [ nkthesis/anonymous ]
+                    { \hypersetup { pdfauthor = { } } }
+                \DeclareHookRule { shipout/lastpage }
+                    { nkthesis/anonymous } { after }
+                    { latex-lab-testphase-title }
+                \DeclareHookRule { shipout/lastpage }
+                    { nkthesis/anonymous } { before }
+                    { pdfmanagement-testphase }
+            }
     }
 %    \end{macrocode}
 %
@@ -3207,9 +3421,9 @@
                 \zihao { 4 }
                 南开大学研究生院
                 \par
-                \tl_if_empty:eTF { \@@_info_item:n { 论文完成时间 } }
-                    { \tl_use:N \c_@@_year_month_placeholder_tl }
-                    { \@@_info_item:n { 论文完成时间 } }
+                \@@_date_print_zh_ym:nN
+                    { 论文完成时间 }
+                    \c_@@_year_month_placeholder_tl
                 \par
             }
         \end { center }
@@ -3337,7 +3551,7 @@
 %
 % \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
 % \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
-% \changes{v2026b.2}{2026/12/26}{统一论文信息表的竖线与总宽度常量，末列改用尺寸表达式计算以消除行宽偏差。}
+% \changes{v2026b.3}{2026/12/26}{统一论文信息表的竖线与总宽度常量，末列改用尺寸表达式计算以消除行宽偏差。}
 %
 % \begin{macro}{\declarationpage}
 %
@@ -3398,9 +3612,9 @@
                     }
             }
         \hfill
-        \tl_if_empty:eTF { \@@_info_item:n { 原创性声明/签字日期 } }
-            { \tl_use:N \c_@@_short_date_placeholder_tl }
-            { \@@_info_item:n { 原创性声明/签字日期 } }
+        \@@_date_print_plain:nN
+            { 原创性声明/签字日期 }
+            \c_@@_short_date_placeholder_tl
         \hspace* { \ccwd }
         \par
         \vspace { -0.4\baselineskip }
@@ -3533,11 +3747,13 @@
                                         \tl_use:N \c_@@_date_placeholder_tl
                                     }
                                     {
-                                        \@@_info_item:n
+                                        \@@_date_print_plain:nN
                                             { 非公开论文/保密期限/起始日期 }
+                                            \c_@@_date_placeholder_tl
                                         至
-                                        \@@_info_item:n
+                                        \@@_date_print_plain:nN
                                             { 非公开论文/保密期限/结束日期 }
+                                            \c_@@_date_placeholder_tl
                                     }
                             } \\
                         \hline
@@ -3570,7 +3786,11 @@
                                     { \@@_info_item:n { 非公开论文/申请密级 } }
                                     { 公开 }
                                     { \tl_use:N \c_@@_date_placeholder_tl }
-                                    { \@@_info_item:n { 非公开论文/批准日期 } }
+                                    {
+                                        \@@_date_print_plain:nN
+                                            { 非公开论文/批准日期 }
+                                            \c_@@_date_placeholder_tl
+                                    }
                             } \\
                         \hline
                     \end { tabular }
@@ -3724,9 +3944,9 @@
                 }
             \par
             \hfill
-            \tl_if_empty:eTF { \@@_info_item:n { 授权书/签字日期 } }
-                { \tl_use:N \c_@@_date_placeholder_tl }
-                { \@@_info_item:n { 授权书/签字日期 } }
+            \@@_date_print_plain:nN
+                { 授权书/签字日期 }
+                \c_@@_date_placeholder_tl
             \par
         }
         \par
@@ -3783,12 +4003,9 @@
                         }
                         { 6.4mm } { 1.9mm } { s }
                         {
-                            \tl_if_empty:eTF { \@@_info_item:n { 答辩日期 } }
-                                {
-                                    \textbf
-                                        { \tl_use:N \c_@@_date_placeholder_tl }
-                                }
-                                { \@@_info_item:n { 答辩日期 } }
+                            \@@_date_print_bold:nN
+                                { 答辩日期 }
+                                \c_@@_date_placeholder_tl
                         } \\
                     \hline
                     \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
