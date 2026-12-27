@@ -1,0 +1,368 @@
+% Regression test (log-based): display math vertical spacing across all four
+% blank-line combinations (before/after), short vs. long preceding lines,
+% multi-line display environments, \intertext / \shortintertext line-spacing
+% restoration, inline aligned, list items, and non-zero \parskip.
+% Values are kept ASCII so the .tlg stays readable.
+\input{regression-test.tex}
+\documentclass{nkthesis}
+\ExplSyntaxOn
+\prop_new:N \g_test_y_prop
+\prop_new:N \g_test_x_prop
+\prop_new:N \g_test_cnt_prop
+\dim_new:N  \l_test_dy_dim
+\dim_new:N  \l_test_target_dim
+\dim_new:N  \l_test_body_dim
+\dim_new:N  \l_test_math_dim
+\dim_new:N  \l_test_disp_dim
+\dim_new:N  \l_test_short_it_dim
+\dim_new:N  \l_test_indent_dim
+\int_new:N  \l_test_eq_start_int
+
+\cs_new_protected:Npn \test_record_pos:nnn #1#2#3
+    {
+        \prop_gput:Nnn \g_test_y_prop {#1} { #2 sp }
+        \prop_gput:Nnn \g_test_x_prop {#1} { #3 sp }
+    }
+\cs_new_eq:NN \testpos \test_record_pos:nnn
+
+\cs_new_protected:Npn \test_record_cnt:nn #1#2
+    { \prop_gput:Nnn \g_test_cnt_prop {#1} {#2} }
+\cs_new_eq:NN \testcnt \test_record_cnt:nn
+
+\cs_new_protected:Npn \test_eq_begin:
+    { \int_set:Nn \l_test_eq_start_int { \value{equation} } }
+
+\cs_new_protected:Npn \test_eq_end:n #1
+    {
+        \iow_shipout_x:cn { @auxout }
+            {
+                \exp_not:N \testcnt {#1}
+                    { \int_eval:n { \value{equation} - \l_test_eq_start_int } }
+            }
+    }
+
+\cs_new_protected:Npn \markpos #1
+    {
+        \mode_if_vertical:T { \leavevmode }
+        \pdfsavepos
+        \iow_shipout_x:cn { @auxout }
+            {
+                \exp_not:N \testpos {#1}
+                    { \the \pdflastypos }
+                    { \the \pdflastxpos }
+            }
+    }
+
+\cs_new:Npn \test_get_dim:Nn #1#2
+    {
+        \prop_if_in:NnTF #1 {#2}
+            { \prop_item:Nn #1 {#2} }
+            { 0pt }
+    }
+
+\cs_new_protected:Npn \test_assert_dy:nnn #1#2#3
+    {
+        \dim_set:Nn \l_test_dy_dim
+            {
+                \test_get_dim:Nn \g_test_y_prop {#1}
+                - \test_get_dim:Nn \g_test_y_prop {#2}
+            }
+        \dim_set:Nn \l_test_target_dim {#3}
+        \TYPE
+            {
+                dy(#1->#2):~
+                ok =
+                    \dim_compare:nNnTF
+                        { \dim_abs:n { \l_test_dy_dim - \l_test_target_dim } }
+                        < { 0.05pt }
+                        { true } { false }
+            }
+    }
+
+\cs_new_protected:Npn \test_assert_dx:nnn #1#2#3
+    {
+        \dim_set:Nn \l_test_dy_dim
+            {
+                \test_get_dim:Nn \g_test_x_prop {#2}
+                - \test_get_dim:Nn \g_test_x_prop {#1}
+            }
+        \dim_set:Nn \l_test_target_dim {#3}
+        \TYPE
+            {
+                dx(#1->#2):~
+                ok =
+                    \dim_compare:nNnTF
+                        { \dim_abs:n { \l_test_dy_dim - \l_test_target_dim } }
+                        < { 0.05pt }
+                        { true } { false }
+            }
+    }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\dim_set:Nn \l_test_body_dim     { 20bp }
+\dim_set:Nn \l_test_math_dim     { 15.5625bp }
+\dim_set:Nn \l_test_disp_dim     { 20bp + 12pt }
+\dim_set:Nn \l_test_short_it_dim { 20bp + 3pt }
+\dim_set:Nn \l_test_indent_dim   { \parindent }
+\clist_map_inline:nn { nn, bn, nb, bb }
+    {
+        \test_assert_dy:nnn { eq_s_#1_pre } { eq_s_#1_eq }   { \l_test_disp_dim }
+        \test_assert_dy:nnn { eq_s_#1_eq }  { eq_s_#1_post } { \l_test_disp_dim }
+        \test_assert_dy:nnn { eq_l_#1_pre } { eq_l_#1_eq }   { \l_test_disp_dim }
+        \test_assert_dy:nnn { eq_l_#1_eq }  { eq_l_#1_post } { \l_test_disp_dim }
+        \test_assert_dy:nnn { al_#1_pre }   { al_#1_eq1 }    { \l_test_disp_dim }
+        \test_assert_dy:nnn { al_#1_eq1 }   { al_#1_eq2 }    { \l_test_math_dim }
+        \test_assert_dy:nnn { al_#1_eq2 }   { al_#1_post }   { \l_test_disp_dim }
+    }
+% Paragraph indentation preserved after blank line only
+\test_assert_dx:nnn { eq_s_nn_post } { eq_s_bn_post } { 0pt }
+\test_assert_dx:nnn { eq_s_nn_post } { eq_s_nb_post } { \l_test_indent_dim }
+\test_assert_dx:nnn { eq_s_nn_post } { eq_s_bb_post } { \l_test_indent_dim }
+% gather, multline, \[...\]
+\test_assert_dy:nnn { ga_pre }  { ga_eq1 }  { \l_test_disp_dim }
+\test_assert_dy:nnn { ga_eq1 }  { ga_eq2 }  { \l_test_math_dim }
+\test_assert_dy:nnn { ga_eq2 }  { ga_post } { \l_test_disp_dim }
+\test_assert_dy:nnn { ml_pre }  { ml_eq1 }  { \l_test_disp_dim }
+\test_assert_dy:nnn { ml_eq1 }  { ml_eq2 }  { \l_test_math_dim }
+\test_assert_dy:nnn { ml_eq2 }  { ml_post } { \l_test_disp_dim }
+\test_assert_dy:nnn { br_pre }  { br_eq }   { \l_test_disp_dim }
+\test_assert_dy:nnn { br_eq }   { br_post } { \l_test_disp_dim }
+% \intertext and \shortintertext
+\test_assert_dy:nnn { it_pre }  { it_eq1 }  { \l_test_disp_dim }
+\test_assert_dy:nnn { it_eq1 }  { it_eq2 }  { \l_test_math_dim }
+\test_assert_dy:nnn { it_eq2 }  { it_one }  { \l_test_disp_dim }
+\test_assert_dy:nnn { it_one }  { it_eq3 }  { \l_test_disp_dim }
+\test_assert_dy:nnn { it_t1 }   { it_t2 }   { \l_test_body_dim }
+\test_assert_dy:nnn { it_t2 }   { it_eq4 }  { \l_test_disp_dim }
+\test_assert_dy:nnn { it_eq4 }  { sit_one } { \l_test_short_it_dim }
+\test_assert_dy:nnn { sit_one } { it_eq5 }  { \l_test_short_it_dim }
+\test_assert_dy:nnn { sit_t1 }  { sit_t2 }  { \l_test_body_dim }
+\test_assert_dy:nnn { sit_t2 }  { it_eq6 }  { \l_test_short_it_dim }
+\test_assert_dy:nnn { it_eq6 }  { it_post } { \l_test_disp_dim }
+% Inline aligned, list item, non-zero \parskip
+\test_assert_dy:nnn { inl_1 }    { inl_2 }    { \l_test_math_dim }
+\test_assert_dy:nnn { item1 }    { item2_eq } { \l_test_body_dim + \l_test_disp_dim }
+\test_assert_dy:nnn { item2_eq } { item3 }    { \l_test_disp_dim }
+\test_assert_dx:nnn { item1 }    { item3 }    { 0pt }
+\test_assert_dy:nnn { ps_pre }   { ps_eq }    { \l_test_disp_dim + 10pt }
+\test_assert_dy:nnn { ps_eq }    { ps_post }  { \l_test_disp_dim + 10pt }
+% Tall display formulas (hitting \lineskip): symmetric 12pt + 1pt gap above & below
+\test_assert_dy:nnn { teq_pre }  { teq_eq }   { 40pt }
+\test_assert_dy:nnn { teq_eq }   { teq_post } { 48pt }
+\test_assert_dy:nnn { tal_pre }  { tal_eq1 }  { 40pt }
+\test_assert_dy:nnn { tal_eq2 }  { tal_post } { 48pt }
+% Equation count with \\ before \intertext and \shortintertext (must be 3, not 5)
+\TYPE { eqcnt(align-it)   = \prop_item:Nn \g_test_cnt_prop { align-it   } }
+\TYPE { eqcnt(gather-it)  = \prop_item:Nn \g_test_cnt_prop { gather-it  } }
+\TYPE { eqcnt(alignat-it) = \prop_item:Nn \g_test_cnt_prop { alignat-it } }
+\ExplSyntaxOff
+\OMIT
+\mainmatter
+\chapter{Math Spacing}
+
+% 1. equation: short preceding line, 4 blank-line combinations
+Short A.\markpos{eq_s_nn_pre}
+\begin{equation}
+    a = b \markpos{eq_s_nn_eq}
+\end{equation}
+\markpos{eq_s_nn_post}Post text.
+
+Short B.\markpos{eq_s_bn_pre}
+
+\begin{equation}
+    a = b \markpos{eq_s_bn_eq}
+\end{equation}
+\markpos{eq_s_bn_post}Post text.
+
+Short C.\markpos{eq_s_nb_pre}
+\begin{equation}
+    a = b \markpos{eq_s_nb_eq}
+\end{equation}
+
+\markpos{eq_s_nb_post}Post text.
+
+Short D.\markpos{eq_s_bb_pre}
+
+\begin{equation}
+    a = b \markpos{eq_s_bb_eq}
+\end{equation}
+
+\markpos{eq_s_bb_post}Post text.
+
+\clearpage
+% 2. equation: long preceding line, 4 blank-line combinations
+This is a sufficiently long line of body text to exceed the normal threshold before a display equation.\markpos{eq_l_nn_pre}
+\begin{equation}
+    a = b \markpos{eq_l_nn_eq}
+\end{equation}
+\markpos{eq_l_nn_post}Post text.
+
+This is a sufficiently long line of body text to exceed the normal threshold before a display equation.\markpos{eq_l_bn_pre}
+
+\begin{equation}
+    a = b \markpos{eq_l_bn_eq}
+\end{equation}
+\markpos{eq_l_bn_post}Post text.
+
+This is a sufficiently long line of body text to exceed the normal threshold before a display equation.\markpos{eq_l_nb_pre}
+\begin{equation}
+    a = b \markpos{eq_l_nb_eq}
+\end{equation}
+
+\markpos{eq_l_nb_post}Post text.
+
+This is a sufficiently long line of body text to exceed the normal threshold before a display equation.\markpos{eq_l_bb_pre}
+
+\begin{equation}
+    a = b \markpos{eq_l_bb_eq}
+\end{equation}
+
+\markpos{eq_l_bb_post}Post text.
+
+\clearpage
+% 3. align: 4 blank-line combinations
+Short A.\markpos{al_nn_pre}
+\begin{align}
+    a &= b + c, \markpos{al_nn_eq1} \\
+    d &= e + f. \markpos{al_nn_eq2}
+\end{align}
+\markpos{al_nn_post}Post text.
+
+Short B.\markpos{al_bn_pre}
+
+\begin{align}
+    a &= b + c, \markpos{al_bn_eq1} \\
+    d &= e + f. \markpos{al_bn_eq2}
+\end{align}
+\markpos{al_bn_post}Post text.
+
+Short C.\markpos{al_nb_pre}
+\begin{align}
+    a &= b + c, \markpos{al_nb_eq1} \\
+    d &= e + f. \markpos{al_nb_eq2}
+\end{align}
+
+\markpos{al_nb_post}Post text.
+
+Short D.\markpos{al_bb_pre}
+
+\begin{align}
+    a &= b + c, \markpos{al_bb_eq1} \\
+    d &= e + f. \markpos{al_bb_eq2}
+\end{align}
+
+\markpos{al_bb_post}Post text.
+
+\clearpage
+% 4. gather, multline, \[...\]
+Lead.\markpos{ga_pre}
+
+\begin{gather}
+    a = b + c, \markpos{ga_eq1} \\
+    d = e + f. \markpos{ga_eq2}
+\end{gather}
+
+\markpos{ga_post}Trail.
+
+Lead.\markpos{ml_pre}
+
+\begin{multline}
+    a + b + c + d \markpos{ml_eq1} \\
+    = e + f + g + h. \markpos{ml_eq2}
+\end{multline}
+
+\markpos{ml_post}Trail.
+
+Lead.\markpos{br_pre}
+
+\[
+    \alpha + \beta = \gamma \markpos{br_eq}
+\]
+
+\markpos{br_post}Trail.
+
+\clearpage
+% 5. \intertext & \shortintertext
+Lead.\markpos{it_pre}
+\begin{align}
+    a &= b + c, \markpos{it_eq1} \\
+    d &= e + f, \markpos{it_eq2}
+\intertext{\markpos{it_one}Single-line intertext.}
+    g &= h + i, \markpos{it_eq3}
+\intertext{\markpos{it_t1}First line of intertext paragraph with enough text to wrap onto a second line for measuring exact body spacing.\markpos{it_t2}}
+    j &= k + l, \markpos{it_eq4}
+\shortintertext{\markpos{sit_one}Single-line shortintertext.}
+    m &= n + o, \markpos{it_eq5}
+\shortintertext{\markpos{sit_t1}First line of shortintertext paragraph with enough text to wrap onto a second line for measuring exact body spacing.\markpos{sit_t2}}
+    p &= q + r. \markpos{it_eq6}
+\end{align}
+\markpos{it_post}Trail.
+
+\clearpage
+% 6. Inline aligned, list item with display equation, non-zero \parskip
+Given \( \begin{aligned} x &= 1, \markpos{inl_1} \\ y &= 2, \markpos{inl_2} \end{aligned} \) we conclude.
+
+\begin{itemize}
+\item \markpos{item1}First item.
+\item \begin{equation} u + v = w \markpos{item2_eq} \end{equation}
+\item \markpos{item3}Third item.
+\end{itemize}
+
+\setlength{\parskip}{10pt}
+Non-zero parskip paragraph.\markpos{ps_pre}
+
+\begin{equation}
+    p + q = r \markpos{ps_eq}
+\end{equation}
+
+\markpos{ps_post}Following paragraph.
+
+\clearpage
+\setlength{\parskip}{0pt}
+% 7. Tall display formulas (ht = 25pt, dp = 25pt; pre depth = 2pt, post height = 10pt)
+\noindent\rule[-2pt]{1pt}{2pt}\markpos{teq_pre}
+\begin{equation}
+    \vrule width 1pt height 25pt depth 25pt \markpos{teq_eq}
+\end{equation}
+\markpos{teq_post}\rule{1pt}{10pt}
+
+\noindent\rule[-2pt]{1pt}{2pt}\markpos{tal_pre}
+\begin{align}
+    \vrule width 1pt height 25pt depth 25pt &= a \markpos{tal_eq1} \\
+    \vrule width 1pt height 25pt depth 25pt &= b \markpos{tal_eq2}
+\end{align}
+\markpos{tal_post}\rule{1pt}{10pt}
+
+% 8. Explicit \\ before \intertext and \shortintertext must not emit extra equation numbers
+\ExplSyntaxOn\test_eq_begin:\ExplSyntaxOff
+\begin{align}
+    a &= b \\
+    \intertext{Intertext after explicit newline.}
+    c &= d \\
+    \shortintertext{Shortintertext after explicit newline.}
+    e &= f
+\end{align}
+\ExplSyntaxOn\test_eq_end:n { align-it }\ExplSyntaxOff
+
+\ExplSyntaxOn\test_eq_begin:\ExplSyntaxOff
+\begin{gather}
+    a = b \\
+    \intertext{Intertext in gather.}
+    c = d \\
+    \shortintertext{Shortintertext in gather.}
+    e = f
+\end{gather}
+\ExplSyntaxOn\test_eq_end:n { gather-it }\ExplSyntaxOff
+
+\ExplSyntaxOn\test_eq_begin:\ExplSyntaxOff
+\begin{alignat}{1}
+    a &= b \\
+    \intertext{Intertext in alignat.}
+    c &= d \\
+    \shortintertext{Shortintertext in alignat.}
+    e &= f
+\end{alignat}
+\ExplSyntaxOn\test_eq_end:n { alignat-it }\ExplSyntaxOff
+\end{document}

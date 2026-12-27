@@ -66,7 +66,7 @@
 % \fi
 %
 % \DoNotIndex{
-%     \ , \\, \AddToHook, \AddToHookWithArguments,
+%     \ , \\, \A, \AddToHook, \AddToHookWithArguments,
 %     \AtBeginBibliography,
 %     \CJKfamily, \CTEXnumberline,
 %     \DeclareCaptionFont, \DeclareCaptionLabelFormat,
@@ -75,11 +75,15 @@
 %     \NewDocumentCommand, \NewDocumentEnvironment,
 %     \NewExpandableDocumentCommand, \PassOptionsToClass,
 %     \PassOptionsToPackage, \ProcessKeyOptions, \RenewDocumentCommand,
-%     \RequirePackage, \abstractname, \addcontentsline, \alph, \arabic,
-%     \arraybackslash, \arraystretch, \baselineskip, \begin, \bfseries,
-%     \biblabelsep, \bibname, \bool_if:NF, \bool_if:NT, \bool_if:NTF,
+%     \RequirePackage, \abovedisplayshortskip, \abovedisplayskip,
+%     \abstractname, \addcontentsline, \alph, \arabic,
+%     \arraybackslash, \arraystretch, \baselineskip, \baselinestretch,
+%     \begin, \belowdisplayshortskip, \belowdisplayskip, \bfseries,
+%     \biblabelsep, \bibname,
+%     \bool_if:NF, \bool_if:NT, \bool_if:NTF,
 %     \bool_if:nT, \bool_if:nTF,
-%     \bool_new:N, \box_new:N, \box_wd:N, \c_backslash_str,
+%     \bool_gset_false:N, \bool_gset_true:N, \bool_new:N, \bool_set:Nn,
+%     \box_new:N, \box_wd:N, \c_backslash_str,
 %     \c_false_bool, \c_true_bool,
 %     \captionsetup,
 %     \ccwd, \centering,
@@ -98,13 +102,17 @@
 %     \crefmiddlegroupconjunction, \crefmultiformat, \crefname,
 %     \crefpairconjunction, \crefpairgroupconjunction, \crefrangeconjunction,
 %     \crefrangeformat, \crefrangemultiformat,
-%     \cs_generate_variant:Nn, \cs_new:Nn, \cs_new:Npn,
+%     \cs_generate_variant:Nn, \cs_if_exist:NT, \cs_new:Nn, \cs_new:Npn,
+%     \cs_new_eq:NN,
 %     \cs_new_protected:Nn, \cs_new_protected:Npn,
-%     \cs_set:Npn, \cs_set_eq:cN, \cs_set_protected:Npn, \cs_set_protected:cpn,
-%     \ctexset,
-%     \dim_const:Nn, \dim_eval:n, \dim_max:nn, \dim_new:N, \dim_set:Nn,
+%     \cs_set:Npn, \cs_set_eq:NN, \cs_set_eq:Nc, \cs_set_eq:cN,
+%     \cs_set_protected:Npn, \cs_set_protected:cpn,
+%     \ctexset, \d,
+%     \dim_add:Nn, \dim_compare_p:nNn, \dim_const:Nn, \dim_eval:n,
+%     \dim_gset:Nn, \dim_gzero:N, \dim_max:nn, \dim_new:N, \dim_set:Nn,
 %     \dim_zero:N, \draw,
-%     \end, \ensuremath, \exp_last_unbraced:Ne, \fancyfoot,
+%     \end, \ensuremath, \everycr, \everydisplay, \exp_args:Ne,
+%     \exp_last_unbraced:Ne, \exp_not:N, \fancyfoot,
 %     \fancyhead, \fancyhf, \fancyhfoffset, \figurename, \floatsep, \fontsize,
 %     \fontspec_font_if_exist:nTF, \fp_const:Nn, \fp_eval:n, \fp_use:N,
 %     \g_msg_module_type_prop, \geometry, \group_begin:,
@@ -112,38 +120,45 @@
 %     \hspace, \hypersetup, \ignorespaces, \includegraphics,
 %     \int_case:nnF, \int_compare:nNnT, \int_compare:nNnTF,
 %     \int_compare_p:nNn, \int_eval:n, \int_gset:Nn, \int_mod:nn,
-%     \int_new:N, \int_set:Nn, \intextsep,
-%     \kern,
+%     \int_new:N, \int_set:Nn, \intertext, \intextsep,
+%     \jot, \kern,
 %     \keys_define:nn, \keys_set:nn,
-%     \leftmark, \legacy_if_set_false:n, \legacy_if_set_true:n, \leq,
-%     \linespread, \linewidth, \listfigurename, \listtablename,
-%     \makebox, \markboth, \mbox, \msg_error:nn, \msg_error:nnnn,
+%     \l_MT_above_intertext_sep, \l_MT_above_shortintertext_sep,
+%     \l_MT_below_intertext_sep, \l_MT_below_shortintertext_sep,
+%     \leftmark, \legacy_if_p:n, \legacy_if_set_false:n,
+%     \legacy_if_set_true:n, \leq,
+%     \lineskip, \linespread, \linewidth, \listfigurename, \listtablename,
+%     \makebox, \markboth, \mbox, \mode_if_vertical_p:,
+%     \msg_error:nn, \msg_error:nnnn,
 %     \msg_error:nnnnn, \msg_expandable_error:nnn,
 %     \msg_fatal:nn, \msg_fatal:nnn, \msg_new:nnn, \msg_warning:nnn,
 %     \multicolumn, \newfontfamily,
 %     \newlist, \newtagform,
-%     \newunicodechar, \nobreak, \nobreakspace, \noindent, \nouppercase, \null,
+%     \newunicodechar, \noalign, \nobreak, \nobreakspace, \noindent,
+%     \nointerlineskip,
+%     \nouppercase,
 %     \numberline, \pagenumbering,
 %     \pagestyle, \par, \parbox, \parindent, \parskip,
-%     \prg_new_conditional:Npnn, \prg_new_protected_conditional:Npnn,
+%     \prg_do_nothing:, \prg_new_conditional:Npnn,
+%     \prg_new_protected_conditional:Npnn,
 %     \prg_return_false:, \prg_return_true:,
 %     \printbibliography, \prop_const_from_keyval:Nn, \prop_gput:Nnn,
 %     \prop_gset_eq:NN, \prop_if_in:NnTF, \prop_item:Nn, \prop_map_inline:Nn,
 %     \prop_new:N, \prop_set_eq:NN, \protect,
 %     \q_stop, \qquad, \quad, \raggedbottom, \raggedleft, \raggedright,
 %     \raisebox,
-%     \regex_const:Nn, \regex_extract_once:NnNTF,
-%     \scalebox, \selectfont, \seq_item:Nn, \seq_new:N,
+%     \regex_const:Nn, \regex_extract_once:NnNTF, \rule,
+%     \scalebox, \scan_stop:, \selectfont, \seq_item:Nn, \seq_new:N,
 %     \setCJKfamilyfont, \setCJKmainfont,
 %     \setCJKmonofont, \setCJKsansfont, \setcounter, \setlist, \setmainfont,
-%     \skip_horizontal:n, \skip_set:Nn, \skip_set:cn, \skip_vertical:n,
-%     \skip_zero:N, \skip_zero:c, \square,
+%     \shortintertext, \skip_add:Nn, \skip_set:Nn, \skip_set:cn,
+%     \skip_set_eq:NN, \skip_zero:N, \skip_zero:c, \square,
 %     \space, \str_case:nn, \str_case:nnF, \str_case_e:nnF, \str_if_eq:eeF,
 %     \str_if_eq:eeTF,
 %     \str_if_eq:nnTF, \str_if_eq_p:ee, \str_casefold:n, \str_new:N,
 %     \str_gset:Nn, \subcaptionsetup,
 %     \sys_if_engine_xetex:F,
-%     \tabcolsep, \tablename, \tex_hbadness:D, \tex_hsize:D,
+%     \tabcolsep, \tablename, \tex_hbadness:D, \tex_prevdepth:D, \tex_the:D,
 %     \textbf, \textbullet, \textfloatsep, \thechapter, \theequation,
 %     \thefigure, \thepage, \thesection, \thesubfigure, \thesubsection,
 %     \thesubtable, \thesubsubsection, \thetable, \thispagestyle,
@@ -151,7 +166,7 @@
 %     \tl_if_empty:NTF, \tl_if_head_eq_meaning:nNTF, \tl_item:nn, \tl_new:N,
 %     \tl_set:Ne, \tl_to_str:n, \tl_use:N,
 %     \tocloftpagestyle, \underline, \use:c, \use_none:n,
-%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width,
+%     \usetagform, \vfill, \vphantom, \vrule, \vspace, \width, \Z,
 %     \zhdigits, \zhnumber, \zihao, \ziju,
 %     \text_titlecase_first:n, \Crefname, \Crefformat, \Crefmultiformat,
 %     \Crefrangeformat, \Crefrangemultiformat, \crefrangepreconjunction,
@@ -2104,7 +2119,6 @@
     { hyperref }
 \RequirePackage { amssymb }
 \RequirePackage { mathtools }
-\RequirePackage [ nodisplayskipstretch ] { setspace }
 \RequirePackage
     [
         backend = biber,
@@ -2975,49 +2989,237 @@
 %
 % \changes{v2.3}{2025/12/27}{使用 \pkg{mathtools} 自定义公式标签格式，不再手动复写底层命令，提高代码鲁棒性。}
 % \changes{v2026.4}{2026/03/28}{使公式上下间距保持一致。}
+% \changes{v2026b.3}{2026/12/27}{重写公式间距控制，保留公式前后正常段落语义，统一上下间距与单倍行距。}
 %
-% 减小公式行距。
+% \begin{variable}
+%   {
+%     \l_@@_display_baseline_dim,
+%     \l_@@_display_depth_dim,
+%     \l_@@_display_linespread_tl,
+%     \l_@@_display_multi_bool,
+%     \g_@@_rowone_armed_bool,
+%     \g_@@_rowone_bool,
+%     \g_@@_rowone_ht_dim
+%   }
 %
-% \begin{macro}{\@@_display_spacing_begin:}
-%
-% \changes{v2026.7}{2026/08/13}{使用 \LaTeXiii{} 接口重写，不再混用 \TeX{} 内部量。}
+% 用于在进入显示公式时记录外层正文基线距、行距倍数与多行对齐首行支撑高度，
+% 并在垂直模式下保存上一行深度。
 %
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_display_spacing_begin:
-    {
-        \begin { singlespace }
-        \skip_vertical:n { -1.2\baselineskip }
-        \noindent
-        \dim_set:Nn \l_@@_temp_dim { \tex_hsize:D + 1pt }
-        \skip_horizontal:n { \l_@@_temp_dim minus 2pt }
-        \null
-    }
+\dim_new:N  \l_@@_display_baseline_dim
+\dim_new:N  \l_@@_display_depth_dim
+\tl_new:N   \l_@@_display_linespread_tl
+\bool_new:N \l_@@_display_multi_bool
+\bool_new:N \g_@@_rowone_armed_bool
+\bool_new:N \g_@@_rowone_bool
+\dim_new:N  \g_@@_rowone_ht_dim
 %    \end{macrocode}
-% \end{macro}
+% \end{variable}
 %
-% \begin{macro}{\@@_display_spacing_end:}
+% \begin{macro}
+%   {
+%     \@@_math_single_spacing:,
+%     \@@_display_restore_linespread:,
+%     \@@_orig_intertext:n,
+%     \@@_orig_shortintertext:n,
+%     \@@_orig_strut:,
+%     \@@_display_setup:,
+%     \@@_display_begin:n,
+%     \@@_rowone_check:,
+%     \@@_rowone_strut:
+%   }
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_display_spacing_end:
+\cs_new_protected:Nn \@@_math_single_spacing:
     {
-        \end { singlespace }
-        \noindent
+        \mslinespread { 1 }
+        \dim_zero:N \jot
+    }
+\cs_new_protected:Nn \@@_display_restore_linespread:
+    {
+        \linespread { \l_@@_display_linespread_tl }
+        \selectfont
         \ignorespaces
     }
+\cs_new_eq:NN \@@_orig_intertext:n      \use_none:n
+\cs_new_eq:NN \@@_orig_shortintertext:n \use_none:n
+\cs_new_eq:NN \@@_orig_strut:           \prg_do_nothing:
+\cs_new_protected:Nn \@@_display_setup:
+    {
+        \dim_set:Nn \l_@@_display_baseline_dim { \baselineskip }
+        \tl_set:Ne  \l_@@_display_linespread_tl { \baselinestretch }
+        \skip_set:Nn \belowdisplayskip
+            { \dim_eval:n { \abovedisplayskip } }
+        \skip_set_eq:NN \abovedisplayskip      \belowdisplayskip
+        \skip_set_eq:NN \abovedisplayshortskip \belowdisplayskip
+        \skip_set_eq:NN \belowdisplayshortskip \belowdisplayskip
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \@@_math_single_spacing:
+                \cs_if_exist:NT \l_MT_above_intertext_sep
+                    {
+                        \dim_add:Nn \l_MT_above_intertext_sep
+                            { \l_@@_display_baseline_dim - \baselineskip }
+                    }
+                \cs_if_exist:NT \l_MT_below_intertext_sep
+                    {
+                        \dim_add:Nn \l_MT_below_intertext_sep
+                            { \l_@@_display_baseline_dim - \baselineskip }
+                    }
+                \cs_if_exist:NT \l_MT_above_shortintertext_sep
+                    {
+                        \dim_add:Nn \l_MT_above_shortintertext_sep
+                            {
+                                \l_@@_display_baseline_dim
+                                - \baselineskip
+                                - \belowdisplayskip
+                            }
+                    }
+                \cs_if_exist:NT \l_MT_below_shortintertext_sep
+                    {
+                        \dim_add:Nn \l_MT_below_shortintertext_sep
+                            {
+                                \l_@@_display_baseline_dim
+                                - \baselineskip
+                                - \belowdisplayskip
+                            }
+                    }
+            }
+    }
+\cs_new_protected:Nn \@@_display_begin:n
+    {
+        \bool_set:Nn \l_@@_display_multi_bool {#1}
+        \bool_if:nT
+            { \mode_if_vertical_p: && ! \legacy_if_p:n { @inlabel } }
+            {
+                \group_begin:
+                    \dim_set:Nn \l_@@_display_depth_dim
+                        { \dim_max:nn { 0pt } { \tex_prevdepth:D } }
+                    \nointerlineskip
+                    \skip_add:Nn \parskip { - \l_@@_display_depth_dim }
+                    \noindent
+                    \rule [ - \l_@@_display_depth_dim ]
+                        { 0pt }
+                        { \l_@@_display_depth_dim }
+                \group_end:
+            }
+        \exp_args:Ne \everydisplay
+            {
+                \tex_the:D \everydisplay
+                \exp_not:N \@@_display_setup:
+            }
+    }
+\cs_new_protected:Nn \@@_rowone_check:
+    {
+        \bool_if:nT
+            { \g_@@_rowone_armed_bool && ! \legacy_if_p:n { measuring@ } }
+            {
+                \bool_gset_false:N \g_@@_rowone_armed_bool
+                \bool_if:nT
+                    {
+                        \dim_compare_p:nNn
+                            { \tex_prevdepth:D } > { -1000pt }
+                        && \dim_compare_p:nNn
+                            { \l_@@_display_baseline_dim } > { \baselineskip }
+                    }
+                    {
+                        \dim_gset:Nn \g_@@_rowone_ht_dim
+                            {
+                                \dim_max:nn { 0pt }
+                                    {
+                                        \l_@@_display_baseline_dim
+                                        - \tex_prevdepth:D
+                                        - \lineskip
+                                    }
+                            }
+                        \bool_gset_true:N \g_@@_rowone_bool
+                    }
+            }
+    }
+\cs_new_protected:Nn \@@_rowone_strut:
+    {
+        \@@_orig_strut:
+        \bool_if:nT
+            {
+                \g_@@_rowone_bool
+                && ! \legacy_if_p:n { measuring@ }
+                && \dim_compare_p:nNn { \g_@@_rowone_ht_dim } > { 0pt }
+            }
+            {
+                \vrule width 0pt height \g_@@_rowone_ht_dim \scan_stop:
+                \bool_gset_false:N \g_@@_rowone_bool
+            }
+    }
 %    \end{macrocode}
 % \end{macro}
 %
-% 将上述间距调整应用于所有显示型公式环境。
+% 将上述间距调整应用于所有显示型公式环境及多行数学子环境。
 %
 % \changes{v2026.7}{2026/08/13}{改用 \cs[no-index]{AddToHook} 并为钩子加上标签，同时用循环生成，避免重复代码。}
 %
 %    \begin{macrocode}
-\clist_map_inline:nn
-    { equation, equation*, align, align*, gather, gather* }
+\AddToHook { cmd/@display@init/after } [ nkthesis/display-spacing ]
     {
-        \AddToHook { env/#1/before } [ nkthesis/display-spacing ]
-            { \@@_display_spacing_begin: }
-        \AddToHook { env/#1/after  } [ nkthesis/display-spacing ]
-            { \@@_display_spacing_end:   }
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \bool_gset_true:N  \g_@@_rowone_armed_bool
+                \bool_gset_false:N \g_@@_rowone_bool
+                \dim_gzero:N \g_@@_rowone_ht_dim
+                \cs_set_eq:Nc \@@_orig_strut: { strut@ }
+                \cs_set_eq:cN { strut@ } \@@_rowone_strut:
+                \exp_args:Ne \everycr
+                    {
+                        \exp_not:N \noalign
+                            { \exp_not:N \@@_rowone_check: }
+                        \tex_the:D \everycr
+                    }
+            }
+    }
+\AddToHook { cmd/intertext@/after } [ nkthesis/display-spacing ]
+    {
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \cs_set_eq:NN \@@_orig_intertext:n \intertext
+                \cs_set:Npn \intertext #1
+                    {
+                        \@@_orig_intertext:n
+                            { \@@_display_restore_linespread: #1 }
+                    }
+                \cs_set_eq:NN \@@_orig_shortintertext:n \shortintertext
+                \cs_set:Npn \shortintertext #1
+                    {
+                        \@@_orig_shortintertext:n
+                            { \@@_display_restore_linespread: #1 }
+                    }
+            }
+    }
+\clist_map_inline:nn { equation, equation* }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/display-spacing ]
+            { \@@_display_begin:n { \c_false_bool } }
+    }
+\clist_map_inline:nn
+    {
+        align, align*,
+        gather, gather*,
+        alignat, alignat*,
+        flalign, flalign*,
+        multline, multline*
+    }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/display-spacing ]
+            { \@@_display_begin:n { \c_true_bool } }
+    }
+\clist_map_inline:nn
+    {
+        aligned, alignedat, gathered, split,
+        cases, cases*, dcases, dcases*, rcases, rcases*, drcases, drcases*,
+        matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix,
+        matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatrix*,
+        smallmatrix, subarray
+    }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/math-spacing ]
+            { \@@_math_single_spacing: }
     }
 %    \end{macrocode}
 %
