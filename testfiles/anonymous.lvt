@@ -1,7 +1,9 @@
 % Regression test (log-based): anonymous class option.
 % Values are kept ASCII so the .tlg stays readable.
 \input{regression-test.tex}
+\PassOptionsToPackage{pdfusetitle}{hyperref}
 \documentclass[anonymous, lang=en]{nkthesis}
+\author{RealAuthor}
 \nktset{
     论文题目（中文） = Anonymous Thesis Title,
     学生姓名 = Secret Author,

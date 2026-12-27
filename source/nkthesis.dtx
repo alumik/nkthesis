@@ -66,11 +66,12 @@
 % \fi
 %
 % \DoNotIndex{
-%     \ , \\, \AddToHook, \AddToHookNext, \AddToHookWithArguments,
+%     \ , \\, \AddToHook, \AddToHookWithArguments,
 %     \AtBeginBibliography,
 %     \CJKfamily, \CTEXnumberline,
 %     \DeclareCaptionFont, \DeclareCaptionLabelFormat,
-%     \DeclareCaptionLabelSeparator, \LoadClass, \MakeUppercase,
+%     \DeclareCaptionLabelSeparator, \DeclareHookRule,
+%     \IfDocumentMetadataT, \LoadClass, \MakeUppercase,
 %     \NewDocumentCommand, \NewDocumentEnvironment,
 %     \NewExpandableDocumentCommand, \PassOptionsToClass,
 %     \PassOptionsToPackage, \ProcessKeyOptions, \RenewDocumentCommand,
@@ -1883,6 +1884,8 @@
 \RequirePackage { fancyhdr }
 \RequirePackage { fontspec }
 \RequirePackage [ inline, shortlabels ] { enumitem }
+\bool_if:NT \g_@@_anonymous_bool
+    { \PassOptionsToPackage { pdfusetitle = false } { hyperref } }
 \RequirePackage
     [ hidelinks, hypertexnames = false, bookmarksnumbered ]
     { hyperref }
@@ -1977,8 +1980,21 @@
         \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
         \bool_if:NTF \g_@@_anonymous_bool
             {
-                \AddToHookNext { shipout/before }
+                \AddToHook { shipout/firstpage } [ nkthesis/anonymous ]
                     { \hypersetup { pdfauthor = { } } }
+                \DeclareHookRule { shipout/firstpage }
+                    { nkthesis/anonymous } { before } { hyperref }
+                \IfDocumentMetadataT
+                    {
+                        \AddToHook { shipout/lastpage } [ nkthesis/anonymous ]
+                            { \hypersetup { pdfauthor = { } } }
+                        \DeclareHookRule { shipout/lastpage }
+                            { nkthesis/anonymous } { after }
+                            { latex-lab-testphase-title }
+                        \DeclareHookRule { shipout/lastpage }
+                            { nkthesis/anonymous } { before }
+                            { pdfmanagement-testphase }
+                    }
             }
             { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
     }
