@@ -1,0 +1,61 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{多语言与交叉引用支持}
+%
+% \changes{v2026.7}{2026/09/17}{增加多语言拓展支持。支持中文、英文。}
+%
+% 在类加载结束时应用所选语言。
+% 标题名称和模式二标题的设置需要在 \cls{ctexbook} 载入之后进行，
+% 因此在类加载结束时延迟执行。
+%
+%    \begin{macrocode}
+\AddToHook { class/nkthesis/after } [ nkthesis/lang ]
+    {
+        \use:c { @@_lang_ \g_@@_lang_str _names:   }
+        \use:c { @@_lang_ \g_@@_lang_str _formats: }
+        \@@_headings:
+    }
+%    \end{macrocode}
+%
+% 各语言的具体数据定义于 \file{locale} 目录下独立的源文件中，
+% 由 \file{nkthesis.ins} 在生成 \file{nkthesis.cls} 时合入，
+% 因此用户拿到的仍然是单个类文件。
+%
+% \subsubsection{交叉引用钩子}
+%
+% \changes{v2026.3}{2026/03/15}{
+%     使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。
+%     移除原有的 \cs[no-index]{simpleref} 等命令。
+% }
+% \changes{v2026.7}{2026/09/09}{用循环生成 \pkg{cleveref} 的格式设置。}
+% \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随 \texttt{lang} 选项切换。}
+% \changes{v2026b.2}{2026/12/24}{
+%     移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，
+%     修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。
+% }
+%
+% \pkg{cleveref} 会在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
+% 根据已注册的名称与标签格式生成默认引用格式，并在未设置独立名称时让子类型继承父类型格式。
+% 因此交叉引用按接口层级分为两个时机执行：
+% \cs[no-index]{crefname}、\cs[no-index]{Crefname} 与 \cs[no-index]{creflabelformat}
+% 在类加载结束时（\texttt{class/nkthesis/after}，早于 \pkg{cleveref} 初始化）完成设置；
+% \cs[no-index]{crefformat}、\cs[no-index]{Crefformat} 等完整格式覆盖与连接词则在文档开始时
+% （\texttt{begindocument}，晚于 \pkg{cleveref} 初始化）执行，避免被初始化过程覆盖。
+%
+%    \begin{macrocode}
+\AddToHook { begindocument } [ nkthesis/cref ]
+    { \use:c { @@_lang_ \g_@@_lang_str _cref: } }
+%    \end{macrocode}
+%

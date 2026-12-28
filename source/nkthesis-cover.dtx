@@ -1,0 +1,369 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{封面与题名页}
+%
+% \subsubsection{封面辅助}
+%
+% \begin{variable}{\l_@@_item_width_dim}
+%
+% 题名页信息条目的总宽度（标签、间距与下划线三者之和）。
+%
+%    \begin{macrocode}
+\dim_new:N \l_@@_item_width_dim
+%    \end{macrocode}
+% \end{variable}
+%
+% \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+%
+% \begin{macro}{\@@_item:nnn}
+%
+% \changes{v2.1}{2025/05/09}{如果题名页键值对中某个条目为空，则显示空的下划线。}
+% \changes{v2026b.0}{2026/11/04}{
+%     第三个参数改为标签与下划线的总宽度，
+%     下划线宽度按标签实际宽度自动补足，使各条目左右两端分别对齐。
+% }
+%
+% 带下划线的题名页键值对样式。
+% 第三个参数为标签、间距与下划线三者的总宽度，
+% 下划线宽度由此总宽度减去标签实际宽度得到，
+% 因此只要各条目传入相同的总宽度，标签起点和下划线终点就分别对齐。
+% 值过长时在下划线的固定宽度内自动换行，行距会因此不均，但不会溢出。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_item:nnn
+    {
+        \hbox_set:Nn \l_@@_temp_box {#1}
+        \dim_set:Nn \l_@@_temp_dim { \box_wd:N \l_@@_temp_box }
+        #1 \hspace { 0.5em }
+        \underline
+            {
+                \parbox [ b ]
+                    { \dim_eval:n { #3 - \l_@@_temp_dim - 0.5 em } }
+                    { \centering \vphantom { 字 } #2 }
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+% \subsubsection{题名页}
+%
+% \changes{v2.1}{2025/05/09}{修复二级学科为空时学科专业不能正常显示一级学科的问题。}
+% \changes{v2.2}{2025/05/29}{在日期为空时显示默认值。}
+% \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
+% \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+% \changes{v2026.3}{2026/03/19}{去掉★符号前后自动添加的空格。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“一级学科”改为“一级学科或专业学位类别”。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“二级学科”改为“二级学科或专业领域”。}
+%
+% \begin{macro}{\maintitlepage}
+%
+% \changes{v2026.7}{2026/08/13}{将 \cs[no-index]{titlepage} 改名为 \cs{maintitlepage}，避免破坏 \env{titlepage} 环境。}
+% \changes{v2026b.0}{2026/11/04}{
+%     题名页论文类别统一显示为“博士/硕士学位论文”，
+%     并在下方另起一行标注“（学术学位）”或“（专业学位）”。
+% }
+% \changes{v2026b.0}{2026/11/04}{题名页信息表按学位类型显示不同字段。}
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_maintitlepage:
+    {
+        \bool_if:NTF \g_@@_openright_bool
+            { \cleardoublepage }
+            { \clearpage }
+        \thispagestyle { empty }
+        \group_begin:
+        \dim_zero:N \parindent
+        \par
+        {
+            \mslinespread { 1 }
+            \songti
+            \zihao { 5 }
+            \cs_set:Npn \arraystretch { 1.265 }
+            \dim_zero:N \tabcolsep
+            \begin { tabular }
+                {
+                    > { \raggedleft  \arraybackslash                   }
+                    p { 20.7mm }
+                    > { \raggedright \arraybackslash \hspace { 6.5mm } }
+                    p { 71.4mm }
+                    > { \raggedleft  \arraybackslash                   }
+                    p { 20.7mm }
+                    > { \raggedright \arraybackslash \hspace { 6.5mm } }
+                    p { 33mm   }
+                }
+                中图分类号： & \@@_info_item:n { 中图分类号  } &
+                学校代码：   & \@@_info_item:n { 学校代码    } \\
+                UDC：        & \@@_info_item:n { UDC         } &
+                密级：       & \@@_info_item:n { 题名页/密级 } \\
+            \end { tabular }
+            \par
+        }
+        \par
+        \vspace { 0.6mm }
+        \begin { center }
+            \@@_nankai_logo:n { 1 }
+            \par
+            \vspace { -1.2mm }
+            {
+                \mslinespread { 1 }
+                \songti
+                \zihao { 2 }
+                \bfseries
+                { \ziju { 0.5 } \@@_info_item:n { 学位层次 } 学位论文 }
+                \par
+                \@@_if_professional:TF
+                    { （专业学位） }
+                    { （学术学位） }
+                \par
+            }
+            \par
+            \vspace { 12.85mm }
+            \parbox { \linewidth }
+                {
+                    \centering
+                    \mslinespread { 1.5 }
+                    \songti
+                    \zihao { \@@_info_item:n { 题名页/论文题目字号 } }
+                    \@@_info_item:n { 论文题目（中文） }
+                    \par
+                    \@@_info_item:n { 论文题目（英文） }
+                    \par
+                }
+            \par
+            \vfill
+            {
+                \mslinespread { 1 }
+                \songti
+                \zihao { -4 }
+                \cs_set:Npn \arraystretch { 2 }
+                \dim_zero:N \tabcolsep
+                \dim_set:Nn \l_@@_item_width_dim { 13 \ccwd + 1.5 em }
+                \begin { tabular }
+                    {
+                        > { \raggedright \arraybackslash } p { 70mm }
+                        > { \raggedleft  \arraybackslash } p { 70mm }
+                    }
+                    \@@_if_professional:TF
+                        {
+                            \@@_item:nnn { 学生姓名 }
+                                { \@@_info_item:n { 学生姓名 } }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 培养单位 }
+                                { \@@_info_item:n { 培养单位 } }
+                                { \l_@@_item_width_dim } \\
+                            \@@_item:nnn { 校内指导教师 }
+                                { \@@_info_item:n { 校内导师姓名及职称 } }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 校外指导教师 }
+                                { \@@_info_item:n { 校外导师姓名及职称 } }
+                                { \l_@@_item_width_dim } \\
+                            \@@_item:nnn { 申请学位 }
+                                { \@@_info_item:n { 申请学位 } }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 类别领域 }
+                                {
+                                    \tl_if_empty:eTF
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 一级学科或专业学位类别 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                }
+                                { \l_@@_item_width_dim } \\
+                            \multicolumn { 2 }
+                                { > { \raggedright \arraybackslash } p { 140mm } }
+                                {
+                                    \@@_item:nnn { 研究方向 }
+                                        { \@@_info_item:n { 研究方向 } }
+                                        { 140mm }
+                                } \\
+                        }
+                        {
+                            \@@_item:nnn { 学生姓名 }
+                                { \@@_info_item:n { 学生姓名 } }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 导师姓名、职称 }
+                                { \@@_info_item:n { 校内导师姓名及职称 } }
+                                { \l_@@_item_width_dim } \\
+                            \@@_item:nnn { 申请学位 }
+                                { \@@_info_item:n { 申请学位 } }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 培养单位 }
+                                { \@@_info_item:n { 培养单位 } }
+                                { \l_@@_item_width_dim } \\
+                            \@@_item:nnn { 学科专业 }
+                                {
+                                    \tl_if_empty:eTF
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 一级学科或专业学位类别 }
+                                        }
+                                        {
+                                            \@@_info_item:n
+                                                { 二级学科或专业领域 }
+                                        }
+                                }
+                                { \l_@@_item_width_dim } &
+                            \@@_item:nnn { 研究方向 }
+                                { \@@_info_item:n { 研究方向 } }
+                                { \l_@@_item_width_dim } \\
+                        }
+                \end { tabular }
+                \par
+            }
+            \par
+            \vspace { 14.6mm }
+            {
+                \mslinespread { 1.75 }
+                \songti
+                \zihao { 4 }
+                南开大学研究生院
+                \par
+                \@@_date_print_zh_ym:nN
+                    { 论文完成时间 }
+                    \c_@@_year_month_placeholder_tl
+                \par
+            }
+        \end { center }
+        \group_end:
+    }
+\NewDocumentCommand \maintitlepage { }
+    {
+        \bool_if:NTF \g_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { maintitlepage } { anonymoustitlepage }
+            }
+            { \@@_maintitlepage: }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{匿名评阅封面}
+%
+% \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
+% \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“一级学科”改为“一级学科或专业学位类别”。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“二级学科”改为“二级学科或专业领域”。}
+%
+% \begin{macro}{\anonymoustitlepage}
+%
+% \changes{v2026.3}{2026/03/19}{将《匿名评阅封面》中论文题目的字体改为仿宋。}
+% \changes{v2026.4}{2026/03/23}{支持显示专业学位版本的《匿名评阅封面》}
+%
+%    \begin{macrocode}
+\NewDocumentCommand \anonymoustitlepage { }
+    {
+        \bool_if:NTF \g_@@_openright_bool
+            { \cleardoublepage }
+            { \clearpage }
+        \thispagestyle { empty }
+        \group_begin:
+        \dim_zero:N \parindent
+        \vspace* { 1mm }
+        \begin { center }
+            \@@_nankai_logo:n { 1.97 }
+            \par
+            \vspace { 5.5mm }
+            {
+                \mslinespread { 1 }
+                \heiti
+                \fontsize { 28 } { 33.6 }
+                \ziju { 0.01 }
+                \bfseries
+                \makebox [ \linewidth ] [ c ]
+                    {
+                        南开大学
+                        \@@_info_item:n { 学位层次 }
+                        \@@_if_professional:TF
+                            { 学位论文/实践成果报告 }
+                            { 毕业（学位）论文 }
+                    }
+                \par
+            }
+            \par
+            \vspace { 9.8mm }
+            {
+                \mslinespread { 1 }
+                \fangsong
+                \zihao { -2 }
+                （匿名评阅封面）
+                \par
+            }
+            \par
+            \vspace { 21mm }
+            {
+                \mslinespread { 1.53 }
+                \kaishu
+                \zihao { 3 }
+                \@@_if_professional:TF
+                    { \dim_set:Nn \l_@@_temp_dim { \linewidth     } }
+                    { \dim_set:Nn \l_@@_temp_dim { 0.73\linewidth } }
+                \parbox { \l_@@_temp_dim }
+                    {
+                        \@@_if_professional:TF
+                            { 专业学位论文/实践成果报告题目（含英文题目）： }
+                            { 论文题目： }
+                    }
+                \par
+                \vspace { 0.5\baselineskip }
+                \parbox [ b ] [ 54.9mm ] [ t ] { \linewidth }
+                    {
+                        \centering
+                        \fangsong
+                        \@@_info_item:n { 论文题目（中文） }
+                        \par
+                        \@@_info_item:n { 论文题目（英文） }
+                        \par
+                    }
+                \par
+                \parbox { \l_@@_temp_dim }
+                    {
+                        \@@_if_professional:TF
+                            { 专业学位类别： }
+                            { 一级学科： }
+                        \@@_info_item:n { 一级学科或专业学位类别 }
+                        \par
+                        \@@_if_professional:TF
+                            { 专业领域： }
+                            { 二级学科： }
+                        \@@_info_item:n { 二级学科或专业领域 }
+                        \par
+                        \mbox { }
+                        \par
+                        \@@_if_professional:TF
+                            { 学位论文/实践成果编号： }
+                            { 论文编号： }
+                        \@@_info_item:n { 论文编号 }
+                        \par
+                    }
+                \par
+            }
+        \end { center }
+        \group_end:
+    }
+%    \end{macrocode}
+% \end{macro}
+%

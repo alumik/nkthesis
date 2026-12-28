@@ -1,0 +1,252 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{公式}
+%
+% \changes{v2.3}{2025/12/27}{使用 \pkg{mathtools} 自定义公式标签格式，不再手动复写底层命令，提高代码鲁棒性。}
+% \changes{v2026.4}{2026/03/28}{使公式上下间距保持一致。}
+% \changes{v2026b.3}{2026/12/27}{重写公式间距控制，保留公式前后正常段落语义，统一上下间距与单倍行距。}
+%
+% \begin{variable}
+%   {
+%     \l_@@_display_baseline_dim,
+%     \l_@@_display_depth_dim,
+%     \l_@@_display_linespread_tl,
+%     \l_@@_display_multi_bool,
+%     \g_@@_rowone_armed_bool,
+%     \g_@@_rowone_bool,
+%     \g_@@_rowone_ht_dim
+%   }
+%
+% 用于在进入显示公式时记录外层正文基线距、行距倍数与多行对齐首行支撑高度，
+% 并在垂直模式下保存上一行深度。
+%
+%    \begin{macrocode}
+\dim_new:N  \l_@@_display_baseline_dim
+\dim_new:N  \l_@@_display_depth_dim
+\tl_new:N   \l_@@_display_linespread_tl
+\bool_new:N \l_@@_display_multi_bool
+\bool_new:N \g_@@_rowone_armed_bool
+\bool_new:N \g_@@_rowone_bool
+\dim_new:N  \g_@@_rowone_ht_dim
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}
+%   {
+%     \@@_math_single_spacing:,
+%     \@@_display_restore_linespread:,
+%     \@@_orig_intertext:n,
+%     \@@_orig_shortintertext:n,
+%     \@@_orig_strut:,
+%     \@@_display_setup:,
+%     \@@_display_begin:n,
+%     \@@_rowone_check:,
+%     \@@_rowone_strut:
+%   }
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_math_single_spacing:
+    {
+        \mslinespread { 1 }
+        \dim_zero:N \jot
+    }
+\cs_new_protected:Nn \@@_display_restore_linespread:
+    {
+        \linespread { \l_@@_display_linespread_tl }
+        \selectfont
+        \ignorespaces
+    }
+\cs_new_eq:NN \@@_orig_intertext:n      \use_none:n
+\cs_new_eq:NN \@@_orig_shortintertext:n \use_none:n
+\cs_new_eq:NN \@@_orig_strut:           \prg_do_nothing:
+\cs_new_protected:Nn \@@_display_setup:
+    {
+        \dim_set:Nn \l_@@_display_baseline_dim { \baselineskip }
+        \tl_set:Ne  \l_@@_display_linespread_tl { \baselinestretch }
+        \skip_set:Nn \belowdisplayskip
+            { \dim_eval:n { \abovedisplayskip } }
+        \skip_set_eq:NN \abovedisplayskip      \belowdisplayskip
+        \skip_set_eq:NN \abovedisplayshortskip \belowdisplayskip
+        \skip_set_eq:NN \belowdisplayshortskip \belowdisplayskip
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \@@_math_single_spacing:
+                \cs_if_exist:NT \l_MT_above_intertext_sep
+                    {
+                        \dim_add:Nn \l_MT_above_intertext_sep
+                            { \l_@@_display_baseline_dim - \baselineskip }
+                    }
+                \cs_if_exist:NT \l_MT_below_intertext_sep
+                    {
+                        \dim_add:Nn \l_MT_below_intertext_sep
+                            { \l_@@_display_baseline_dim - \baselineskip }
+                    }
+                \cs_if_exist:NT \l_MT_above_shortintertext_sep
+                    {
+                        \dim_add:Nn \l_MT_above_shortintertext_sep
+                            {
+                                \l_@@_display_baseline_dim
+                                - \baselineskip
+                                - \belowdisplayskip
+                            }
+                    }
+                \cs_if_exist:NT \l_MT_below_shortintertext_sep
+                    {
+                        \dim_add:Nn \l_MT_below_shortintertext_sep
+                            {
+                                \l_@@_display_baseline_dim
+                                - \baselineskip
+                                - \belowdisplayskip
+                            }
+                    }
+            }
+    }
+\cs_new_protected:Nn \@@_display_begin:n
+    {
+        \bool_set:Nn \l_@@_display_multi_bool {#1}
+        \bool_if:nT
+            { \mode_if_vertical_p: && ! \legacy_if_p:n { @inlabel } }
+            {
+                \group_begin:
+                    \dim_set:Nn \l_@@_display_depth_dim
+                        { \dim_max:nn { 0pt } { \tex_prevdepth:D } }
+                    \nointerlineskip
+                    \skip_add:Nn \parskip { - \l_@@_display_depth_dim }
+                    \noindent
+                    \rule [ - \l_@@_display_depth_dim ]
+                        { 0pt }
+                        { \l_@@_display_depth_dim }
+                \group_end:
+            }
+        \exp_args:Ne \everydisplay
+            {
+                \tex_the:D \everydisplay
+                \exp_not:N \@@_display_setup:
+            }
+    }
+\cs_new_protected:Nn \@@_rowone_check:
+    {
+        \bool_if:nT
+            { \g_@@_rowone_armed_bool && ! \legacy_if_p:n { measuring@ } }
+            {
+                \bool_gset_false:N \g_@@_rowone_armed_bool
+                \bool_if:nT
+                    {
+                        \dim_compare_p:nNn
+                            { \tex_prevdepth:D } > { -1000pt }
+                        && \dim_compare_p:nNn
+                            { \l_@@_display_baseline_dim } > { \baselineskip }
+                    }
+                    {
+                        \dim_gset:Nn \g_@@_rowone_ht_dim
+                            {
+                                \dim_max:nn { 0pt }
+                                    {
+                                        \l_@@_display_baseline_dim
+                                        - \tex_prevdepth:D
+                                        - \lineskip
+                                    }
+                            }
+                        \bool_gset_true:N \g_@@_rowone_bool
+                    }
+            }
+    }
+\cs_new_protected:Nn \@@_rowone_strut:
+    {
+        \@@_orig_strut:
+        \bool_if:nT
+            {
+                \g_@@_rowone_bool
+                && ! \legacy_if_p:n { measuring@ }
+                && \dim_compare_p:nNn { \g_@@_rowone_ht_dim } > { 0pt }
+            }
+            {
+                \vrule width 0pt height \g_@@_rowone_ht_dim \scan_stop:
+                \bool_gset_false:N \g_@@_rowone_bool
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% 将上述间距调整应用于所有显示型公式环境及多行数学子环境。
+%
+% \changes{v2026.7}{2026/08/13}{改用 \cs[no-index]{AddToHook} 并为钩子加上标签，同时用循环生成，避免重复代码。}
+%
+%    \begin{macrocode}
+\AddToHook { cmd/@display@init/after } [ nkthesis/display-spacing ]
+    {
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \bool_gset_true:N  \g_@@_rowone_armed_bool
+                \bool_gset_false:N \g_@@_rowone_bool
+                \dim_gzero:N \g_@@_rowone_ht_dim
+                \cs_set_eq:Nc \@@_orig_strut: { strut@ }
+                \cs_set_eq:cN { strut@ } \@@_rowone_strut:
+                \exp_args:Ne \everycr
+                    {
+                        \exp_not:N \noalign
+                            { \exp_not:N \@@_rowone_check: }
+                        \tex_the:D \everycr
+                    }
+            }
+    }
+\AddToHook { cmd/intertext@/after } [ nkthesis/display-spacing ]
+    {
+        \bool_if:NT \l_@@_display_multi_bool
+            {
+                \cs_set_eq:NN \@@_orig_intertext:n \intertext
+                \cs_set:Npn \intertext #1
+                    {
+                        \@@_orig_intertext:n
+                            { \@@_display_restore_linespread: #1 }
+                    }
+                \cs_set_eq:NN \@@_orig_shortintertext:n \shortintertext
+                \cs_set:Npn \shortintertext #1
+                    {
+                        \@@_orig_shortintertext:n
+                            { \@@_display_restore_linespread: #1 }
+                    }
+            }
+    }
+\clist_map_inline:nn { equation, equation* }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/display-spacing ]
+            { \@@_display_begin:n { \c_false_bool } }
+    }
+\clist_map_inline:nn
+    {
+        align, align*,
+        gather, gather*,
+        alignat, alignat*,
+        flalign, flalign*,
+        multline, multline*
+    }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/display-spacing ]
+            { \@@_display_begin:n { \c_true_bool } }
+    }
+\clist_map_inline:nn
+    {
+        aligned, alignedat, gathered, split,
+        cases, cases*, dcases, dcases*, rcases, rcases*, drcases, drcases*,
+        matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix,
+        matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatrix*,
+        smallmatrix, subarray
+    }
+    {
+        \AddToHook { env/#1/begin } [ nkthesis/math-spacing ]
+            { \@@_math_single_spacing: }
+    }
+%    \end{macrocode}
+%

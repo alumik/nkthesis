@@ -1,0 +1,292 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{论文元信息}
+%
+% \changes{v2026b.2}{2026/12/25}{将原通用属性表简化为专用于论文信息的属性表，减少信息和参数的读取嵌套深度。}
+%
+% \subsubsection{属性操作命令}
+%
+% \begin{variable}{\g_@@_info_prop, \l_@@_info_backup_prop}
+%
+% 存储论文基本信息，并在校验失败时回滚。
+%
+%    \begin{macrocode}
+\prop_new:N \g_@@_info_prop
+\prop_new:N \l_@@_info_backup_prop
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_info_gset:nn, \@@_info_item:n}
+%
+% \changes{v2026.7}{2026/08/13}{修复在分组内使用 \cs{nktset} 时设置会在组结束后丢失的问题。}
+%
+% 论文信息的写入与读取命令。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_info_gset:nn
+    { \prop_gput:Nnn \g_@@_info_prop {#1} {#2} }
+\cs_generate_variant:Nn \@@_info_gset:nn { nV }
+\cs_new:Nn \@@_info_item:n
+    { \prop_item:Nn \g_@@_info_prop {#1} }
+%    \end{macrocode}
+% \end{macro}
+%
+% 定义论文基本信息读写文档指令。
+%
+% \begin{macro}{\nktset}
+%
+% \changes{v2026b.3}{2026/12/26}{学位组合校验失败时回滚修改，避免非法状态残留导致后续调用重复报错。}
+%
+%    \begin{macrocode}
+\NewDocumentCommand \nktset { m }
+    {
+        \group_begin:
+        \prop_set_eq:NN \l_@@_info_backup_prop \g_@@_info_prop
+        \keys_set:nn { nkthesis / info } {#1}
+        \@@_check_degree_type:
+        \group_end:
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\nktget}
+%
+% \changes{v2.3}{2025/12/27}{当键名不存在时直接报错而不是返回空值。}
+% \changes{v2026.7}{2026/08/14}{使用已经存在的 \cs[no-index]{@@_config_get:n} 来读取属性值。}
+%
+%    \begin{macrocode}
+\msg_new:nnn { nkthesis } { invalid-key }
+    { The~key~'#1'~is~not~defined~in~the~nkthesis~class. }
+\NewExpandableDocumentCommand \nktget { m }
+    {
+        \prop_if_in:NnTF \g_@@_info_prop {#1}
+            { \@@_info_item:n {#1} }
+            {
+                \msg_expandable_error:nnn
+                    { nkthesis }
+                    { invalid-key }
+                    {#1}
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% 接下来，定义模板内部常量、文档类选项和论文基本信息键值。
+%
+% \changes{v2026.7}{2026/08/13}{将《匿名评阅封面》的论文类别名称集中定义，避免与键值选项列表各自维护而产生偏差。}
+%
+% \subsubsection{论文基本信息}
+%
+% \begin{macro}[pTF]{\@@_if_doctor:, \@@_if_professional:, \@@_if_equivalent:}
+%
+% \changes{v2026b.2}{2026/12/25}{
+%     将原 \texttt{题名页/论文类别} 与 \texttt{作者信息/论文类别} 拆分为 \texttt{学位层次}、
+%     \texttt{学位类型} 和 \texttt{是否同等学力} 三个配置项，统一决定各特殊页面排版与内容，
+%     并通过内部谓词函数取代散落的字符串匹配。
+% }
+%
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_if_doctor: { p, T, F, TF }
+    {
+        \str_if_eq:eeTF { \@@_info_item:n { 学位层次 } } { 博士 }
+            { \prg_return_true: }
+            { \prg_return_false: }
+    }
+\prg_new_conditional:Npnn \@@_if_professional: { p, T, F, TF }
+    {
+        \str_if_eq:eeTF { \@@_info_item:n { 学位类型 } } { 专业 }
+            { \prg_return_true: }
+            { \prg_return_false: }
+    }
+\prg_new_conditional:Npnn \@@_if_equivalent: { p, T, F, TF }
+    {
+        \str_if_eq:eeTF { \@@_info_item:n { 是否同等学力 } } { 是 }
+            { \prg_return_true: }
+            { \prg_return_false: }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_check_degree_type:}
+%
+% 校验学位层次与同等学力组合的合法性。
+% 博士论文不能同时设置为同等学力。
+%
+%    \begin{macrocode}
+\msg_new:nnn { nkthesis } { invalid-equivalent-degree }
+    {
+        '学位层次~=~博士'~and~'是否同等学力~=~是'~cannot~be~combined.~
+        Equivalent~academic~ability~only~applies~to~master's~theses.
+    }
+\cs_new_protected:Nn \@@_check_degree_type:
+    {
+        \bool_if:nT { \@@_if_doctor_p: && \@@_if_equivalent_p: }
+            {
+                \prop_gset_eq:NN
+                    \g_@@_info_prop
+                    \l_@@_info_backup_prop
+                \msg_error:nn { nkthesis } { invalid-equivalent-degree }
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \changes{v2.1}{2025/05/09}{去掉论文题目的默认值。}
+% \changes{v2.2}{2025/05/29}{调整论文完成时间的默认值。}
+% \changes{v2.2}{2025/05/29}{加粗答辩日期。}
+% \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“一级学科”改为“一级学科或专业学位类别”。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“二级学科”改为“二级学科或专业领域”。}
+% \changes{v2026.7}{2026/08/13}{用循环生成纯文本键的定义，避免大量重复样板代码。}
+% \changes{v2026b.0}{2026/11/04}{将论文基本信息设置中的“论文作者”改为“学生姓名”。}
+% \changes{v2026b.0}{2026/11/04}{将论文基本信息设置中的“指导教师”与“指导教师职称”合并为“校内导师姓名及职称”。}
+% \changes{v2026b.0}{2026/11/04}{在论文基本信息设置中新增“校外导师姓名及职称”。}
+% \changes{v2026b.0}{2026/11/04}{删除论文基本信息设置中不再使用的“答辩委员会主席”和“评阅人”。}
+% \changes{v2026b.0}{2026/11/04}{将“作者信息/论文类别”选项中的“学术博士”和“学术硕士”改名为“学术学位博士”和“学术学位硕士”。}
+% \changes{v2026b.2}{2026/12/24}{要求在设置论文基本信息时必须传入值。}
+%
+% 绝大多数论文信息键的行为完全相同：把用户输入原样存入属性列表。
+% 因此这里先用一个键名列表批量生成，随后再单独补充默认值和特殊键。
+%
+%    \begin{macrocode}
+\clist_map_inline:nn
+    {
+        中图分类号,
+        学校代码,
+        UDC,
+        题名页/密级,
+        题名页/论文题目字号,
+        论文题目（中文）,
+        论文题目（英文）,
+        学生姓名,
+        校内导师姓名及职称,
+        校外导师姓名及职称,
+        申请学位,
+        培养单位,
+        一级学科或专业学位类别,
+        二级学科或专业领域,
+        研究方向,
+        论文编号,
+        非公开论文/审批表编号,
+        原创性声明/电子签名路径,
+        原创性声明/电子签名宽度,
+        授权书/电子签名路径,
+        授权书/电子签名宽度,
+        授权书/导师电子签名路径,
+        授权书/导师电子签名宽度,
+        学号,
+        联系电话,
+        电子邮箱,
+        通讯地址,
+        作者信息/备注,
+    }
+    {
+        \keys_define:nn { nkthesis / info }
+            {
+                #1 .code:n = \@@_info_gset:nn {#1} {##1},
+                #1 .value_required:n = true,
+                #1 .initial:n = { },
+            }
+    }
+\clist_map_inline:nn
+    {
+        非公开论文/保密期限/起始日期,
+        非公开论文/保密期限/结束日期,
+        非公开论文/批准日期,
+        原创性声明/签字日期,
+        授权书/签字日期,
+        答辩日期,
+    }
+    {
+        \keys_define:nn { nkthesis / info }
+            {
+                #1 .code:n =
+                    \@@_date_gset:nnN {#1} {##1} \c_false_bool,
+                #1 .value_required:n = true,
+                #1 .initial:n = { },
+            }
+    }
+%    \end{macrocode}
+%
+% 补充上述键的默认值，以及需要限定取值范围的键。
+%
+% \changes{v2026b.2}{2026/12/27}{移除日期键在键值表中的占位符初值，统一在特殊页面排版阶段按空值回退。}
+%
+%    \begin{macrocode}
+\keys_define:nn { nkthesis / info }
+    {
+        论文完成时间            .code:n     =
+            \@@_date_gset:nnN { 论文完成时间 } {#1} \c_true_bool,
+        论文完成时间            .value_required:n = true,
+        论文完成时间            .initial:n  = { },
+        学校代码                .initial:n  = 10055,
+        题名页/密级             .initial:n  = 公开,
+        题名页/论文题目字号     .initial:n  = 2,
+        原创性声明/电子签名宽度 .initial:n  = 7em,
+        授权书/电子签名宽度     .initial:n  = 7em,
+        授权书/导师电子签名宽度 .initial:n  = 7em,
+        学位层次                .choices:nn =
+            { 硕士, 博士 }
+            { \@@_info_gset:nn { 学位层次 } {#1} },
+        学位层次                .initial:n  = 硕士,
+        学位类型                .choices:nn =
+            { 学术, 专业 }
+            { \@@_info_gset:nn { 学位类型 } {#1} },
+        学位类型                .initial:n  = 学术,
+        是否同等学力            .choices:nn =
+            { 否, 是 }
+            { \@@_info_gset:nn { 是否同等学力 } {#1} },
+        是否同等学力            .initial:n  = 否,
+        非公开论文/申请密级     .choices:nn =
+            { 公开, 限制, 秘密, 机密 }
+            { \@@_info_gset:nn { 非公开论文/申请密级 } {#1} },
+        非公开论文/申请密级     .initial:n  = 公开,
+    }
+%    \end{macrocode}
+%
+% \subsubsection{PDF 元信息}
+%
+% 自动添加作者和标题等 PDF 元信息。
+%
+% \changes{v2026.7}{2026/09/14}{自动添加作者和标题等 PDF 元信息。}
+% \changes{v2026b.2}{2026/12/25}{匿名评阅模式下在首页出页前清空 PDF 作者元信息，避免被用户意外重新写入。}
+% \changes{v2026b.3}{2026/12/27}{将 PDF 标题与作者元信息的同步时机推迟，确保正文中调用 \cs{nktset} 的修改也能生效。}
+%
+%    \begin{macrocode}
+\AddToHook { shipout/firstpage } [ nkthesis/metadata ]
+    {
+        \hypersetup { pdftitle = \@@_info_item:n { 论文题目（中文） } }
+        \bool_if:NTF \g_@@_anonymous_bool
+            { \hypersetup { pdfauthor = { } } }
+            { \hypersetup { pdfauthor = \@@_info_item:n { 学生姓名 } } }
+    }
+\DeclareHookRule { shipout/firstpage }
+    { nkthesis/metadata } { before } { hyperref }
+\IfDocumentMetadataT
+    {
+        \bool_if:NT \g_@@_anonymous_bool
+            {
+                \AddToHook { shipout/lastpage } [ nkthesis/anonymous ]
+                    { \hypersetup { pdfauthor = { } } }
+                \DeclareHookRule { shipout/lastpage }
+                    { nkthesis/anonymous } { after }
+                    { latex-lab-testphase-title }
+                \DeclareHookRule { shipout/lastpage }
+                    { nkthesis/anonymous } { before }
+                    { pdfmanagement-testphase }
+            }
+    }
+%    \end{macrocode}
+%

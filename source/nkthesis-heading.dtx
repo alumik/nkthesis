@@ -1,0 +1,139 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{标题与 \CTeX 设置}
+%
+% \changes{v2026.7}{2026/08/13}{将抑制溢出警告的重复代码抽取为独立命令。}
+% \changes{v2026.7}{2026/09/09}{将各特殊章节重复的设置格式操作抽取为统一命令。}
+%
+% \begin{macro}{\@@_chapter_format:n}
+%
+% 设置无编号章标题的格式。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_chapter_format:n
+    { \ctexset { chapter/format = { \mslinespread { 1 } #1 \centering } } }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_special_chapter:nnn}
+%
+% \changes{v2026b.2}{2026/12/25}{将判断是否要加入目录的参数由字符串改为布尔表达式。}
+%
+% 排版一个特殊章节的标题。
+% 参数依次为：格式指令、标题名称、是否写入目录的布尔表达式。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_special_chapter:nnn
+    {
+        \@@_chapter_format:n {#1}
+        \chapter* {#2}
+        \markboth { \MakeUppercase {#2} } { \MakeUppercase {#2} }
+        \bool_if:nT {#3} { \addcontentsline { toc } { chapter } {#2} }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \changes{v2026.7}{2026/09/17}{目录及图表名称随 \texttt{lang} 选项切换。}
+%
+%    \begin{macrocode}
+\ctexset
+    {
+        chapter = {
+            fixskip    = true,
+            beforeskip = 24bp,
+            afterskip  = 26bp,
+            aftername  = \hspace { \ccwd },
+            pagestyle  = fancy,
+            tocline    = { \CTEXnumberline {#1} #2 },
+        },
+        section = {
+            fixskip    = true,
+            beforeskip = 32bp,
+            afterskip  = 14bp,
+            aftername  = \hspace { \ccwd },
+            tocline    = { \CTEXnumberline {#1} #2 },
+        },
+        subsection = {
+            fixskip    = true,
+            format     = {
+                \mslinespread { 1 }
+                \heiti
+                \fontsize { 13bp } { 15.6bp }
+                \selectfont
+            },
+            beforeskip = 20bp,
+            afterskip  = 14bp,
+            tocline    = { \CTEXnumberline {#1} #2 },
+        },
+        subsubsection = {
+            fixskip    = true,
+            format     = \mslinespread { 1 } \heiti \zihao { -4 },
+            beforeskip = 20bp,
+            afterskip  = 14bp,
+        },
+    }
+%    \end{macrocode}
+%
+% 根据标题模式设置不同格式。
+%
+% \begin{macro}{\@@_headings:}
+%
+% \changes{v2026.3}{2026/03/15}{修复使用模式一标题时目录中 subsection 编号后无空格的问题。}
+% \changes{v2026.7}{2026/09/17}{将标题模式分支迁移至 \cs{@@_headings:}，模式二样式由当前语言提供。}
+%
+% 根据标题模式应用格式。
+% 模式一的纯数字编号与语言无关；模式二由当前语言提供设置。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_headings:
+    {
+        \int_compare:nNnTF { \g_@@_headingmode_int } = { 1 }
+            {
+                \ctexset
+                    {
+                        chapter = {
+                            name   = { },
+                            number = \arabic { chapter },
+                            format = {
+                                \mslinespread { 1 }
+                                \heiti
+                                \zihao { 3 }
+                                \bfseries
+                            },
+                        },
+                        section = {
+                            number = \thesection,
+                            format = {
+                                \mslinespread { 1 }
+                                \heiti
+                                \zihao { 4 }
+                                \bfseries
+                            },
+                        },
+                        subsection = {
+                            number    = \thesubsection,
+                            aftername = \hspace { \ccwd },
+                        },
+                        subsubsection = {
+                            number    = \thesubsubsection,
+                            aftername = \hspace { \ccwd },
+                        },
+                    }
+            }
+            { \use:c { @@_lang_ \g_@@_lang_str _mode_two: } }
+    }
+%    \end{macrocode}
+% \end{macro}
+%

@@ -1,0 +1,180 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{目录}
+%
+% \changes{v2026.7}{2026/08/13}{
+%     使用 \cs[no-index]{skip_set:Nn} 设置目录中的 skip 型长度，修正命令类型不匹配。
+%     间距保持刚性，输出不变。
+% }
+%
+% 目录页使用 fancy 页眉页脚。
+%
+%    \begin{macrocode}
+\tocloftpagestyle { fancy }
+%    \end{macrocode}
+%
+% 设置点间距。
+%
+%    \begin{macrocode}
+\cs_set:Npn \cftdotsep { 1 }
+%    \end{macrocode}
+%
+% 设置章标题格式。
+%
+%    \begin{macrocode}
+\skip_set:Nn \cftbeforechapskip { 2bp }
+\cs_set_protected:Npn \cftchapfont { \mslinespread { 1 } \songti \zihao { 4 } }
+\cs_set_protected:Npn \cftchappagefont { \cftchapfont }
+\cs_set_protected:Npn \cftchapleader { \cftdotfill { \cftdotsep } }
+%    \end{macrocode}
+%
+% 设置节标题格式。
+%
+%    \begin{macrocode}
+\skip_set:Nn \cftbeforesecskip { 2bp   }
+\skip_set:Nn \cftsecindent     { \ccwd }
+\cs_set_protected:Npn \cftsecfont { \mslinespread { 1 } \songti \zihao { -4 } }
+\cs_set_protected:Npn \cftsecpagefont { \cftsecfont }
+%    \end{macrocode}
+%
+% 设置小节标题格式。
+%
+%    \begin{macrocode}
+\skip_set:Nn \cftbeforesubsecskip { 2bp    }
+\skip_set:Nn \cftsubsecindent     { 2\ccwd }
+\cs_set_protected:Npn \cftsubsecfont
+    { \mslinespread { 1 } \songti \zihao { 5 } }
+\cs_set_protected:Npn \cftsubsecpagefont { \cftsubsecfont }
+%    \end{macrocode}
+%
+% 设置图表标题格式。
+%
+%    \begin{macrocode}
+\skip_set:Nn \cftbeforefigskip { 2bp }
+\skip_set:Nn \cftbeforetabskip { 2bp }
+\skip_zero:N \cftfigindent
+\skip_zero:N \cfttabindent
+\cs_set_protected:Npn \cftfigfont { \mslinespread { 1 } \songti \zihao { -4 } }
+\cs_set_protected:Npn \cfttabfont { \mslinespread { 1 } \songti \zihao { -4 } }
+%    \end{macrocode}
+%
+% \changes{v2026b.1}{2026/12/22}{自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。}
+% \changes{v2026b.2}{2026/12/24}{
+%     统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题，
+%     并使长标题续行与首行标题悬挂对齐。
+% }
+%
+% 统一设置各级目录与图表清单编号后的默认间隔，
+% 并自适应扩展右侧页码盒子宽度，避免较宽页码与点线重叠。
+% 图表编号前缀随语言切换，定义于各语言文件的接口中。
+%
+%    \begin{macrocode}
+\clist_map_inline:nn { chap, sec, subsec, fig, tab }
+    {
+        \cs_set_protected:cpn { cft #1 aftersnum } { \hspace { \ccwd } }
+        \cs_set_protected:cpn { cft #1 fillnum } ##1
+            {
+                { \use:c { cft #1 leader } } \nobreak
+                \makebox
+                    [
+                        \dim_max:nn
+                            { \use:c { @pnumwidth } }
+                            { \width + 0.35em       }
+                    ]
+                    [ \cftpnumalign ]
+                    { \use:c { cft #1 pagefont } ##1 }
+                \use:c { cft #1 afterpnum }
+                \par
+            }
+    }
+%    \end{macrocode}
+%
+% 在读取每条目录项之前，测量该条编号（含字体、前缀与后置间距）的自然宽度，
+% 并在局部分组内动态写入 \pkg{tocloft} 对应的 \texttt{numwidth}，由 \pkg{tocloft} 原生完成编号排版与悬挂缩进。
+% 同时，在分组内屏蔽 \CTeX{} 注入 \cs[no-index]{numberline} 的 \cs[no-index]{CTEX@toc@width@n}，
+% 避免它在 \cs[no-index]{leftskip} 已确定后再次强行扩大 \cs[no-index]{@tempdima}
+% （例如中文模式二小节“一、”无额外后置间距时会被多加半字宽导致首行与续行错位）。
+% 对于无编号条目（如摘要、前言、参考文献、致谢），将 \texttt{numwidth} 清零以避免续行多余缩进。
+%
+% \begin{variable}{\l_@@_toc_number_box}
+%    \begin{macrocode}
+\box_new:N \l_@@_toc_number_box
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_toc_measure:nn, \@@_toc_width:nn}
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_toc_measure:nn
+    {
+        \hbox_set:Nn \l_@@_toc_number_box
+            {
+                \use:c { cft #1 font     }
+                \use:c { cft #1 presnum  }
+                #2
+                \use:c { cft #1 aftersnum }
+            }
+        \skip_set:cn { cft #1 numwidth } { \box_wd:N \l_@@_toc_number_box }
+    }
+\cs_new_protected:Nn \@@_toc_width:nn
+    {
+        \cs_set_eq:cN { CTEX@toc@width@n } \use_none:n
+        \tl_if_head_eq_meaning:nNTF {#2} \numberline
+            { \@@_toc_measure:nn {#1} { \tl_item:nn {#2} { 2 } } }
+            { \skip_zero:c { cft #1 numwidth } }
+    }
+\AddToHookWithArguments { cmd/contentsline/before } [ nkthesis/toc-width ]
+    {
+        \group_begin:
+        \str_case:nn {#1}
+            {
+                { chapter    } { \@@_toc_width:nn { chap   } {#2} }
+                { section    } { \@@_toc_width:nn { sec    } {#2} }
+                { subsection } { \@@_toc_width:nn { subsec } {#2} }
+                { figure     } { \@@_toc_width:nn { fig    } {#2} }
+                { table      } { \@@_toc_width:nn { tab    } {#2} }
+            }
+    }
+\AddToHook { cmd/contentsline/after } [ nkthesis/toc-width ]
+    { \group_end: }
+%    \end{macrocode}
+% \end{macro}
+%
+% \changes{v2026b.1}{2026/12/22}{修复目录中《插图清单》和《附表清单》页码错误的问题。}
+%
+% 根据模板参数决定是否要把前置部分的条目添加至目录中。
+%
+%    \begin{macrocode}
+\bool_if:NT \g_@@_frontmatterintoc_bool
+    {
+        \AddToHookWithArguments { cmd/@starttoc/before }
+            [ nkthesis/frontmatterintoc ]
+            {
+                \str_case:nn {#1}
+                    {
+                        { lof }
+                            {
+                                \addcontentsline { toc } { chapter }
+                                    { \listfigurename }
+                            }
+                        { lot }
+                            {
+                                \addcontentsline { toc } { chapter }
+                                    { \listtablename }
+                            }
+                    }
+            }
+    }
+%    \end{macrocode}
+%

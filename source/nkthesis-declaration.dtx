@@ -1,0 +1,740 @@
+% \iffalse meta-comment
+%
+% Copyright 2025-2026 Zhenyu Zhong
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% \fi
+%
+% \subsection{声明与授权书页面}
+%
+% \subsubsection{手绘表格与复选框辅助}
+%
+% \begin{variable}
+%   {
+%     \c_@@_table_rule_dim,
+%     \c_@@_declaration_inner_dim,
+%     \c_@@_author_inner_dim
+%   }
+%
+% 手绘表格的内部竖线宽度与行内总宽度常量。
+%
+%    \begin{macrocode}
+\dim_const:Nn \c_@@_table_rule_dim { 0.4pt }
+\dim_const:Nn \c_@@_declaration_inner_dim
+    { 152.2mm + 3 \c_@@_table_rule_dim }
+\dim_const:Nn \c_@@_author_inner_dim
+    { 167.3mm + 5 \c_@@_table_rule_dim }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_checked_checkbox:, \@@_checkbox:n}
+%
+% \changes{v2.2}{2025/05/23}{修复命令参数类型标记。}
+% \changes{v2026b.2}{2026/12/25}{统一复选框绘制接口。}
+%
+% 根据布尔表达式决定是否给复选框打勾。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_checked_checkbox:
+    {
+        \makebox [ 0pt ] [ l ] { \ensuremath { \square } }
+        \raisebox { 0.15ex } { \hspace { 0.1em } \ensuremath { \checkmark } }
+    }
+\cs_new_protected:Nn \@@_checkbox:n
+    {
+        \bool_if:nTF {#1}
+            { \@@_checked_checkbox: }
+            { \ensuremath { \square } }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \changes{v2026.2}{2026/03/14}{抛弃传统字符串处理宏包，使用 \pkg{l3regex} 重构简单引用命令。}
+% \changes{v2.4}{2025/12/28}{修复使用 \cs[no-index]{simpleref} 引用子图和公式时显示为空的问题。}
+% \changes{v2026.3}{2026/03/15}{移除原有的 \cs[no-index]{simpleref} 等命令。}
+% \changes{v2026b.2}{2026/12/25}{移除全局抑制溢出警告命令，改为仅在局部屏蔽警告。}
+%
+% \begin{macro}{\@@_apply_align:nn}
+%
+% 表辅助函数：根据指定的对齐方式应用相应的水平对齐命令。
+% 分散对齐会大幅拉伸字间弹性间距，因此在局部分组内提高
+% \cs[no-index]{tex_hbadness:D}，避免产生欠满警告。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_apply_align:nn
+    {
+        \str_case:nnF {#1}
+            {
+                { c } { \centering #2 }
+                { l } { \raggedright #2 }
+                { r } { \raggedleft #2 }
+                { s }
+                    {
+                        \group_begin:
+                        \int_set:Nn \tex_hbadness:D { 10000 }
+                        \makebox [ \linewidth ] [ s ] {#2}
+                        \group_end:
+                    }
+            }
+            {#2}
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_make_cell:nnnnn}
+%
+% 表辅助函数：统一处理带固定宽度的表格单元格。
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_make_cell:nnnnn
+    {
+        \makebox [ \dim_eval:n {#1} ] [ c ]
+            {
+                \tl_if_empty:nTF {#2}
+                    { \parbox [ c ] }
+                    { \parbox [ c ] [#2] [ c ] }
+                    { \dim_eval:n { (#1) - #3 - #3 } }
+                    {
+                        \vspace { 1.4mm }
+                        \@@_apply_align:nn {#4} {#5}
+                        \vspace { 1.4mm }
+                    }
+            }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{学位论文原创性声明和非公开学位论文标注说明}
+%
+% \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
+% \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+% \changes{v2026b.3}{2026/12/26}{统一论文信息表的竖线与总宽度常量，末列改用尺寸表达式计算以消除行宽偏差。}
+%
+% \begin{macro}{\declarationpage}
+%
+% \changes{v2.2}{2025/05/29}{允许设置并自动填充原创性声明中的日期。}
+% \changes{v2026.1}{2026/03/12}{使用更加鲁棒的实现方式重构《南开大学学位论文原创性声明》页面。}
+% \changes{v2026.1}{2026/03/13}{抑制《南开大学学位论文原创性声明》页面新出现的格式警告。}
+% \changes{v2026.3}{2026/03/17}{修复《非公开学位论文标注说明》表中内容过长时单元格会溢出的问题。}
+% \changes{v2026.4}{2026/05/31}{添加《南开大学学位论文原创性声明》中的电子签名设置。}
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_declarationpage:
+    {
+        \bool_if:NTF \g_@@_openright_bool
+            { \cleardoublepage }
+            { \clearpage }
+        \group_begin:
+        \@@_chapter_format:n { \heiti \zihao { 3 } \bfseries }
+        \ctexset { chapter/pagestyle = empty }
+        \chapter* { 南开大学学位论文原创性声明 }
+        \par
+        \vspace { 2.2mm }
+        {
+            \mslinespread { 1.5 }
+            \songti
+            \zihao { -4 }
+            本人郑重声明：所呈交的学位论文，是本人在导师指导下进行研究工作所取得
+            的研究成果。除文中已经注明引用的内容外，本学位论文的研究成果不包含任
+            何他人创作的、已公开发表或者没有公开发表的作品的内容。对本论文所涉及
+            的研究工作做出贡献的其他个人和集体，均已在文中以明确方式标明。本学位
+            论文原创性声明的法律责任由本人承担。
+            \par
+        }
+        \par
+        \vspace { 13.6mm }
+        学位论文作者签名：
+        \hspace { 0.5em }
+        \underline
+            {
+                \makebox [ 9.5em ]
+                    {
+                        \tl_if_empty:eTF
+                            { \@@_info_item:n { 原创性声明/电子签名路径 } }
+                            { }
+                            {
+                                \raisebox { 0pt } [ 0pt ] [ 0pt ]
+                                {
+                                    \includegraphics
+                                        [
+                                            width = \@@_info_item:n
+                                                { 原创性声明/电子签名宽度 }
+                                        ]
+                                        {
+                                            \@@_info_item:n
+                                                { 原创性声明/电子签名路径 }
+                                        }
+                                }
+                            }
+                    }
+            }
+        \hfill
+        \@@_date_print_plain:nN
+            { 原创性声明/签字日期 }
+            \c_@@_short_date_placeholder_tl
+        \hspace* { \ccwd }
+        \par
+        \vspace { -0.4\baselineskip }
+        \noindent
+        \begin { tikzpicture }
+            \draw [ thick, dash~pattern = on~1mm~off~1mm ]
+                ( 0, 0 ) -- ( 14.5, 0 );
+        \end { tikzpicture }
+        \par
+        \vspace { 1mm }
+        \begin { center }
+            {
+                \mslinespread { 1 }
+                \heiti
+                \zihao { 3 }
+                非公开学位论文标注说明
+                \par
+            }
+            \par
+            \vspace { 2.2mm }
+            {
+                \mslinespread { 1 }
+                \kaishu
+                \zihao { -4 }
+                （本页表中填写内容须打印）
+                \par
+            }
+        \end { center }
+        \par
+        \vspace { -6.0mm }
+        {
+            \mslinespread { 1.5 }
+            \songti
+            \zihao { -4 }
+            根据南开大学有关规定，非公开学位论文须经指导教师同意、作者本人申请和
+            相关部门批准方能标注。
+            { \heiti 未经批准的均为公开学位论文，公开学位论文本说明为空白 }。
+            \par
+        }
+        \par
+        \vspace { 1.9mm }
+        {
+            \mslinespread { 1 }
+            \zihao { -4 }
+            \dim_zero:N \tabcolsep
+            \noindent
+            \makebox [ \linewidth ] [ c ]
+                {
+                    \begin { tabular } { | l | }
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 17.7mm } { 0mm } { c }
+                            { \heiti 论文题目 }
+                        \vrule
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { } { 1em } { l }
+                            {
+                                \str_if_eq:eeF
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 公开 }
+                                    { \@@_info_item:n { 论文题目（中文） } }
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 申请密级 }
+                        \vrule
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
+                            {
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 限制 }
+                                    }
+                                    ~限制（$\leq 2$年）
+                                \quad
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 秘密 }
+                                    }
+                                    ~秘密（$\leq 10$年）
+                                \quad
+                                \@@_checkbox:n
+                                    {
+                                        \str_if_eq_p:ee
+                                            {
+                                                \@@_info_item:n
+                                                    { 非公开论文/申请密级 }
+                                            }
+                                            { 机密 }
+                                    }
+                                    ~机密（$\leq 20$年）
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 保密期限 }
+                        \vrule
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm
+                                - \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
+                            {
+                                \str_if_eq:eeTF
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 公开 }
+                                    {
+                                        \tl_use:N \c_@@_date_placeholder_tl
+                                        至
+                                        \tl_use:N \c_@@_date_placeholder_tl
+                                    }
+                                    {
+                                        \@@_date_print_plain:nN
+                                            { 非公开论文/保密期限/起始日期 }
+                                            \c_@@_date_placeholder_tl
+                                        至
+                                        \@@_date_print_plain:nN
+                                            { 非公开论文/保密期限/结束日期 }
+                                            \c_@@_date_placeholder_tl
+                                    }
+                            } \\
+                        \hline
+                        \@@_make_cell:nnnnn { 32.2mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 审批表编号 }
+                        \vrule
+                        \@@_make_cell:nnnnn { 44mm } { 9.5mm } { 0mm } { c }
+                            {
+                                \str_if_eq:eeF
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 公开 }
+                                    {
+                                        \@@_info_item:n
+                                            { 非公开论文/审批表编号 }
+                                    }
+                            }
+                        \vrule
+                        \@@_make_cell:nnnnn { 25.1mm } { 9.5mm } { 0mm } { c }
+                            { \heiti 批准日期 }
+                        \vrule
+                        \@@_make_cell:nnnnn
+                            {
+                                \c_@@_declaration_inner_dim
+                                - 32.2mm - 44mm - 25.1mm
+                                - 3 \c_@@_table_rule_dim
+                            }
+                            { 9.5mm } { 0mm } { c }
+                            {
+                                \str_if_eq:eeTF
+                                    { \@@_info_item:n { 非公开论文/申请密级 } }
+                                    { 公开 }
+                                    { \tl_use:N \c_@@_date_placeholder_tl }
+                                    {
+                                        \@@_date_print_plain:nN
+                                            { 非公开论文/批准日期 }
+                                            \c_@@_date_placeholder_tl
+                                    }
+                            } \\
+                        \hline
+                    \end { tabular }
+                }
+            \par
+        }
+        \par
+        \vspace { 1.8mm }
+        \hfill
+        { \heiti 南开大学学位评定委员会办公室盖章（有效） }
+        \par
+        \vspace { 9.5mm }
+        {
+            \mslinespread { 1 }
+            \songti
+            \zihao { 5 }
+            \noindent
+            { \heiti 注： }
+            限制★2年（可少于2年）；
+            秘密★10年（可少于10年）；
+            机密★20年（可少于20年）
+            \par
+        }
+        \group_end:
+    }
+\NewDocumentCommand \declarationpage { }
+    {
+        \bool_if:NTF \g_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { declarationpage } { }
+            }
+            { \@@_declarationpage: }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{学位论文使用授权书}
+%
+% \changes{v2.1}{2025/05/09}{修复二级学科为空时学科专业不能正常显示一级学科的问题。}
+% \changes{v2.2}{2025/05/29}{在日期为空时显示默认值。}
+% \changes{v2026.0}{2026/03/03}{去掉论文副标题。}
+% \changes{v2026.3}{2026/03/17}{调整论文前置页面元素的对齐方式和间距。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“一级学科”改为“一级学科或专业学位类别”。}
+% \changes{v2026.4}{2026/03/23}{将论文基本信息设置中的“二级学科”改为“二级学科或专业领域”。}
+%
+% \begin{macro}{\authorizationpage}
+%
+% \changes{v2.2}{2025/05/29}{加粗论文类别选项。}
+% \changes{v2026.0}{2026/03/03}{补充了2026版规范中《南开大学学位论文使用授权书》中的新增内容。}
+% \changes{v2026.0}{2026/03/03}{修改《南开大学研究生学位论文作者信息》表中论文类别选项。}
+% \changes{v2026.1}{2026/03/12}{使用更加鲁棒的实现方式重构《南开大学学位论文使用授权书》页面。}
+% \changes{v2026.1}{2026/03/13}{
+%     设置《南开大学研究生学位论文作者信息》表中答辩日期的值的对齐方式为两端对齐，
+%     且拓宽单元格可输入文字的区域。
+% }
+% \changes{v2026.3}{2026/03/17}{修复《南开大学研究生学位论文作者信息》表中内容过长时单元格会溢出的问题。}
+% \changes{v2026.4}{2026/05/31}{添加《南开大学学位论文使用授权书》中的电子签名设置。}
+% \changes{v2026b.0}{2026/11/04}{在《南开大学学位论文使用授权书》中作者签字行下方新增“导师（亲笔）签字”一行及其电子签名设置。}
+%
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_authorizationpage:
+    {
+        \bool_if:NTF \g_@@_openright_bool
+            { \cleardoublepage }
+            { \clearpage }
+        \group_begin:
+        \@@_chapter_format:n { \heiti \zihao { 3 } }
+        \ctexset { chapter/pagestyle = empty }
+        \chapter* { 南开大学学位论文使用授权书 }
+        \par
+        \vspace { -7.1mm }
+        {
+            \mslinespread { 1.16 }
+            \songti
+            \zihao { 5 }
+            \skip_set:Nn \parskip { 2.6mm }
+            本人完全了解《南开大学关于研究生学位论文收藏和利用管理办法》关于南开
+            大学（简称“学校”）研究生学位论文收藏和利用的管理规定，即：
+            \par
+            南开大学拥有在著作权法规定范围内学位论文的使用权，其中包括：
+            \par
+            已获学位的研究生必须按学校规定提交学位论文，学校可以采用影印、缩印或
+            其他复制手段保存学位论文；学校根据规定向教育部指定的收藏和存档单位提
+            交学位论文；并向教育主管部门提供包括但不限于内容复制等权限。
+            \par
+            为教学和科研目的，学校可以将公开的学位论文作为资料在图书馆、资料室等
+            场所供校内师生阅读，或在校园网范围内供师生检索、浏览；
+            \par
+            非公开学位论文在解密后的使用权同公开论文。
+            \par
+            本人承诺：本人的学位论文是在南开大学学习期间创作完成的作品，并已通过
+            论文答辩；提交的学位论文电子版与纸质本论文的内容一致，如因不同造成不
+            良后果由本人自负。
+            \par
+            本人签署本授权书一份（此授权书为论文中一页），交图书馆留存。
+            \par
+            \mbox { }
+            \par
+            \hfill 学位论文作者暨授权人（亲笔）签字：
+            \makebox [ 35.2mm ]
+                {
+                    \tl_if_empty:eTF { \@@_info_item:n { 授权书/电子签名路径 } }
+                        { }
+                        {
+                            \raisebox { 0pt } [ 0pt ] [ 0pt ]
+                            {
+                                \includegraphics
+                                    [
+                                        width = \@@_info_item:n
+                                            { 授权书/电子签名宽度 }
+                                    ]
+                                    { \@@_info_item:n { 授权书/电子签名路径 } }
+                            }
+                        }
+                }
+            \par
+%    \end{macrocode}
+%
+% 导师签字行的标签与作者签字行的标签居中对齐：
+% 先量出两个标签的宽度，取两者平均值，即可得到导师标签的起始位置。
+%
+%    \begin{macrocode}
+            \hbox_set:Nn \l_@@_temp_box { 导师（亲笔）签字： }
+            \dim_set:Nn \l_@@_temp_dim { \box_wd:N \l_@@_temp_box }
+            \hbox_set:Nn \l_@@_temp_box { 学位论文作者暨授权人（亲笔）签字： }
+            \dim_set:Nn \l_@@_temp_dim
+                { ( \box_wd:N \l_@@_temp_box + \l_@@_temp_dim ) / 2 }
+            \noindent
+            \hspace* { \dim_eval:n { \linewidth - 35.2mm - \l_@@_temp_dim } }
+            导师（亲笔）签字：
+            \makebox [ 35.2mm ]
+                {
+                    \tl_if_empty:eTF
+                        { \@@_info_item:n { 授权书/导师电子签名路径 } }
+                        { }
+                        {
+                            \raisebox { -5mm } [ 0pt ] [ 0pt ]
+                            {
+                                \includegraphics
+                                    [
+                                        width = \@@_info_item:n
+                                            { 授权书/导师电子签名宽度 }
+                                    ]
+                                    {
+                                        \@@_info_item:n
+                                            { 授权书/导师电子签名路径 }
+                                    }
+                            }
+                        }
+                }
+            \par
+            \hfill
+            \@@_date_print_plain:nN
+                { 授权书/签字日期 }
+                \c_@@_date_placeholder_tl
+            \par
+        }
+        \par
+        \vspace { 7.6mm }
+        \begin { center }
+            \mslinespread { 1 }
+            \heiti
+            \zihao { 4 }
+            南开大学研究生学位论文作者信息
+        \end { center }
+        \par
+        \vspace { -3.8mm }
+        {
+            \mslinespread { 1 }
+            \songti
+            \zihao { 5 }
+            \dim_zero:N \tabcolsep
+            \noindent
+            \makebox [ \linewidth ] [ c ] {
+                \begin { tabular } { | l | }
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 论文题目 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm
+                            - \c_@@_table_rule_dim
+                        }
+                        { } { 1.9mm } { l }
+                        { \@@_info_item:n { 论文题目（中文） } } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 姓名 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 30.9mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 学生姓名 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 19.6mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 25.5mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 学号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 20.5mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 答辩日期 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 30.9mm - 19.6mm - 25.5mm - 20.5mm
+                            - 5 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { s }
+                        {
+                            \@@_date_print_bold:nN
+                                { 答辩日期 }
+                                \c_@@_date_placeholder_tl
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 10.8mm } { 1.9mm } { s }
+                        { \textbf { 论文类别 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm
+                            - \c_@@_table_rule_dim
+                        }
+                        { 10.8mm } { 1.9mm } { c }
+                        {
+                            \parbox [ c ] { 0.85\linewidth }
+                                {
+                                    \centering
+                                    \textbf { 学术学位博士 } ~ \@@_checkbox:n
+                                        {
+                                            \@@_if_doctor_p:
+                                            && ! \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 专业学位博士 } ~ \@@_checkbox:n
+                                        {
+                                            \@@_if_doctor_p:
+                                            && \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 学术学位硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && ! \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \\
+                                    \textbf { 专业学位硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && \@@_if_professional_p:
+                                            && ! \@@_if_equivalent_p:
+                                        }
+                                    \hspace { 2.5em }
+                                    \textbf { 同等学力硕士 } ~ \@@_checkbox:n
+                                        {
+                                            ! \@@_if_doctor_p:
+                                            && \@@_if_equivalent_p:
+                                        }
+                                }
+                            \parbox [ c ] { 0.15\linewidth }
+                                {
+                                    \raggedleft
+                                    \textbf { 划 } \@@_checked_checkbox:
+                                    \textbf { 选择 }
+                                }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学院（单位） } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 培养单位 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.3mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 学科/专业（专业学位）名称 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 48.8mm - 48.3mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { l }
+                        {
+                            \tl_if_empty:eTF
+                                { \@@_info_item:n { 二级学科或专业领域 } }
+                                { \@@_info_item:n { 一级学科或专业学位类别 } }
+                                { \@@_info_item:n { 二级学科或专业领域     } }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 23mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 联系电话 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 48.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 联系电话 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 20.8mm  } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 电子邮箱 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 23mm - 48.8mm - 20.8mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 电子邮箱 } } \\
+                    \hline
+                    \@@_make_cell:nnnnn
+                        { \c_@@_author_inner_dim }
+                        { 6.4mm } { 1.9mm } { l }
+                        {
+                            \textbf { 通讯地址（邮编）： }
+                            \@@_info_item:n { 通讯地址 }
+                        } \\
+                    \hline
+                    \@@_make_cell:nnnnn { 32mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 非公开论文编号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 39.8mm  } { 6.4mm } { 1.9mm } { l }
+                        { \@@_info_item:n { 非公开论文/审批表编号 } }
+                    \vrule
+                    \@@_make_cell:nnnnn { 12mm    } { 6.4mm } { 1.9mm } { s }
+                        { \textbf { 备注 } }
+                    \vrule
+                    \@@_make_cell:nnnnn
+                        {
+                            \c_@@_author_inner_dim
+                            - 32mm - 39.8mm - 12mm
+                            - 3 \c_@@_table_rule_dim
+                        }
+                        { } { 1.9mm } { l }
+                        { \@@_info_item:n { 作者信息/备注 } } \\
+                    \hline
+                \end { tabular }
+            }
+            \par
+        }
+        \par
+        \vspace { 1.9mm }
+        {
+            \mslinespread { 1.3 }
+            \heiti
+            \zihao { -5 }
+            \dim_zero:N \tabcolsep
+            \noindent
+            \makebox [ \linewidth ] [ c ]
+                {
+                    \begin { tabular }
+                        {
+                            > { \raggedleft \arraybackslash }
+                            p { 4.2mm }
+                            p { 1.3mm }
+                            p { 160mm }
+                        }
+                        注：& & 本授权书适用我校授予的所有博士、硕士的学位论文。
+                        如已批准为非公开学位论文，须向图书馆提供批准通过的《南开
+                        大学研究生申请非公开学位论文审批表》复印件和“非公开学位
+                        论文标注说明”页原件。\\
+                    \end { tabular }
+                }
+            \par
+        }
+        \group_end:
+    }
+\NewDocumentCommand \authorizationpage { }
+    {
+        \bool_if:NTF \g_@@_anonymous_bool
+            {
+                \msg_error:nnnn { nkthesis } { anonymous-forbidden }
+                    { authorizationpage } { }
+            }
+            { \@@_authorizationpage: }
+    }
+%    \end{macrocode}
+% \end{macro}
+%
