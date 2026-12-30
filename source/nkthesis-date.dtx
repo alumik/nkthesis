@@ -18,17 +18,18 @@
 %
 % \begin{variable}
 %   {
+%     \c_@@_date_with_century_placeholder_tl,
 %     \c_@@_date_placeholder_tl,
-%     \c_@@_short_date_placeholder_tl,
 %     \c_@@_year_month_placeholder_tl
 %   }
 %
-% 特殊页面中日期字段留空时使用的占位符常量。
+% 前置页面中日期字段留空时使用的占位符常量。
 %
 %    \begin{macrocode}
-\tl_const:Nn \c_@@_date_placeholder_tl { 20 \qquad 年 \qquad 月 \qquad 日 }
-\tl_const:Nn \c_@@_short_date_placeholder_tl { 年 \qquad 月 \qquad 日     }
-\tl_const:Nn \c_@@_year_month_placeholder_tl { \qquad 年 \qquad 月        }
+\tl_const:Nn \c_@@_date_with_century_placeholder_tl
+    { 20 \qquad 年 \qquad 月 \qquad 日 }
+\tl_const:Nn \c_@@_date_placeholder_tl       { 年 \qquad 月 \qquad 日 }
+\tl_const:Nn \c_@@_year_month_placeholder_tl { \qquad 年 \qquad 月    }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -44,7 +45,8 @@
 %     \l_@@_date_normalized_tl
 %   }
 %
-% 正则表达式统一提取年、月、日；年份保留四位，未提供日时为空。
+% 使用正则表达式统一提取用户输入中的年、月、日。
+% 年份保留四位。
 %
 %    \begin{macrocode}
 \regex_const:Nn \c_@@_date_regex
@@ -66,9 +68,10 @@
 %     \@@_date_gset:nnN
 %   }
 %
-% 校验并规范化写入结构化日期。完整日期键仅接受合法的 \texttt{YYYY-MM-DD}（月、日允许
-% 省略前导零）或空值；\texttt{论文完成时间} 还接受 \texttt{YYYY-MM}，若提供含日
-% 的合法日期则在校验通过后静默丢弃日，统一规范存储为 \texttt{YYYY-MM}。
+% 校验并写入结构化日期。
+% 完整日期仅接受 \texttt{YYYY-MM-DD}（月、日允许省略前导零）或空值。
+% \texttt{论文完成时间} 还接受 \texttt{YYYY-MM}，
+% 若提供含日的合法日期则在校验通过后静默丢弃日，统一规范存储为 \texttt{YYYY-MM}。
 %
 %    \begin{macrocode}
 \msg_new:nnn { nkthesis } { invalid-date }
@@ -192,7 +195,8 @@
 %     \@@_date_print_bold:nN
 %   }
 %
-% 各特殊页面按规范渲染日期字段；留空时自动输出对应的日期占位符。
+% 按规范渲染日期字段。
+% 留空时自动输出对应的日期占位符。
 %
 %    \begin{macrocode}
 \cs_new:Npn \@@_date_format_zh_ym:w #1-#2 \q_stop

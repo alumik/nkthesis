@@ -35,16 +35,16 @@
 %
 % \subsubsection{交叉引用钩子}
 %
+% \changes{v2.4}{2025/12/28}{修复使用 \cs[no-index]{simpleref} 引用子图和公式时显示为空的问题。}
+% \changes{v2026.2}{2026/03/14}{抛弃传统字符串处理宏包，使用 \pkg{l3regex} 重构简单引用命令。}
 % \changes{v2026.3}{2026/03/15}{
 %     使用 \pkg{cleveref} 宏包提供的接口设置交叉引用名称和格式。
 %     移除原有的 \cs[no-index]{simpleref} 等命令。
 % }
+% \changes{v2026.3}{2026/03/15}{移除原有的 \cs[no-index]{simpleref} 等命令。}
 % \changes{v2026.7}{2026/09/09}{用循环生成 \pkg{cleveref} 的格式设置。}
-% \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随 \texttt{lang} 选项切换。}
-% \changes{v2026b.2}{2026/12/24}{
-%     移除主文件中对公式的 \cs[no-index]{labelformat} 及 \cs[no-index]{creflabelformat} 设置，
-%     修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。
-% }
+% \changes{v2026.7}{2026/09/17}{交叉引用名称与格式随语言选项切换。}
+% \changes{v2026b.2}{2026/12/24}{修复 \cs[no-index]{eqref} 双重括号及 \cs[no-index]{tag} 自定义编号失效的问题。}
 %
 % \pkg{cleveref} 会在 \cs[no-index]{AtBeginDocument} 中调用 \cs[no-index]{@crefcopyformats}，
 % 根据已注册的名称与标签格式生成默认引用格式，并在未设置独立名称时让子类型继承父类型格式。

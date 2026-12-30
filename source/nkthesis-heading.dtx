@@ -17,35 +17,17 @@
 % \changes{v2026.7}{2026/08/13}{将抑制溢出警告的重复代码抽取为独立命令。}
 % \changes{v2026.7}{2026/09/09}{将各特殊章节重复的设置格式操作抽取为统一命令。}
 %
-% \begin{macro}{\@@_chapter_format:n}
+% \begin{macro}{\@@_set_centered_chapter_title:n}
 %
-% 设置无编号章标题的格式。
+% 设置无编号居中章标题的格式。
 %
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_chapter_format:n
+\cs_new_protected:Nn \@@_set_centered_chapter_title:n
     { \ctexset { chapter/format = { \mslinespread { 1 } #1 \centering } } }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_special_chapter:nnn}
-%
-% \changes{v2026b.2}{2026/12/25}{将判断是否要加入目录的参数由字符串改为布尔表达式。}
-%
-% 排版一个特殊章节的标题。
-% 参数依次为：格式指令、标题名称、是否写入目录的布尔表达式。
-%
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_special_chapter:nnn
-    {
-        \@@_chapter_format:n {#1}
-        \chapter* {#2}
-        \markboth { \MakeUppercase {#2} } { \MakeUppercase {#2} }
-        \bool_if:nT {#3} { \addcontentsline { toc } { chapter } {#2} }
-    }
-%    \end{macrocode}
-% \end{macro}
-%
-% \changes{v2026.7}{2026/09/17}{目录及图表名称随 \texttt{lang} 选项切换。}
+% \changes{v2026.7}{2026/09/17}{目录及图表名称随语言选项切换。}
 %
 %    \begin{macrocode}
 \ctexset
@@ -86,7 +68,7 @@
     }
 %    \end{macrocode}
 %
-% 根据标题模式设置不同格式。
+% 根据标题模式设置不同标题编号格式。
 %
 % \begin{macro}{\@@_headings:}
 %

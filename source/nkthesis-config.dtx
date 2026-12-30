@@ -18,7 +18,9 @@
 % \changes{v2.3}{2025/12/27}{使用 \pkg{l3keys} 模块实现文档类属性处理逻辑。}
 % \changes{v2026b.2}{2026/12/25}{将排版参数和布局参数改为 \LaTeXiii{} 类型化常量，不再通过属性列表存取。}
 %
-% \subsubsection{排版参数}
+% \subsubsection{排版参数与工具函数}
+%
+% \changes{v2.3}{2025/12/24}{调整伪粗体和伪斜体的参数，使其效果更接近 Microsoft Word。}
 %
 % \begin{variable}{\c_@@_fake_bold_fp}
 %
@@ -62,63 +64,127 @@
 %    \end{macrocode}
 % \end{variable}
 %
+% \begin{macro}{\mslinespread}
+%
+% \changes{v2026.1}{2026/03/12}{调整行间距时不再需要使用 \cs[no-index]{selectfont}。}
+%
+% Microsoft Word 多倍行距模拟。
+%
+%    \begin{macrocode}
+\NewDocumentCommand \mslinespread { m }
+    {
+        \linespread { \fp_eval:n { #1 * \c_@@_ms_base_linespread_fp / 1.2 } }
+        \selectfont
+    }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\mslinespreadbp}
+%
+% Microsoft Word 固定行距模拟。
+%
+%    \begin{macrocode}
+\NewDocumentCommand \mslinespreadbp { m m }
+    {
+        \linespread { \fp_eval:n { #1 / #2 / 1.2 } }
+        \selectfont
+    }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{文档类选项}
 %
-% \changes{v2026b.2}{2026/12/25}{统一文档类选项变量的作用域为全局，改用全局赋值接口。}
+% \changes{v2.3}{2025/12/26}{修改文档类选项变量名以符合 \LaTeXiii{} 命名规范。}
+% \changes{v2.3}{2025/12/26}{允许显式设置布尔型文档类选项为 \texttt{true} 或 \texttt{false}。}
+% \changes{v2026.2}{2026/03/14}{增加 \texttt{gbpub} 选项以控制是否要在参考文献中自动填补缺失的出版信息。}
+% \changes{v2026.5}{2026/06/01}{将 \texttt{gbpub} 选项的默认值设置为 \texttt{false}}
+% \changes{v2026.6}{2026/06/04}{删除 \texttt{gbpub} 选项。}
+% \changes{v2026b.2}{2026/12/25}{统一文档类选项变量的作用域为全局并改用全局赋值接口。}
 %
 % \begin{variable}{\g_@@_uppercasehead_bool}
 %
-% \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
+% 是否将页眉中的章节标题转换为大写。
 %
 %    \begin{macrocode}
 \bool_new:N \g_@@_uppercasehead_bool
+\keys_define:nn { nkthesis / options }
+    {
+        uppercasehead .bool_gset:N = \g_@@_uppercasehead_bool,
+        uppercasehead .initial:n   = false,
+    }
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{\g_@@_headingmode_int}
 %
-% \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
+% \changes{v2.3}{2025/12/27}{章节标题的排版模式只允许设置为 1 或 2。}
+%
+% 章节标题的排版模式。
 %
 %    \begin{macrocode}
 \int_new:N \g_@@_headingmode_int
+\keys_define:nn { nkthesis / options }
+    {
+        headingmode .choices:nn =
+            { 1, 2 }
+            { \int_gset:Nn \g_@@_headingmode_int {#1} },
+        headingmode .initial:n  = 2,
+    }
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{\g_@@_openright_bool}
 %
-% \changes{v2.3}{2025/12/26}{重命名变量以符合命名规范。}
+% \changes{v2.2}{2025/05/23}{支持章节仅从奇数页开始。}
+%
+% 是否强制每章从奇数页开始。
 %
 %    \begin{macrocode}
 \bool_new:N \g_@@_openright_bool
+\keys_define:nn { nkthesis / options }
+    {
+        openright .bool_gset:N = \g_@@_openright_bool,
+        openright .initial:n   = false,
+    }
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{\g_@@_frontmatterintoc_bool}
+%
+% \changes{v2026.4}{2026/03/30}{支持控制是否要在目录中显示前置部分的条目。}
+%
+% 是否在目录中显示前置部分的条目。
+%
 %    \begin{macrocode}
 \bool_new:N \g_@@_frontmatterintoc_bool
+\keys_define:nn { nkthesis / options }
+    {
+        frontmatterintoc .bool_gset:N = \g_@@_frontmatterintoc_bool,
+        frontmatterintoc .initial:n   = false,
+    }
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{variable}{\g_@@_anonymous_bool}
+%
+% \changes{v2026b.1}{2026/12/22}{支持控制是否启用匿名评阅模式。}
+%
+% 是否启用匿名评阅模式。
+%
 %    \begin{macrocode}
 \bool_new:N \g_@@_anonymous_bool
-%    \end{macrocode}
-% \end{variable}
-%
-% \begin{variable}{\g_@@_lang_str}
-%
-% 当前语言的内部代码。
-%
-%    \begin{macrocode}
-\str_new:N \g_@@_lang_str
+\keys_define:nn { nkthesis / options }
+    {
+        anonymous .bool_gset:N = \g_@@_anonymous_bool,
+        anonymous .initial:n   = false,
+    }
 %    \end{macrocode}
 % \end{variable}
 %
 % \begin{macro}{\@@_lang_gset:n}
 %
-% 设置语言，取值大小写不敏感，未知语言报错。
-% 语言选项在 \cs[no-index]{ProcessKeyOptions} 时即被处理，
-% 因此本命令必须在此之前完成定义。
+% 设置论文语言。将输入的语言代码统一转换为小写后进行匹配，若指定的语言不受支持则报错。
+% 定义 |lang| 选项时，|.initial:n| 会立即调用本函数以设置默认语言，因此本函数须在该选项定义之前完成定义。
 %
 %    \begin{macrocode}
 \msg_new:nnn { nkthesis } { unknown-language }
@@ -137,92 +203,21 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{variable}{\g_@@_lang_str}
+%
+% 论文语言的内部代码。
+% |language| 为 |lang| 的别名。
+%
 %    \begin{macrocode}
+\str_new:N \g_@@_lang_str
 \keys_define:nn { nkthesis / options }
     {
-%    \end{macrocode}
-%
-% \begin{macro}{headingmode}
-%
-% \changes{v2.3}{2025/12/27}{只允许设置选项为 1 或 2。}
-%
-% 可填1或者2，表示使用模式一或者模式二标题，默认为2。
-%
-%    \begin{macrocode}
-        headingmode .choices:nn =
-            { 1, 2 }
-            { \int_gset:Nn \g_@@_headingmode_int {#1} },
-        headingmode .initial:n  = 2,
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{uppercasehead}
-%
-% \changes{v2.3}{2025/12/26}{允许显式设置选项为 \texttt{true} 或 \texttt{false}。}
-%
-% 若存在 |uppercasehead| 选项，或选项设置为真，将章节页眉转换为大写。
-%
-%    \begin{macrocode}
-        uppercasehead .bool_gset:N = \g_@@_uppercasehead_bool,
-        uppercasehead .initial:n   = false,
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{openright}
-%
-% \changes{v2.2}{2025/05/23}{支持章节仅从奇数页开始。}
-% \changes{v2.3}{2025/12/26}{允许显式设置选项为 \texttt{true} 或 \texttt{false}。}
-%
-% 若存在 |openright| 选项，或选项设置为真，章节必须从奇数页开始。
-%
-%    \begin{macrocode}
-        openright .bool_gset:N = \g_@@_openright_bool,
-        openright .initial:n   = false,
-%    \end{macrocode}
-% \end{macro}
-%
-% \changes{v2026.2}{2026/03/14}{增加 \texttt{gbpub} 选项以控制是否要在参考文献中自动填补缺失的出版信息。}
-% \changes{v2026.5}{2026/06/01}{将 \texttt{gbpub} 选项的默认值设置为 \texttt{false}}
-% \changes{v2026.6}{2026/06/04}{删除 \texttt{gbpub} 选项。}
-%
-% \begin{macro}{frontmatterintoc}
-%
-% \changes{v2026.4}{2026/03/30}{增加 \texttt{frontmatterintoc} 选项以控制是否要在目录中显示前置部分的条目。}
-%
-% 仅在 |frontmatterintoc| 选项设置为真时，前置部分的条目才会显示在目录中。
-%
-%    \begin{macrocode}
-        frontmatterintoc .bool_gset:N = \g_@@_frontmatterintoc_bool,
-        frontmatterintoc .initial:n   = false,
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{anonymous}
-%
-% \changes{v2026b.1}{2026/12/22}{增加 \texttt{anonymous} 选项以控制是否要启用匿名评阅模式。}
-%
-% 若存在 |anonymous| 选项，或选项设置为真，启用匿名评阅模式。
-%
-%    \begin{macrocode}
-        anonymous .bool_gset:N = \g_@@_anonymous_bool,
-        anonymous .initial:n   = false,
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{lang, language}
-%
-% 论文语言，默认 |zh|，大小写不敏感。
-%
-%    \begin{macrocode}
         lang     .code:n    = \@@_lang_gset:n {#1},
         lang     .initial:n = zh,
         language .meta:n    = { lang = {#1} },
-%    \end{macrocode}
-%
-%    \begin{macrocode}
     }
 %    \end{macrocode}
-% \end{macro}
+% \end{variable}
 %
 % 处理文档类选项。
 %
@@ -233,8 +228,6 @@
 % \subsubsection{载入基础类和包}
 %
 % 启用 \pkg{xeCJK} 宏包的自动伪粗体和伪斜体功能。
-%
-% \changes{v2.3}{2025/12/24}{调整伪粗体和伪斜体的参数，使其效果更接近 Microsoft Word。}
 %
 %    \begin{macrocode}
 \PassOptionsToPackage
@@ -248,8 +241,6 @@
 % 载入 \cls{ctexbook} 文档类。
 % 双面打印时允许章节开始于偶数页。
 % 默认字号小四，支持宋体、仿宋、楷体、黑体四种字体。
-%
-% \changes{v2.1}{2025/05/01}{将字体的定义从 ctex-fontset-nkthesis.def 移到 nkthesis.dtx 中。}
 %
 %    \begin{macrocode}
 \PassOptionsToClass
@@ -265,7 +256,7 @@
 \LoadClass { ctexbook }
 %    \end{macrocode}
 %
-% 载入宏包。
+% 载入其他宏包。
 %
 % \changes{v2026.0}{2026/03/12}{删除不必要或重复引入的宏包。}
 % \changes{v2026.6}{2026/06/04}{将参考文献的对齐方式改为段落环境，与国标示例保持一致。}
@@ -310,7 +301,7 @@
 \RequirePackage { emptypage }
 %    \end{macrocode}
 %
-% \subsubsection{公共辅助与诊断消息}
+% \subsubsection{公共诊断消息与辅助变量}
 %
 % 匿名评阅模式下的禁止与告警消息。
 %
@@ -336,40 +327,11 @@
 % \begin{variable}{\l_@@_temp_dim, \l_@@_temp_box}
 %
 % 临时变量。
-% 变量声明是全局的，且带有重复定义检查，因此必须放在顶层而不是命令体内。
+% 变量声明是全局的，因此必须放在顶层而不是命令体内。
 %
 %    \begin{macrocode}
 \dim_new:N \l_@@_temp_dim
 \box_new:N \l_@@_temp_box
 %    \end{macrocode}
 % \end{variable}
-%
-% \begin{macro}{\mslinespread}
-%
-% \changes{v2026.1}{2026/03/12}{调整行间距时不再需要使用 \cs[no-index]{selectfont}。}
-%
-% Microsoft Word 多倍行距模拟。
-%
-%    \begin{macrocode}
-\NewDocumentCommand \mslinespread { m }
-    {
-        \linespread
-            { \fp_eval:n { #1 * \c_@@_ms_base_linespread_fp / 1.2 } }
-        \selectfont
-    }
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\mslinespreadbp}
-%
-% Microsoft Word 固定行距模拟。
-%
-%    \begin{macrocode}
-\NewDocumentCommand \mslinespreadbp { m m }
-    {
-        \linespread { \fp_eval:n { #1 / #2 / 1.2 } }
-        \selectfont
-    }
-%    \end{macrocode}
-% \end{macro}
 %

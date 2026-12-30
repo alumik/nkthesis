@@ -1,4 +1,4 @@
-% Regression test: 前置部分特殊章节 (\@@_special_chapter:nnn surface).
+% Regression test: 前置部分特殊章节 (\@@_special_chapter:nn surface).
 % abstract (zh/en), keywords (zh/en), preface, toc, lof, lot, symabbr.
 \documentclass{nkthesis}
 \begin{document}

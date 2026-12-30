@@ -143,6 +143,10 @@
 \test_assert_dy:nnn { it_eq6 }  { it_post } { \l_test_disp_dim }
 % Inline aligned, list item, non-zero \parskip
 \test_assert_dy:nnn { inl_1 }    { inl_2 }    { \l_test_math_dim }
+\test_assert_dy:nnn { arr_1 }    { arr_2 }    { \l_test_math_dim }
+\test_assert_dy:nnn { lga_1 }    { lga_2 }    { \l_test_math_dim }
+\test_assert_dy:nnn { rga_1 }    { rga_2 }    { \l_test_math_dim }
+\test_assert_dy:nnn { mld_2 }    { mld_3 }    { \l_test_math_dim }
 \test_assert_dy:nnn { item1 }    { item2_eq } { \l_test_body_dim + \l_test_disp_dim }
 \test_assert_dy:nnn { item2_eq } { item3 }    { \l_test_disp_dim }
 \test_assert_dx:nnn { item1 }    { item3 }    { 0pt }
@@ -303,6 +307,12 @@ Lead.\markpos{it_pre}
 \clearpage
 % 6. Inline aligned, list item with display equation, non-zero \parskip
 Given \( \begin{aligned} x &= 1, \markpos{inl_1} \\ y &= 2, \markpos{inl_2} \end{aligned} \) we conclude.
+
+And \( \begin{array}{c} x = 1 \markpos{arr_1} \\ y = 2 \markpos{arr_2} \end{array} \),
+\( \begin{lgathered} x = 1 \markpos{lga_1} \\ y = 2 \markpos{lga_2} \end{lgathered} \),
+\( \begin{rgathered} x = 1 \markpos{rga_1} \\ y = 2 \markpos{rga_2} \end{rgathered} \),
+\( \begin{multlined} x = 1 \\ y = 2 \markpos{mld_2} \\ z = 3 \markpos{mld_3} \end{multlined} \)
+also use single spacing.
 
 \begin{itemize}
 \item \markpos{item1}First item.

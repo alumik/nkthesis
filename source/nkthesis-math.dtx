@@ -238,11 +238,15 @@
     }
 \clist_map_inline:nn
     {
-        aligned, alignedat, gathered, split,
+        array, subarray,
+        aligned, alignedat,
+        gathered, lgathered, rgathered,
+        multlined,
+        split,
         cases, cases*, dcases, dcases*, rcases, rcases*, drcases, drcases*,
         matrix, pmatrix, bmatrix, Bmatrix, vmatrix, Vmatrix,
         matrix*, pmatrix*, bmatrix*, Bmatrix*, vmatrix*, Vmatrix*,
-        smallmatrix, subarray
+        smallmatrix
     }
     {
         \AddToHook { env/#1/begin } [ nkthesis/math-spacing ]

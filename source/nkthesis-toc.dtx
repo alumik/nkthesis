@@ -14,11 +14,6 @@
 %
 % \subsection{目录}
 %
-% \changes{v2026.7}{2026/08/13}{
-%     使用 \cs[no-index]{skip_set:Nn} 设置目录中的 skip 型长度，修正命令类型不匹配。
-%     间距保持刚性，输出不变。
-% }
-%
 % 目录页使用 fancy 页眉页脚。
 %
 %    \begin{macrocode}
@@ -34,10 +29,11 @@
 % 设置章标题格式。
 %
 %    \begin{macrocode}
-\skip_set:Nn \cftbeforechapskip { 2bp }
-\cs_set_protected:Npn \cftchapfont { \mslinespread { 1 } \songti \zihao { 4 } }
-\cs_set_protected:Npn \cftchappagefont { \cftchapfont }
-\cs_set_protected:Npn \cftchapleader { \cftdotfill { \cftdotsep } }
+\skip_set:Nn          \cftbeforechapskip { 2bp                        }
+\cs_set_protected:Npn \cftchappagefont   { \cftchapfont               }
+\cs_set_protected:Npn \cftchapleader     { \cftdotfill { \cftdotsep } }
+\cs_set_protected:Npn \cftchapfont 
+    { \mslinespread { 1 } \songti \zihao { 4 } }
 %    \end{macrocode}
 %
 % 设置节标题格式。
@@ -71,14 +67,10 @@
 %    \end{macrocode}
 %
 % \changes{v2026b.1}{2026/12/22}{自适应扩展目录与图表清单的页码盒子宽度，避免较宽页码与点线重叠。}
-% \changes{v2026b.2}{2026/12/24}{
-%     统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题，
-%     并使长标题续行与首行标题悬挂对齐。
-% }
+% \changes{v2026b.2}{2026/12/24}{统一章节目录与图表清单的编号宽度测量机制，解决标签长度溢出问题。}
+% \changes{v2026b.2}{2026/12/24}{使长标题续行与首行标题悬挂对齐。}
 %
-% 统一设置各级目录与图表清单编号后的默认间隔，
-% 并自适应扩展右侧页码盒子宽度，避免较宽页码与点线重叠。
-% 图表编号前缀随语言切换，定义于各语言文件的接口中。
+% 统一设置各级目录与图表清单编号后的默认间隔，并自适应扩展右侧页码盒子宽度，避免较宽页码与点线重叠。
 %
 %    \begin{macrocode}
 \clist_map_inline:nn { chap, sec, subsec, fig, tab }
@@ -101,11 +93,10 @@
     }
 %    \end{macrocode}
 %
-% 在读取每条目录项之前，测量该条编号（含字体、前缀与后置间距）的自然宽度，
-% 并在局部分组内动态写入 \pkg{tocloft} 对应的 \texttt{numwidth}，由 \pkg{tocloft} 原生完成编号排版与悬挂缩进。
-% 同时，在分组内屏蔽 \CTeX{} 注入 \cs[no-index]{numberline} 的 \cs[no-index]{CTEX@toc@width@n}，
-% 避免它在 \cs[no-index]{leftskip} 已确定后再次强行扩大 \cs[no-index]{@tempdima}
-% （例如中文模式二小节“一、”无额外后置间距时会被多加半字宽导致首行与续行错位）。
+% 在读取每条目录项之前，测量编号的自然宽度，并动态写入对应的 \texttt{numwidth}，
+% 由 \pkg{tocloft} 原生完成编号排版与悬挂缩进。
+% 同时，屏蔽 \CTeX{} 注入 \cs[no-index]{numberline} 的 \cs[no-index]{CTEX@toc@width@n}，
+% 避免在 \cs[no-index]{leftskip} 已确定后再次强行扩大 \cs[no-index]{@tempdima} 导致首行与续行错位）。
 % 对于无编号条目（如摘要、前言、参考文献、致谢），将 \texttt{numwidth} 清零以避免续行多余缩进。
 %
 % \begin{variable}{\l_@@_toc_number_box}

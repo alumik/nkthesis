@@ -16,8 +16,6 @@
 %
 % \subsubsection{页面布局}
 %
-% \changes{v2026.7}{2026/09/09}{将 \texttt{.initial:x} 改为现代 \LaTeXiii{} 首选的 \texttt{.initial:e}。}
-%
 % \begin{variable}
 %   {
 %     \c_@@_paper_width_dim,
@@ -45,6 +43,7 @@
 \dim_const:Nn \c_@@_foot_skip_dim    { 8mm                         }
 %    \end{macrocode}
 % \end{variable}
+%
 % \changes{v2.3}{2025/12/27}{使用 \pkg{geometry} 设置页面尺寸，并放弃对 \cs[no-index]{topskip} 的改动。}
 %
 %    \begin{macrocode}
@@ -64,9 +63,9 @@
     }
 %    \end{macrocode}
 %
-% 允许三级标题（subsubsection）编号。
-%
 % \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{setcounter} 而不是直接操作内部计数器。}
+%
+% 允许三级标题（subsubsection）编号。
 %
 %    \begin{macrocode}
 \setcounter { secnumdepth } { 3 }
@@ -77,6 +76,7 @@
 %    \begin{macrocode}
 \raggedbottom
 %    \end{macrocode}
+%
 % \subsubsection{页眉页脚}
 %
 %    \begin{macrocode}
@@ -103,17 +103,14 @@
 %
 % \subsubsection{图表}
 %
-% \changes{v2026.7}{2026/08/13}{
-%     使用 \cs[no-index]{skip_set:Nn} 设置浮动体间距，修正命令类型不匹配。
-%     间距保持刚性以严格还原模版，输出不变。
-% }
+% \changes{v2026.7}{2026/08/13}{使用 \cs[no-index]{skip_set:Nn} 设置元素间距，修正命令类型不匹配的问题。}
 %
 % 图表与子图的编号标签格式随语言切换，定义于各语言文件的接口中。
 % 此处仅配置与语言无关的共享字体、分隔符与间距。
 %
 %    \begin{macrocode}
-\DeclareCaptionLabelSeparator { @@    } { \hspace { \ccwd } }
-\DeclareCaptionFont           { @@    }
+\DeclareCaptionLabelSeparator { @@ } { \hspace { \ccwd } }
+\DeclareCaptionFont           { @@ }
     { \mslinespread { 1 } \songti \zihao { 5 } }
 \captionsetup
     {
@@ -140,6 +137,9 @@
 %    \end{macrocode}
 %
 % \begin{environment}{inlineenumerate}
+%
+% 行内有序列表。
+%
 %    \begin{macrocode}
 \newlist  { inlineenumerate } { enumerate* } { 1 }
 \setlist* [ inlineenumerate ] { mode = unboxed, label = （\arabic*） }
@@ -147,6 +147,9 @@
 % \end{environment}
 %
 % \begin{environment}{inlineitemize}
+%
+% 行内无序列表。
+%
 %    \begin{macrocode}
 \newlist  { inlineitemize } { itemize* } { 1 }
 \setlist* [ inlineitemize ] { label = \textbullet }
