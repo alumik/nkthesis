@@ -159,6 +159,16 @@ The `nkthesis.pdf` file in [Releases](https://github.com/alumik/nkthesis/release
 - Check frequently asked questions: [FAQ](https://github.com/alumik/nkthesis/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E7%AD%94) (in Chinese).
 - Check known issues: [Known Issues or Bugs](https://github.com/alumik/nkthesis/wiki/%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E6%88%96-BUG) (in Chinese).
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=alumik%2Fnkthesis&type=date&releases=&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&theme=dark&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&legend=bottom-right" />
+ </picture>
+</a>
+
 ## Related Projects
 
 Other historical implementations of the Nankai University master's and doctoral thesis template:

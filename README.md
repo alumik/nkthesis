@@ -159,6 +159,16 @@ Package fontspec Error:
 - 查看常见问题：[常见问题及解答](https://github.com/alumik/nkthesis/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E7%AD%94)。
 - 查看已知问题：[已知问题或 BUG](https://github.com/alumik/nkthesis/wiki/%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E6%88%96-BUG)。
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=alumik%2Fnkthesis&type=date&releases=&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&theme=dark&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=alumik/nkthesis&type=date&legend=bottom-right" />
+ </picture>
+</a>
+
 ## 相关项目
 
 南开大学硕博毕业论文模板的其他历史实现：
